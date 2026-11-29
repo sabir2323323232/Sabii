@@ -260,6 +260,9 @@
     let currentUserEmail = "";
     let currentUserName = "";
     let processedApprovals = new Set(); // Prevent double rewarding
+    let adminSubmissionsMap = {};
+    let mySubmissionsMap = {};
+    let adminReadBlocked = false;
 
     const escHtml = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({
       '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -281,32 +284,50 @@
       return name;
     }
 
-    function renderApprovedIds(rawData) {
+    function renderApprovedIds() {
       const approvedContainer = document.getElementById('approved-ids-list');
       const countBadge = document.getElementById('approved-count-badge');
       approvedContainer.innerHTML = "";
 
-      if (!rawData) {
-        countBadge.textContent = "0 Approved";
-        approvedContainer.innerHTML = `
-          <div class="text-center py-6 text-stone-400 text-xs col-span-full">
-            Abhi tak koi ID approve nahi hui.
-          </div>
-        `;
-        return;
-      }
+      const combined = new Map();
+      Object.entries(mySubmissionsMap || {}).forEach(([id, val]) => {
+        if (val && typeof val === 'object') {
+          combined.set(val.id || id, {
+            id: val.id || id,
+            submitterName: val.submitterName || currentUserName || (currentUserEmail ? currentUserEmail.split('@')[0] : 'Member'),
+            submitterEmail: val.submitterEmail || currentUserEmail || '-',
+            ...val
+          });
+        }
+      });
+      Object.entries(adminSubmissionsMap || {}).forEach(([id, val]) => {
+        if (val && typeof val === 'object') {
+          const key = val.id || id;
+          const prev = combined.get(key) || {};
+          combined.set(key, {
+            id: key,
+            submitterName: val.submitterName || prev.submitterName || (val.submitterEmail ? val.submitterEmail.split('@')[0] : 'Member'),
+            submitterEmail: val.submitterEmail || prev.submitterEmail || '-',
+            ...prev,
+            ...val
+          });
+        }
+      });
 
-      const approvedItems = Object.entries(rawData)
-        .map(([id, val]) => ({ id: val?.id || id, ...(val || {}) }))
+      const approvedItems = Array.from(combined.values())
         .filter(item => String(item.status || '').toLowerCase() === 'approved')
         .reverse();
 
       countBadge.textContent = `${approvedItems.length} Approved`;
 
       if (!approvedItems.length) {
+        const extraNote = adminReadBlocked
+          ? `<p class="text-[10px] text-amber-700 mt-1">Note: admin/gmailSubmissions read permission rule check karein.</p>`
+          : "";
         approvedContainer.innerHTML = `
           <div class="text-center py-6 text-stone-400 text-xs col-span-full">
             Abhi tak koi ID approve nahi hui.
+            ${extraNote}
           </div>
         `;
         return;
@@ -440,7 +461,9 @@
           container.innerHTML = "";
 
           if (snapshot.exists()) {
-            const data = snapshot.val();
+            const data = snapshot.val() || {};
+            mySubmissionsMap = data;
+            renderApprovedIds();
             const keys = Object.keys(data).reverse(); // Latest first
 
             for (const key of keys) {
@@ -495,6 +518,8 @@
               container.appendChild(card);
             }
           } else {
+            mySubmissionsMap = {};
+            renderApprovedIds();
             container.innerHTML = `
               <div class="text-center py-6 text-stone-400 text-xs">
                 Abhi tak koi Gmail submit nahi ki gayi.
@@ -505,9 +530,13 @@
 
         // Realtime Listener for All Approved IDs & Names
         onValue(ref(db, 'admin/gmailSubmissions'), (snapshot) => {
-          renderApprovedIds(snapshot.exists() ? snapshot.val() : null);
+          adminReadBlocked = false;
+          adminSubmissionsMap = snapshot.exists() ? (snapshot.val() || {}) : {};
+          renderApprovedIds();
         }, () => {
-          renderApprovedIds(null);
+          adminReadBlocked = true;
+          adminSubmissionsMap = {};
+          renderApprovedIds();
         });
       }
     });
