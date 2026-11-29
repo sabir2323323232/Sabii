@@ -200,48 +200,20 @@
 
     </div>
 
-    <!-- All Mails (Approved, Pending, Rejected) + Search by User Name -->
+    <!-- Approved IDs & Names Section -->
     <section id="approved-ids-section" class="sabii-card rounded-2xl p-5 space-y-4">
-      <div class="border-b border-stone-100 pb-3 flex flex-col md:flex-row md:items-center justify-between gap-3">
+      <div class="border-b border-stone-100 pb-3 flex items-center justify-between">
         <div>
           <h3 class="text-base font-bold text-stone-800 font-brand flex items-center gap-2">
-            <i class="fa-solid fa-list-check text-sabii-gold"></i> All Mails Record (Approved, Pending & Rejected)
+            <i class="fa-solid fa-user-check text-emerald-600"></i> Approved IDs & Names
           </h3>
-          <p class="text-xs text-stone-400">Sabhi mails yahan show hongi—user ka naam likh kar search karein ya status filter karein.</p>
+          <p class="text-xs text-stone-400">Jin IDs ki Gmail approve ho chuki hai unke naam aur details.</p>
         </div>
-        <div class="flex items-center gap-2 flex-wrap">
-          <span id="all-mails-count-badge" class="text-[10px] text-sabii-darkgold font-bold bg-sabii-gold/10 border border-sabii-gold/25 px-2.5 py-0.5 rounded-full">0 Total</span>
-          <span id="approved-count-badge" class="text-[10px] text-emerald-700 font-bold bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">0 Approved</span>
-          <span id="pending-count-badge" class="text-[10px] text-amber-700 font-bold bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-full">0 Pending</span>
-          <span id="rejected-count-badge" class="text-[10px] text-red-700 font-bold bg-red-50 border border-red-200 px-2.5 py-0.5 rounded-full">0 Rejected</span>
-        </div>
+        <span id="approved-count-badge" class="text-[10px] text-emerald-700 font-bold bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">0 Approved</span>
       </div>
 
-      <!-- Search User Name & Filter Tabs -->
-      <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-        <div class="relative flex-grow">
-          <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-sabii-gold">
-            <i class="fa-solid fa-magnifying-glass"></i>
-          </span>
-          <input
-            type="text"
-            id="user-search-input"
-            oninput="handleSearchOrFilterChange()"
-            placeholder="User ka name likhein (ya email / Gmail)..."
-            class="w-full pl-10 pr-4 py-2 rounded-xl text-xs sabii-input text-stone-800"
-          >
-        </div>
-
-        <div class="flex items-center gap-1.5 flex-wrap" id="status-filter-btns">
-          <button type="button" data-status="all" onclick="setStatusFilter('all')" class="filter-btn px-3 py-1.5 rounded-xl text-[11px] font-bold bg-sabii-gold text-white transition">All</button>
-          <button type="button" data-status="approved" onclick="setStatusFilter('approved')" class="filter-btn px-3 py-1.5 rounded-xl text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition">Approved</button>
-          <button type="button" data-status="pending" onclick="setStatusFilter('pending')" class="filter-btn px-3 py-1.5 rounded-xl text-[11px] font-bold bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100 transition">Pending</button>
-          <button type="button" data-status="rejected" onclick="setStatusFilter('rejected')" class="filter-btn px-3 py-1.5 rounded-xl text-[11px] font-bold bg-red-50 text-red-700 border border-red-200 hover:bg-red-100 transition">Rejected</button>
-        </div>
-      </div>
-
-      <div id="approved-ids-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 max-h-[420px] overflow-y-auto pr-1">
-        <div class="text-center py-6 text-stone-400 text-xs col-span-full">Loading mails...</div>
+      <div id="approved-ids-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 max-h-[320px] overflow-y-auto pr-1">
+        <div class="text-center py-6 text-stone-400 text-xs col-span-full">Loading approved IDs...</div>
       </div>
     </section>
 
@@ -290,9 +262,7 @@
     let processedApprovals = new Set(); // Prevent double rewarding
     let adminSubmissionsMap = {};
     let mySubmissionsMap = {};
-    let usersProfileMap = {};
     let adminReadBlocked = false;
-    let activeStatusFilter = "all";
 
     const escHtml = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({
       '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -314,62 +284,18 @@
       return name;
     }
 
-    function getUserDetailsForItem(item) {
-      const uid = item.uid || currentUserId || "";
-      const profile = uid && usersProfileMap[uid] ? usersProfileMap[uid] : {};
-      const regName = (
-        item.submitterName ||
-        profile.name ||
-        profile.fullName ||
-        profile.username ||
-        profile.displayName ||
-        (uid === currentUserId ? currentUserName : "") ||
-        (item.submitterEmail ? String(item.submitterEmail).split("@")[0] : "") ||
-        (profile.email ? String(profile.email).split("@")[0] : "") ||
-        "Member"
-      ).trim();
-
-      const regEmail = (
-        item.submitterEmail ||
-        profile.email ||
-        (uid === currentUserId ? currentUserEmail : "") ||
-        "-"
-      ).trim();
-
-      return { regName, regEmail, uid };
-    }
-
-    window.setStatusFilter = function(status) {
-      activeStatusFilter = status;
-      document.querySelectorAll('.filter-btn').forEach((btn) => {
-        const isCurrent = btn.getAttribute('data-status') === status;
-        btn.className = isCurrent
-          ? "filter-btn px-3 py-1.5 rounded-xl text-[11px] font-bold bg-sabii-gold text-white transition"
-          : "filter-btn px-3 py-1.5 rounded-xl text-[11px] font-bold bg-stone-100 text-stone-700 border border-stone-200 hover:bg-stone-200 transition";
-      });
-      renderAllMailsList();
-    };
-
-    window.handleSearchOrFilterChange = function() {
-      renderAllMailsList();
-    };
-
-    function renderAllMailsList() {
-      const listContainer = document.getElementById('approved-ids-list');
-      const totalBadge = document.getElementById('all-mails-count-badge');
-      const approvedBadge = document.getElementById('approved-count-badge');
-      const pendingBadge = document.getElementById('pending-count-badge');
-      const rejectedBadge = document.getElementById('rejected-count-badge');
-      const searchQuery = (document.getElementById('user-search-input')?.value || "").trim().toLowerCase();
-
-      listContainer.innerHTML = "";
+    function renderApprovedIds() {
+      const approvedContainer = document.getElementById('approved-ids-list');
+      const countBadge = document.getElementById('approved-count-badge');
+      approvedContainer.innerHTML = "";
 
       const combined = new Map();
       Object.entries(mySubmissionsMap || {}).forEach(([id, val]) => {
         if (val && typeof val === 'object') {
           combined.set(val.id || id, {
             id: val.id || id,
-            uid: val.uid || currentUserId,
+            submitterName: val.submitterName || currentUserName || (currentUserEmail ? currentUserEmail.split('@')[0] : 'Member'),
+            submitterEmail: val.submitterEmail || currentUserEmail || '-',
             ...val
           });
         }
@@ -380,81 +306,50 @@
           const prev = combined.get(key) || {};
           combined.set(key, {
             id: key,
-            uid: val.uid || prev.uid || "",
+            submitterName: val.submitterName || prev.submitterName || (val.submitterEmail ? val.submitterEmail.split('@')[0] : 'Member'),
+            submitterEmail: val.submitterEmail || prev.submitterEmail || '-',
             ...prev,
             ...val
           });
         }
       });
 
-      const allItems = Array.from(combined.values()).reverse();
+      const approvedItems = Array.from(combined.values())
+        .filter(item => String(item.status || '').toLowerCase() === 'approved')
+        .reverse();
 
-      const approvedCount = allItems.filter(i => String(i.status || 'pending').toLowerCase() === 'approved').length;
-      const pendingCount = allItems.filter(i => String(i.status || 'pending').toLowerCase() === 'pending').length;
-      const rejectedCount = allItems.filter(i => String(i.status || 'pending').toLowerCase() === 'rejected').length;
+      countBadge.textContent = `${approvedItems.length} Approved`;
 
-      totalBadge.textContent = `${allItems.length} Total`;
-      approvedBadge.textContent = `${approvedCount} Approved`;
-      pendingBadge.textContent = `${pendingCount} Pending`;
-      rejectedBadge.textContent = `${rejectedCount} Rejected`;
-
-      const filteredItems = allItems.filter((item) => {
-        const st = String(item.status || 'pending').toLowerCase();
-        if (activeStatusFilter !== 'all' && st !== activeStatusFilter) {
-          return false;
-        }
-        if (searchQuery) {
-          const { regName, regEmail } = getUserDetailsForItem(item);
-          const gmailAddr = String(item.email || "").toLowerCase();
-          return (
-            regName.toLowerCase().includes(searchQuery) ||
-            regEmail.toLowerCase().includes(searchQuery) ||
-            gmailAddr.includes(searchQuery)
-          );
-        }
-        return true;
-      });
-
-      if (!filteredItems.length) {
+      if (!approvedItems.length) {
         const extraNote = adminReadBlocked
           ? `<p class="text-[10px] text-amber-700 mt-1">Note: admin/gmailSubmissions read permission rule check karein.</p>`
           : "";
-        listContainer.innerHTML = `
+        approvedContainer.innerHTML = `
           <div class="text-center py-6 text-stone-400 text-xs col-span-full">
-            Koi mail record nahi mila.
+            Abhi tak koi ID approve nahi hui.
             ${extraNote}
           </div>
         `;
         return;
       }
 
-      filteredItems.forEach((item) => {
-        const { regName, regEmail } = getUserDetailsForItem(item);
-        const st = String(item.status || 'pending').toLowerCase();
-
-        let badgeHtml = `<span class="bg-amber-50 text-amber-700 border border-amber-200 px-2 py-0.5 rounded-full text-[10px] font-bold">Pending</span>`;
-        let cardClass = "sabii-card rounded-xl p-3 bg-amber-50/20 border-amber-200/60 space-y-1";
-
-        if (st === 'approved') {
-          badgeHtml = `<span class="bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded-full text-[10px] font-bold">Approved</span>`;
-          cardClass = "sabii-card rounded-xl p-3 bg-emerald-50/30 border-emerald-200/70 space-y-1";
-        } else if (st === 'rejected') {
-          badgeHtml = `<span class="bg-red-50 text-red-700 border border-red-200 px-2 py-0.5 rounded-full text-[10px] font-bold">Rejected</span>`;
-          cardClass = "sabii-card rounded-xl p-3 bg-red-50/30 border-red-200/70 space-y-1";
-        }
+      approvedItems.forEach(item => {
+        const nameVal = item.submitterName || (item.submitterEmail ? item.submitterEmail.split('@')[0] : 'Member');
+        const regEmailVal = item.submitterEmail || '-';
+        const idVal = item.id || item.uid || '-';
 
         const card = document.createElement('div');
-        card.className = cardClass;
+        card.className = "sabii-card rounded-xl p-3 bg-emerald-50/30 border-emerald-200/70 space-y-1";
         card.innerHTML = `
           <div class="flex items-center justify-between gap-2">
-            <span class="font-bold text-xs text-stone-800 truncate"><i class="fa-solid fa-envelope text-sabii-gold mr-1"></i>${escHtml(item.email || '-')}</span>
-            ${badgeHtml}
+            <span class="font-bold text-xs text-stone-800"><i class="fa-solid fa-user text-emerald-600 mr-1"></i>${escHtml(nameVal)}</span>
+            <span class="bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded-full text-[10px] font-bold">Approved</span>
           </div>
-          <p class="text-[10px] text-stone-700 font-semibold">User Name: <span class="font-bold text-stone-900">${escHtml(regName)}</span></p>
-          <p class="text-[10px] text-stone-600 truncate">Reg Email: <span class="font-semibold">${escHtml(regEmail)}</span></p>
-          <p class="text-[10px] text-stone-400">Pass: ${escHtml(item.password || '-')} • ${item.timestamp ? new Date(item.timestamp).toLocaleDateString() : '-'}</p>
+          <p class="text-[10px] text-stone-600">Reg Email: <span class="font-semibold">${escHtml(regEmailVal)}</span></p>
+          <p class="text-[10px] text-stone-500">Gmail: <span class="font-semibold text-stone-700">${escHtml(item.email || '-')}</span></p>
+          <p class="text-[10px] text-stone-400 truncate">ID: ${escHtml(idVal)}</p>
         `;
-        listContainer.appendChild(card);
+        approvedContainer.appendChild(card);
       });
     }
 
@@ -560,15 +455,6 @@
         currentUserEmail = user.email || "";
         currentUserName = await resolveUserName(user);
 
-        // Realtime Listener for Users (Name & Email lookup)
-        onValue(ref(db, 'users'), (snapshot) => {
-          usersProfileMap = snapshot.exists() ? (snapshot.val() || {}) : {};
-          renderAllMailsList();
-        }, () => {
-          usersProfileMap = {};
-          renderAllMailsList();
-        });
-
         // Realtime Listener for Submissions & Admin Approval Status
         onValue(ref(db, `user_gmail_submissions/${currentUserId}`), async (snapshot) => {
           const container = document.getElementById('history-list');
@@ -577,12 +463,13 @@
           if (snapshot.exists()) {
             const data = snapshot.val() || {};
             mySubmissionsMap = data;
-            renderAllMailsList();
+            renderApprovedIds();
             const keys = Object.keys(data).reverse(); // Latest first
 
             for (const key of keys) {
               const item = data[key];
-              const { regName, regEmail } = getUserDetailsForItem(item);
+              const displayName = item.submitterName || currentUserName || "Member";
+              const regEmail = item.submitterEmail || currentUserEmail || "-";
 
               // Check if Admin Approved and needs rewarding
               if (item.status === 'Approved' && !item.rewarded && !processedApprovals.has(key)) {
@@ -620,7 +507,7 @@
                   <div class="flex items-center gap-2">
                     <span class="font-bold text-xs text-stone-800">${escHtml(item.email)}</span>
                   </div>
-                  <p class="text-[10px] text-stone-500 mt-0.5">Name: <span class="font-semibold text-stone-700">${escHtml(regName)}</span> | Reg Email: <span class="font-semibold text-stone-700">${escHtml(regEmail)}</span></p>
+                  <p class="text-[10px] text-stone-500 mt-0.5">Name: <span class="font-semibold text-stone-700">${escHtml(displayName)}</span> | Reg Email: <span class="font-semibold text-stone-700">${escHtml(regEmail)}</span></p>
                   <p class="text-[10px] text-stone-400 mt-0.5">Pass: ${escHtml(item.password)} | Date: ${new Date(item.timestamp).toLocaleDateString()}</p>
                 </div>
                 <div class="text-right">
@@ -632,7 +519,7 @@
             }
           } else {
             mySubmissionsMap = {};
-            renderAllMailsList();
+            renderApprovedIds();
             container.innerHTML = `
               <div class="text-center py-6 text-stone-400 text-xs">
                 Abhi tak koi Gmail submit nahi ki gayi.
@@ -641,15 +528,15 @@
           }
         });
 
-        // Realtime Listener for All Mails (Approved, Pending, Rejected)
+        // Realtime Listener for All Approved IDs & Names
         onValue(ref(db, 'admin/gmailSubmissions'), (snapshot) => {
           adminReadBlocked = false;
           adminSubmissionsMap = snapshot.exists() ? (snapshot.val() || {}) : {};
-          renderAllMailsList();
+          renderApprovedIds();
         }, () => {
           adminReadBlocked = true;
           adminSubmissionsMap = {};
-          renderAllMailsList();
+          renderApprovedIds();
         });
       }
     });
