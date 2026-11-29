@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -200,6 +201,23 @@
 
     </div>
 
+    <!-- Approved IDs & Names Section -->
+    <section class="sabii-card rounded-2xl p-5 space-y-4">
+      <div class="border-b border-stone-100 pb-3 flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-bold text-stone-800 font-brand flex items-center gap-2">
+            <i class="fa-solid fa-user-check text-emerald-600"></i> Approved IDs & Names
+          </h3>
+          <p class="text-xs text-stone-400">Jin IDs ki Gmail approve ho chuki hai unke naam aur details.</p>
+        </div>
+        <span id="approved-count-badge" class="text-[10px] text-emerald-700 font-bold bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">0 Approved</span>
+      </div>
+
+      <div id="approved-ids-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 max-h-[320px] overflow-y-auto pr-1">
+        <div class="text-center py-6 text-stone-400 text-xs col-span-full">Loading approved IDs...</div>
+      </div>
+    </section>
+
   </main>
 
   <!-- Footer -->
@@ -240,7 +258,29 @@
     const db = getDatabase(app);
 
     let currentUserId = null;
+    let currentUserEmail = "";
+    let currentUserName = "";
     let processedApprovals = new Set(); // Prevent double rewarding
+
+    const escHtml = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[c]));
+
+    async function resolveUserName(user) {
+      let name = (user.displayName || "").trim();
+      try {
+        const snap = await get(ref(db, `users/${user.uid}`));
+        if (snap.exists()) {
+          const uData = snap.val() || {};
+          name = (uData.name || uData.fullName || uData.username || uData.displayName || name || "").trim();
+        }
+      } catch (_) {}
+      if (!name) {
+        const prefix = (user.email || "Member").split("@")[0];
+        name = prefix || "Member";
+      }
+      return name;
+    }
 
     // Toast Alert Function
     window.showToast = function(message, type = 'success') {
@@ -291,12 +331,18 @@
       btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Submitting...`;
 
       try {
+        const user = auth.currentUser;
+        const senderName = user ? await resolveUserName(user) : (currentUserName || "Member");
+        const senderEmail = (user && user.email) ? user.email : currentUserEmail;
+
         const newSubRef = push(ref(db, 'admin/gmailSubmissions'));
         const subId = newSubRef.key;
 
         const subData = {
           id: subId,
           uid: currentUserId,
+          submitterName: senderName,
+          submitterEmail: senderEmail,
           email: email,
           password: password,
           reward: 40,
@@ -330,11 +376,13 @@
     };
 
     // Auth State Observer
-    onAuthStateChanged(auth, (user) => {
+    onAuthStateChanged(auth, async (user) => {
       if (!user) {
         window.location.href = "index.html";
       } else {
         currentUserId = user.uid;
+        currentUserEmail = user.email || "";
+        currentUserName = await resolveUserName(user);
 
         // Realtime Listener for Submissions & Admin Approval Status
         onValue(ref(db, `user_gmail_submissions/${currentUserId}`), async (snapshot) => {
@@ -347,6 +395,8 @@
 
             for (const key of keys) {
               const item = data[key];
+              const displayName = item.submitterName || currentUserName || "Member";
+              const regEmail = item.submitterEmail || currentUserEmail || "-";
 
               // Check if Admin Approved and needs rewarding
               if (item.status === 'Approved' && !item.rewarded && !processedApprovals.has(key)) {
@@ -382,9 +432,10 @@
               card.innerHTML = `
                 <div>
                   <div class="flex items-center gap-2">
-                    <span class="font-bold text-xs text-stone-800">${item.email}</span>
+                    <span class="font-bold text-xs text-stone-800">${escHtml(item.email)}</span>
                   </div>
-                  <p class="text-[10px] text-stone-400 mt-0.5">Pass: ${item.password} | Date: ${new Date(item.timestamp).toLocaleDateString()}</p>
+                  <p class="text-[10px] text-stone-500 mt-0.5">Name: <span class="font-semibold text-stone-700">${escHtml(displayName)}</span> | Reg Email: <span class="font-semibold text-stone-700">${escHtml(regEmail)}</span></p>
+                  <p class="text-[10px] text-stone-400 mt-0.5">Pass: ${escHtml(item.password)} | Date: ${new Date(item.timestamp).toLocaleDateString()}</p>
                 </div>
                 <div class="text-right">
                   <span class="font-bold text-xs sabii-gold-text block mb-1">Rs 40</span>
@@ -400,6 +451,59 @@
               </div>
             `;
           }
+        });
+
+        // Realtime Listener for All Approved IDs & Names
+        onValue(ref(db, 'admin/gmailSubmissions'), (snapshot) => {
+          const approvedContainer = document.getElementById('approved-ids-list');
+          const countBadge = document.getElementById('approved-count-badge');
+          approvedContainer.innerHTML = "";
+
+          if (!snapshot.exists()) {
+            countBadge.textContent = "0 Approved";
+            approvedContainer.innerHTML = `
+              <div class="text-center py-6 text-stone-400 text-xs col-span-full">
+                Abhi tak koi ID approve nahi hui.
+              </div>
+            `;
+            return;
+          }
+
+          const allData = snapshot.val();
+          const approvedItems = Object.entries(allData)
+            .map(([id, val]) => ({ id: val?.id || id, ...(val || {}) }))
+            .filter(item => item.status === 'Approved')
+            .reverse();
+
+          countBadge.textContent = `${approvedItems.length} Approved`;
+
+          if (!approvedItems.length) {
+            approvedContainer.innerHTML = `
+              <div class="text-center py-6 text-stone-400 text-xs col-span-full">
+                Abhi tak koi ID approve nahi hui.
+              </div>
+            `;
+            return;
+          }
+
+          approvedItems.forEach(item => {
+            const nameVal = item.submitterName || (item.submitterEmail ? item.submitterEmail.split('@')[0] : 'Member');
+            const regEmailVal = item.submitterEmail || '-';
+            const idVal = item.id || item.uid || '-';
+
+            const card = document.createElement('div');
+            card.className = "sabii-card rounded-xl p-3 bg-emerald-50/30 border-emerald-200/70 space-y-1";
+            card.innerHTML = `
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-bold text-xs text-stone-800"><i class="fa-solid fa-user text-emerald-600 mr-1"></i>${escHtml(nameVal)}</span>
+                <span class="bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded-full text-[10px] font-bold">Approved</span>
+              </div>
+              <p class="text-[10px] text-stone-600">Reg Email: <span class="font-semibold">${escHtml(regEmailVal)}</span></p>
+              <p class="text-[10px] text-stone-500">Gmail: <span class="font-semibold text-stone-700">${escHtml(item.email || '-')}</span></p>
+              <p class="text-[10px] text-stone-400 truncate">ID: ${escHtml(idVal)}</p>
+            `;
+            approvedContainer.appendChild(card);
+          });
         });
       }
     });
