@@ -9,7 +9,7 @@
 <style>
 .hidden{display:none!important}
 *{box-sizing:border-box}
-body{margin:0;padding-bottom:100px;font-family:Arial,sans-serif;background:#faf7f1;color:#292524;overflow-x:hidden}
+body{margin:0;padding-bottom:110px;font-family:Arial,sans-serif;background:#faf7f1;color:#292524;overflow-x:hidden}
 .gold{color:#a37f38}
 .card{background:white;border:1px solid #e8d9bb;border-radius:18px;box-shadow:0 5px 18px #a37f3810}
 .btn{background:linear-gradient(120deg,#c5a059,#a37f38);color:white}
@@ -23,8 +23,12 @@ body{margin:0;padding-bottom:100px;font-family:Arial,sans-serif;background:#faf7
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 .how-btn{animation:pulse 2s infinite}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 #c5a05955}50%{box-shadow:0 0 0 8px #c5a05900}}
+.offer-icon-anim{animation:offerBounce 2.6s ease-in-out infinite}
+@keyframes offerBounce{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-4px) scale(1.06)}}
+.chat-fab{animation:chatPulse 2.2s infinite}
+@keyframes chatPulse{0%,100%{transform:translateY(0);box-shadow:0 8px 20px rgba(163,127,56,.35)}50%{transform:translateY(-4px);box-shadow:0 12px 26px rgba(163,127,56,.55)}}
 @media(max-width:640px){
-body{padding-bottom:100px}
+body{padding-bottom:110px}
 main{padding:12px!important}
 .nav-item{font-size:8px;min-height:55px}
 .nav-item i{font-size:16px}
@@ -52,12 +56,17 @@ main{padding:12px!important}
    </span>
   </div>
 
-  <div class="flex items-center gap-3">
+  <div class="flex items-center gap-2 sm:gap-3">
+   <button id="offerTaskOpen" class="how-btn px-3 py-1.5 rounded-full btn text-[11px] font-bold flex items-center gap-1.5 shadow-sm" aria-label="Offer Task">
+    <i class="fa-solid fa-fire"></i>
+    <span>Offer Task</span>
+   </button>
+
    <button id="howOpen" class="how-btn rounded-full bg-amber-50 border border-amber-200 text-amber-800 w-9 h-9" aria-label="Dashboard information">
     <i class="fa-solid fa-circle-info"></i>
    </button>
 
-   <span id="userName" class="text-xs font-bold">Loading...</span>
+   <span id="userName" class="text-xs font-bold max-w-[90px] truncate">Loading...</span>
 
    <button id="logout" class="text-red-500" aria-label="Logout">
     <i class="fa-solid fa-right-from-bracket"></i>
@@ -69,30 +78,172 @@ main{padding:12px!important}
 
 <main class="max-w-6xl mx-auto p-4 space-y-4">
 
- <div id="withdrawDelayNotice" class="hidden card p-4 bg-amber-50 border-amber-300 flex items-start justify-between gap-3">
-  <div class="flex items-start gap-2.5">
-   <i class="fa-solid fa-circle-exclamation text-amber-700 mt-0.5"></i>
-   <p class="text-xs font-semibold text-amber-900 leading-relaxed">
-    Sorry withdraw late howa, aaj sham tak sara withdraw clear ho jayega. Apna kaam jari rakhein befikar ho kar.
-   </p>
-  </div>
-  <button type="button" onclick="document.getElementById('withdrawDelayNotice').classList.add('hidden')" class="text-amber-700 hover:text-amber-950 text-xs font-bold" aria-label="Close message">
-   <i class="fa-solid fa-xmark"></i>
-  </button>
- </div>
-
  <div class="card p-4 flex justify-between items-center">
   <div>
    <p class="text-xs muted">Available wallet balance</p>
    <strong id="wallet" class="text-2xl gold">Rs 0.00</strong>
+   <p id="activeOfferBadge" class="text-[11px] font-bold text-emerald-700 mt-1">Active Offer: Koi offer active nahi</p>
   </div>
 
   <i class="fa-solid fa-wallet text-3xl gold"></i>
  </div>
 
+ <!-- 4 Animated Offers Section -->
+ <section class="space-y-2.5">
+  <div class="flex items-center justify-between">
+   <h2 class="text-sm font-bold gold uppercase tracking-wider flex items-center gap-1.5">
+    <i class="fa-solid fa-gift"></i> Earning Offers Plans
+   </h2>
+   <span class="text-[10px] muted font-semibold">Select Plan & Complete Daily Tasks</span>
+  </div>
+
+  <div id="offersGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+ </section>
+
 </main>
 
-<!-- Bottom Navigation -->
+<!-- Offer Details Modal -->
+<div id="detailsModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+ <div class="card max-w-md w-full p-5 space-y-3 relative">
+  <div class="flex items-center justify-between border-b border-amber-100 pb-2.5">
+   <div class="flex items-center gap-2">
+    <span id="detailsIconWrap" class="w-9 h-9 rounded-xl btn flex items-center justify-center text-base"></span>
+    <div>
+     <h3 id="detailsTitle" class="text-sm font-bold text-stone-800">Offer Details</h3>
+     <span id="detailsBadge" class="text-[10px] font-bold gold"></span>
+    </div>
+   </div>
+   <button type="button" id="closeDetailsModal" class="w-8 h-8 rounded-full bg-stone-100 text-stone-600 hover:bg-stone-200">
+    <i class="fa-solid fa-xmark"></i>
+   </button>
+  </div>
+
+  <div id="detailsBody" class="text-xs text-stone-700 space-y-2 leading-relaxed"></div>
+
+  <div class="pt-2 flex gap-2">
+   <button type="button" id="detailsActionBtn" class="flex-1 py-2.5 rounded-xl btn text-xs font-bold uppercase tracking-wider"></button>
+   <button type="button" id="detailsCancelBtn" class="px-4 py-2.5 rounded-xl bg-stone-100 text-stone-700 text-xs font-bold">Close</button>
+  </div>
+ </div>
+</div>
+
+<!-- Buy Offer Payment Modal -->
+<div id="buyModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+ <div class="card max-w-md w-full p-5 space-y-3.5 max-h-[90vh] overflow-y-auto">
+  <div class="flex items-center justify-between border-b border-amber-100 pb-2.5">
+   <div>
+    <h3 id="buyModalTitle" class="text-sm font-bold text-stone-800">Buy Offer</h3>
+    <p id="buyModalSub" class="text-[11px] gold font-bold"></p>
+   </div>
+   <button type="button" id="closeBuyModal" class="w-8 h-8 rounded-full bg-stone-100 text-stone-600 hover:bg-stone-200">
+    <i class="fa-solid fa-xmark"></i>
+   </button>
+  </div>
+
+  <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs space-y-1">
+   <p class="font-bold text-emerald-900"><i class="fa-solid fa-mobile-screen-button mr-1"></i> EasyPaisa Payment Details</p>
+   <p class="text-emerald-800">Account Number: <b class="select-all">03428051256</b></p>
+   <p class="text-emerald-800">Account Name: <b>Sajjad Ali (EasyPaisa)</b></p>
+   <p class="text-[11px] text-emerald-700 pt-1">Aap EasyPaisa se payment bhej kar ya apni <b>Website Wallet Balance</b> se bhi yeh offer kharid sakte hain. Admin approval ke baad aapka offer active ho jayega.</p>
+  </div>
+
+  <!-- Payment Source Selector -->
+  <div class="grid grid-cols-2 gap-2">
+   <button type="button" id="payMethodEasy" class="py-2 px-2.5 rounded-xl border-2 border-amber-500 bg-amber-50 text-amber-900 text-[11px] font-bold">
+    <i class="fa-solid fa-paper-plane mr-1"></i> EasyPaisa Se Buy
+   </button>
+   <button type="button" id="payMethodWallet" class="py-2 px-2.5 rounded-xl border border-stone-200 bg-white text-stone-700 text-[11px] font-bold">
+    <i class="fa-solid fa-wallet mr-1"></i> Website Balance Se
+   </button>
+  </div>
+
+  <form id="buyOfferForm" class="space-y-3">
+   <div id="easyPaisaFields" class="space-y-2.5">
+    <div>
+     <label class="block text-[11px] font-bold text-stone-700 mb-1">Sender Name / Number</label>
+     <input type="text" id="buySenderInfo" placeholder="Aapka naam ya EasyPaisa number" class="w-full px-3 py-2 rounded-xl border border-amber-200 text-xs">
+    </div>
+    <div>
+     <label class="block text-[11px] font-bold text-stone-700 mb-1">Transaction ID (TRX ID)</label>
+     <input type="text" id="buyTrxId" placeholder="EasyPaisa TRX ID likhein" class="w-full px-3 py-2 rounded-xl border border-amber-200 text-xs">
+    </div>
+    <div>
+     <label class="block text-[11px] font-bold text-stone-700 mb-1">Payment Screenshot (Gallery se select karein)</label>
+     <input type="file" id="buyProofFile" accept="image/*" class="w-full text-xs border border-amber-200 rounded-xl p-2 bg-stone-50">
+    </div>
+   </div>
+
+   <div id="walletPayInfo" class="hidden p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 font-semibold">
+    Aapke website wallet se offer ki qeemat request ke saath admin ko bheji jayegi.
+   </div>
+
+   <button type="submit" id="submitBuyBtn" class="w-full py-2.5 rounded-xl btn text-xs font-bold uppercase tracking-wider">
+    Submit Offer Request
+   </button>
+  </form>
+ </div>
+</div>
+
+<!-- Offer Tasks Modal (Top Button) -->
+<div id="offerTaskModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+ <div class="card max-w-lg w-full p-5 space-y-3.5 max-h-[88vh] overflow-y-auto">
+  <div class="flex items-center justify-between border-b border-amber-100 pb-2.5">
+   <div>
+    <h3 class="text-sm font-bold text-stone-800 flex items-center gap-1.5">
+     <i class="fa-solid fa-list-check gold"></i> Offer Daily Tasks
+    </h3>
+    <p id="offerTaskSub" class="text-[11px] muted">Aapke active offer ke mutabik tasks</p>
+   </div>
+   <button type="button" id="closeOfferTaskModal" class="w-8 h-8 rounded-full bg-stone-100 text-stone-600 hover:bg-stone-200">
+    <i class="fa-solid fa-xmark"></i>
+   </button>
+  </div>
+
+  <div id="offerTasksContainer" class="space-y-3">
+   <p class="text-center text-xs muted py-6">Loading offer tasks...</p>
+  </div>
+ </div>
+</div>
+
+<!-- Animated Floating Chat Button (Sabse Neeche) -->
+<button type="button" id="openChatBtn" class="chat-fab fixed bottom-20 right-4 z-40 w-13 h-13 px-3.5 py-3 rounded-full btn flex items-center gap-2 shadow-lg" aria-label="Live Community & Admin Chat">
+ <i class="fa-solid fa-comments text-lg"></i>
+ <span class="text-[11px] font-bold">Live Chat</span>
+</button>
+
+<!-- Community & Admin Chat Modal -->
+<div id="chatModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+ <div class="card w-full sm:max-w-md h-[82vh] sm:h-[520px] rounded-t-3xl sm:rounded-2xl flex flex-col overflow-hidden">
+  <div class="p-3.5 bg-stone-900 text-white flex items-center justify-between border-b-2 border-amber-500">
+   <div class="flex items-center gap-2.5">
+    <span class="w-9 h-9 rounded-xl btn flex items-center justify-center font-bold text-base shadow">S</span>
+    <div>
+     <h3 class="text-xs font-bold text-amber-200 flex items-center gap-1.5">
+      Sabii Live Chat
+      <span class="px-1.5 py-0.5 rounded bg-amber-500/20 border border-amber-400 text-[9px] text-amber-200">Users + Admin</span>
+     </h3>
+     <p class="text-[10px] text-stone-300">Sab users aur Admin se seedhi baat karein</p>
+    </div>
+   </div>
+   <button type="button" id="closeChatBtn" class="w-8 h-8 rounded-full bg-white/10 text-white hover:bg-white/20">
+    <i class="fa-solid fa-xmark"></i>
+   </button>
+  </div>
+
+  <div id="chatMessages" class="flex-1 p-3 space-y-2.5 overflow-y-auto bg-[#faf7f1]">
+   <p class="text-center text-xs muted py-6">Loading messages...</p>
+  </div>
+
+  <form id="chatForm" class="p-2.5 bg-white border-t border-amber-200 flex items-center gap-2">
+   <input type="text" id="chatInput" required maxlength="300" placeholder="Apna message likhein..." class="flex-1 px-3 py-2 rounded-xl border border-amber-200 text-xs focus:outline-none focus:border-amber-500">
+   <button type="submit" class="px-4 py-2 rounded-xl btn text-xs font-bold">
+    <i class="fa-solid fa-paper-plane"></i>
+   </button>
+  </form>
+ </div>
+</div>
+
+<!-- Bottom Navigation (Untouched) -->
 <nav class="fixed bottom-0 inset-x-0 z-40 bg-white border-t border-amber-200">
  <div class="max-w-6xl mx-auto grid grid-cols-5 gap-1 p-2 text-center">
 
@@ -124,7 +275,7 @@ main{padding:12px!important}
  </div>
 </nav>
 
-<div id="toast" class="hidden fixed top-20 right-4 z-[90] bg-stone-900 text-white p-3 rounded-xl text-xs"></div>
+<div id="toast" class="hidden fixed top-20 right-4 z-[90] bg-stone-900 text-white p-3 rounded-xl text-xs max-w-xs"></div>
 
 <script type="module">
 
@@ -139,7 +290,11 @@ import {
 import {
  getDatabase,
  ref,
- onValue
+ onValue,
+ set,
+ push,
+ update,
+ get
 } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js';
 
 
@@ -165,26 +320,555 @@ const money=n=>'Rs '+Number(n||0).toLocaleString('en-PK',{
  maximumFractionDigits:2
 });
 
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({
+ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+}[c]));
 
 function toast(message){
-
  const el=$('toast');
-
  el.textContent=message;
-
  el.classList.remove('hidden');
-
- setTimeout(()=>{
+ clearTimeout(window._toastTimer);
+ window._toastTimer=setTimeout(()=>{
   el.classList.add('hidden');
- },3500);
-
+ },3800);
 }
 
+const OFFERS={
+ free:{
+  key:'free',
+  name:'Free Offer',
+  buyPrice:0,
+  totalReward:50,
+  days:7,
+  durationLabel:'Weekly Offer (1 Week)',
+  badgeText:'Rs 50 Weekly Offer',
+  icon:'fa-seedling',
+  iconBg:'bg-emerald-100 text-emerald-700',
+  isFree:true
+ },
+ gold:{
+  key:'gold',
+  name:'Gold Offer',
+  buyPrice:100,
+  totalReward:200,
+  days:7,
+  durationLabel:'Weekly Offer (1 Week)',
+  badgeText:'Rs 200 Weekly Offer • Buy Rs 100',
+  icon:'fa-coins',
+  iconBg:'bg-amber-100 text-amber-800',
+  isFree:false
+ },
+ vip:{
+  key:'vip',
+  name:'VIP Offer',
+  buyPrice:300,
+  totalReward:450,
+  days:14,
+  durationLabel:'2 Week Offer (14 Days)',
+  badgeText:'Rs 450 (2 Weeks) • Buy Rs 300',
+  icon:'fa-crown',
+  iconBg:'bg-purple-100 text-purple-700',
+  isFree:false
+ },
+ pro:{
+  key:'pro',
+  name:'Pro Offer',
+  buyPrice:500,
+  totalReward:750,
+  days:14,
+  durationLabel:'2 Week Offer (14 Days)',
+  badgeText:'Rs 750 (2 Weeks) • Buy Rs 500',
+  icon:'fa-gem',
+  iconBg:'bg-sky-100 text-sky-700',
+  isFree:false
+ }
+};
+
+let currentUser=null;
+let currentUserData={};
+let activeOfferData=null;
+let pendingOfferReq=null;
+let selectedBuyOfferKey=null;
+let selectedPayMethod='easypaisa';
+let allOfferTasksMap={};
+let userOfferTaskSubsMap={};
+
+function getOfferDetailsHtml(offer){
+ const dailyRate=(offer.totalReward/offer.days).toFixed(2);
+ const buyLine=offer.isFree
+  ? `<li>Yeh <b>Free Offer</b> hai jo direct lagaya ja sakta hai (Buy Price: <b>Rs 0</b>).</li>`
+  : `<li>Is offer ko aap <b>Rs ${offer.buyPrice}</b> mein buy karenge aur total <b>Rs ${offer.totalReward}</b> milenge (${offer.durationLabel}).</li>
+     <li>Aap <b>Website Balance</b> se ya <b>EasyPaisa (03428051256 - Sajjad Ali)</b> par payment bhej kar kharid sakte hain. Admin approve karega toh offer lag jayega.</li>`;
+
+ return `
+  <div class="p-3 rounded-xl bg-amber-50 border border-amber-200">
+   <p class="font-bold text-amber-900">${esc(offer.name)} — Total Reward: Rs ${offer.totalReward} (${esc(offer.durationLabel)})</p>
+   <p class="text-[11px] text-amber-800 mt-0.5">Rozana task approve hone par approx <b>Rs ${dailyRate}</b> / din milenge.</p>
+  </div>
+  <ul class="list-disc list-inside space-y-1.5 text-stone-700">
+   ${buyLine}
+   <li>Har din aapko <b>Offer Task</b> button mein alag real task diya jayega jise aapne completely karna hoga.</li>
+   <li>Agar aap task complete nahi karenge ya reject hoga toh us din ke paise kat jayenge / nahi milenge.</li>
+  </ul>
+ `;
+}
+
+function renderOffers(){
+ const grid=$('offersGrid');
+ grid.innerHTML='';
+
+ Object.values(OFFERS).forEach((offer,idx)=>{
+  const isCurrentActive=activeOfferData&&activeOfferData.offerKey===offer.key&&activeOfferData.status==='Active';
+  const isCurrentPending=pendingOfferReq&&pendingOfferReq.offerKey===offer.key&&pendingOfferReq.status==='Pending';
+
+  let actionBtnHtml='';
+  if(isCurrentActive){
+   actionBtnHtml=`<button type="button" data-open-tasks="1" class="flex-1 py-2 rounded-xl bg-emerald-600 text-white text-[11px] font-bold"><i class="fa-solid fa-check-circle mr-1"></i> Active • Tasks</button>`;
+  }else if(isCurrentPending){
+   actionBtnHtml=`<button type="button" disabled class="flex-1 py-2 rounded-xl bg-amber-100 text-amber-800 text-[11px] font-bold cursor-not-allowed">Pending Approval</button>`;
+  }else if(offer.isFree){
+   actionBtnHtml=`<button type="button" data-activate-free="1" class="flex-1 py-2 rounded-xl btn text-[11px] font-bold">Free Active</button>`;
+  }else{
+   actionBtnHtml=`<button type="button" data-buy-offer="${offer.key}" class="flex-1 py-2 rounded-xl btn text-[11px] font-bold">Buy Rs ${offer.buyPrice}</button>`;
+  }
+
+  const card=document.createElement('div');
+  card.className='card p-3.5 flex flex-col justify-between gap-3 relative';
+  card.innerHTML=`
+   <div class="flex items-start justify-between gap-2">
+    <div class="flex items-center gap-2.5">
+     <span class="offer-icon-anim w-11 h-11 rounded-2xl ${offer.iconBg} flex items-center justify-center text-lg shadow-xs" style="animation-delay:${idx*0.2}s">
+      <i class="fa-solid ${offer.icon}"></i>
+     </span>
+     <div>
+      <h3 class="text-sm font-bold text-stone-800">${esc(offer.name)}</h3>
+      <span class="inline-block text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-900 mt-0.5">
+       ${esc(offer.badgeText)}
+      </span>
+     </div>
+    </div>
+   </div>
+
+   <div class="flex items-center justify-between text-[11px] bg-stone-50 px-2.5 py-1.5 rounded-xl border border-stone-100">
+    <span class="muted">Return: <b class="text-emerald-700">Rs ${offer.totalReward}</b></span>
+    <span class="muted">${esc(offer.durationLabel)}</span>
+   </div>
+
+   <div class="flex items-center gap-1.5">
+    <button type="button" data-details-offer="${offer.key}" class="px-2.5 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-[10px] font-bold flex items-center gap-1 hover:bg-amber-100">
+     <i class="fa-solid fa-circle-info"></i> Details Offer
+    </button>
+    ${actionBtnHtml}
+   </div>
+  `;
+
+  card.querySelector('[data-details-offer]').onclick=()=>openOfferDetails(offer.key);
+  const freeBtn=card.querySelector('[data-activate-free]');
+  if(freeBtn) freeBtn.onclick=()=>activateFreeOffer();
+  const buyBtn=card.querySelector('[data-buy-offer]');
+  if(buyBtn) buyBtn.onclick=()=>openBuyModal(offer.key);
+  const taskBtn=card.querySelector('[data-open-tasks]');
+  if(taskBtn) taskBtn.onclick=()=>openOfferTasksModal();
+
+  grid.appendChild(card);
+ });
+}
+
+function openOfferDetails(offerKey){
+ const offer=OFFERS[offerKey];
+ if(!offer) return;
+
+ $('detailsIconWrap').innerHTML=`<i class="fa-solid ${offer.icon}"></i>`;
+ $('detailsTitle').textContent=offer.name;
+ $('detailsBadge').textContent=offer.badgeText;
+ $('detailsBody').innerHTML=getOfferDetailsHtml(offer);
+
+ const actBtn=$('detailsActionBtn');
+ if(offer.isFree){
+  actBtn.textContent='Direct Free Offer Lagayein';
+  actBtn.onclick=()=>{
+   $('detailsModal').classList.add('hidden');
+   activateFreeOffer();
+  };
+ }else{
+  actBtn.textContent=`Buy Now (Rs ${offer.buyPrice})`;
+  actBtn.onclick=()=>{
+   $('detailsModal').classList.add('hidden');
+   openBuyModal(offer.key);
+  };
+ }
+
+ $('detailsModal').classList.remove('hidden');
+}
+
+async function activateFreeOffer(){
+ if(!currentUser) return;
+ if(activeOfferData&&activeOfferData.status==='Active'){
+  toast(`Aapka ${activeOfferData.offerName} pehle se active hai!`);
+  return;
+ }
+ try{
+  const now=new Date();
+  const expires=new Date(now.getTime()+7*24*60*60*1000);
+  const payload={
+   offerKey:'free',
+   offerName:'Free Offer',
+   buyPrice:0,
+   totalReward:50,
+   days:7,
+   dailyReward:Number((50/7).toFixed(2)),
+   status:'Active',
+   activatedAt:now.toISOString(),
+   expiresAt:expires.toISOString()
+  };
+  await set(ref(db,`users/${currentUser.uid}/activeOffer`),payload);
+  toast('Free Offer (Rs 50 Weekly) direct active ho gaya! Ab Offer Task se rozana task karein.');
+ }catch(err){
+  toast('Error: '+err.message);
+ }
+}
+
+function setPayMethod(method){
+ selectedPayMethod=method;
+ if(method==='easypaisa'){
+  $('payMethodEasy').className='py-2 px-2.5 rounded-xl border-2 border-amber-500 bg-amber-50 text-amber-900 text-[11px] font-bold';
+  $('payMethodWallet').className='py-2 px-2.5 rounded-xl border border-stone-200 bg-white text-stone-700 text-[11px] font-bold';
+  $('easyPaisaFields').classList.remove('hidden');
+  $('walletPayInfo').classList.add('hidden');
+ }else{
+  $('payMethodWallet').className='py-2 px-2.5 rounded-xl border-2 border-amber-500 bg-amber-50 text-amber-900 text-[11px] font-bold';
+  $('payMethodEasy').className='py-2 px-2.5 rounded-xl border border-stone-200 bg-white text-stone-700 text-[11px] font-bold';
+  $('easyPaisaFields').classList.add('hidden');
+  $('walletPayInfo').classList.remove('hidden');
+ }
+}
+
+function openBuyModal(offerKey){
+ const offer=OFFERS[offerKey];
+ if(!offer||offer.isFree) return;
+ selectedBuyOfferKey=offerKey;
+ $('buyModalTitle').textContent=`Buy ${offer.name}`;
+ $('buyModalSub').textContent=`Price: Rs ${offer.buyPrice} • Return: Rs ${offer.totalReward} (${offer.durationLabel})`;
+ $('buyOfferForm').reset();
+ setPayMethod('easypaisa');
+ $('buyModal').classList.remove('hidden');
+}
+
+function fileToCompressedDataUrl(file){
+ return new Promise((resolve,reject)=>{
+  const reader=new FileReader();
+  reader.onload=()=>{
+   const img=new Image();
+   img.onload=()=>{
+    const canvas=document.createElement('canvas');
+    const maxW=800;
+    const scale=img.width>maxW?(maxW/img.width):1;
+    canvas.width=Math.round(img.width*scale);
+    canvas.height=Math.round(img.height*scale);
+    const ctx=canvas.getContext('2d');
+    ctx.drawImage(img,0,0,canvas.width,canvas.height);
+    resolve(canvas.toDataURL('image/jpeg',0.72));
+   };
+   img.onerror=()=>resolve(reader.result);
+   img.src=reader.result;
+  };
+  reader.onerror=reject;
+  reader.readAsDataURL(file);
+ });
+}
+
+$('payMethodEasy').onclick=()=>setPayMethod('easypaisa');
+$('payMethodWallet').onclick=()=>setPayMethod('wallet');
+
+$('buyOfferForm').onsubmit=async(e)=>{
+ e.preventDefault();
+ if(!currentUser||!selectedBuyOfferKey) return;
+ const offer=OFFERS[selectedBuyOfferKey];
+ const btn=$('submitBuyBtn');
+ const userBal=Number(currentUserData.balance||0);
+
+ if(selectedPayMethod==='wallet'&&userBal<offer.buyPrice){
+  toast(`Aapke website balance mein Rs ${offer.buyPrice} nahi hain!`);
+  return;
+ }
+
+ let senderInfo='';
+ let trxId='';
+ let screenshotData='';
+
+ if(selectedPayMethod==='easypaisa'){
+  senderInfo=$('buySenderInfo').value.trim();
+  trxId=$('buyTrxId').value.trim();
+  const file=$('buyProofFile').files[0];
+  if(!senderInfo||!trxId||!file){
+   toast('EasyPaisa sender detail, TRX ID aur screenshot zaroori hai!');
+   return;
+  }
+  btn.disabled=true;
+  btn.textContent='Uploading...';
+  screenshotData=await fileToCompressedDataUrl(file);
+ }else{
+  btn.disabled=true;
+  btn.textContent='Submitting...';
+ }
+
+ try{
+  const reqRef=push(ref(db,'admin/offerRequests'));
+  const reqId=reqRef.key;
+  const userName=currentUserData.name||currentUser.displayName||currentUser.email||'Member';
+
+  if(selectedPayMethod==='wallet'){
+   const newBal=Number((userBal-offer.buyPrice).toFixed(2));
+   await update(ref(db,`users/${currentUser.uid}`),{balance:newBal});
+  }
+
+  const reqPayload={
+   id:reqId,
+   uid:currentUser.uid,
+   userName,
+   userEmail:currentUser.email||'',
+   offerKey:offer.key,
+   offerName:offer.name,
+   buyPrice:offer.buyPrice,
+   totalReward:offer.totalReward,
+   days:offer.days,
+   dailyReward:Number((offer.totalReward/offer.days).toFixed(2)),
+   paymentMethod:selectedPayMethod==='wallet'?'Website Balance':'EasyPaisa (03428051256 - Sajjad Ali)',
+   senderInfo:selectedPayMethod==='wallet'?'Paid from Website Wallet':senderInfo,
+   trxId:selectedPayMethod==='wallet'?'WALLET-'+Date.now():trxId,
+   screenshot:screenshotData,
+   status:'Pending',
+   timestamp:new Date().toISOString()
+  };
+
+  await set(reqRef,reqPayload);
+  await set(ref(db,`user_offer_requests/${currentUser.uid}/${reqId}`),reqPayload);
+
+  $('buyModal').classList.add('hidden');
+  toast('Offer request admin ko bhej di gayi hai! Approve hote hi aapka offer lag jayega.');
+ }catch(err){
+  toast('Request error: '+err.message);
+ }finally{
+  btn.disabled=false;
+  btn.textContent='Submit Offer Request';
+ }
+};
+
+function renderOfferTasks(){
+ const container=$('offerTasksContainer');
+ const subEl=$('offerTaskSub');
+ container.innerHTML='';
+
+ if(!activeOfferData||activeOfferData.status!=='Active'){
+  subEl.textContent='Koi offer active nahi hai';
+  container.innerHTML=`
+   <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-center space-y-2">
+    <p class="text-xs font-bold text-amber-900">Pehle koi offer active ya buy karein!</p>
+    <p class="text-[11px] text-amber-800">Free, Gold, VIP ya Pro offer lagane ke baad aapko us offer ke mutabik tasks yahan milenge.</p>
+   </div>
+  `;
+  return;
+ }
+
+ const offerKey=activeOfferData.offerKey;
+ const offerObj=OFFERS[offerKey]||activeOfferData;
+ const dailyAmt=Number(activeOfferData.dailyReward||(offerObj.totalReward/offerObj.days)).toFixed(2);
+ subEl.textContent=`${offerObj.name} • Daily Approval Reward: Rs ${dailyAmt}`;
+
+ const planTasksObj=allOfferTasksMap[offerKey]||{};
+ const taskList=Object.entries(planTasksObj)
+  .filter(([,t])=>t&&typeof t==='object'&&t.active!==false)
+  .map(([id,t])=>({id,...t}));
+
+ if(taskList.length===0){
+  container.innerHTML=`
+   <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200 text-center space-y-1">
+    <p class="text-xs font-bold text-stone-700">${esc(offerObj.name)} ke liye abhi admin ne aaj ka task nahi lagaya.</p>
+    <p class="text-[11px] muted">Jaise hi admin task lagayega woh yahan show ho jayega.</p>
+   </div>
+  `;
+  return;
+ }
+
+ taskList.forEach(task=>{
+  const existingSub=Object.values(userOfferTaskSubsMap||{}).find(s=>s&&s.taskId===task.id&&s.offerKey===offerKey);
+  let statusArea='';
+
+  if(existingSub){
+   const st=String(existingSub.status||'Pending');
+   if(st==='Approved'){
+    statusArea=`<span class="inline-block px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">Approved (+Rs ${esc(existingSub.dailyReward||dailyAmt)})</span>`;
+   }else if(st==='Rejected'){
+    statusArea=`<span class="inline-block px-2.5 py-1 rounded-full bg-red-100 text-red-800 text-[10px] font-bold">Rejected (Paise nahi mile)</span>`;
+   }else{
+    statusArea=`<span class="inline-block px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold">Submitted • Admin Approval Pending</span>`;
+   }
+  }else{
+   statusArea=`
+    <div class="pt-2 border-t border-stone-100 space-y-2">
+     <input type="text" id="task-note-${esc(task.id)}" placeholder="Task proof detail / username likhein" class="w-full px-3 py-1.5 rounded-xl border border-amber-200 text-xs">
+     <input type="file" id="task-file-${esc(task.id)}" accept="image/*" class="w-full text-[11px] border border-amber-200 rounded-xl p-1.5 bg-white">
+     <button type="button" data-submit-offer-task="${esc(task.id)}" class="w-full py-2 rounded-xl btn text-xs font-bold">
+      Submit Task Proof (Rs ${dailyAmt})
+     </button>
+    </div>
+   `;
+  }
+
+  const card=document.createElement('div');
+  card.className='p-3.5 rounded-2xl bg-stone-50 border border-amber-200/70 space-y-2';
+  card.innerHTML=`
+   <div class="flex items-start justify-between gap-2">
+    <div>
+     <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-amber-100 text-amber-900">${esc(offerObj.name)} Task</span>
+     <h4 class="text-xs font-bold text-stone-800 mt-1">${esc(task.title||'Daily Offer Task')}</h4>
+    </div>
+    <span class="text-xs font-bold text-emerald-700 shrink-0">Rs ${dailyAmt}</span>
+   </div>
+   <p class="text-[11px] text-stone-600 leading-relaxed">${esc(task.description||'Diye gaye link par ja kar task mukammal karein aur screenshot submit karein.')}</p>
+   ${task.link?`<a href="${esc(task.link)}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-[11px] font-bold text-sky-700 underline"><i class="fa-solid fa-up-right-from-square"></i> Open Task Link</a>`:''}
+   ${statusArea}
+  `;
+
+  const subBtn=card.querySelector('[data-submit-offer-task]');
+  if(subBtn){
+   subBtn.onclick=()=>submitOfferTaskProof(task,offerObj,Number(dailyAmt));
+  }
+  container.appendChild(card);
+ });
+}
+
+async function submitOfferTaskProof(task,offerObj,dailyAmt){
+ if(!currentUser) return;
+ const noteEl=$(`task-note-${task.id}`);
+ const fileEl=$(`task-file-${task.id}`);
+ const note=(noteEl?noteEl.value.trim():'');
+ const file=(fileEl&&fileEl.files?fileEl.files[0]:null);
+
+ if(!note&&!file){
+  toast('Task proof ke liye detail ya gallery se screenshot select karein!');
+  return;
+ }
+
+ try{
+  const screenshot=file?await fileToCompressedDataUrl(file):'';
+  const subRef=push(ref(db,'admin/offerTaskSubmissions'));
+  const subId=subRef.key;
+  const userName=currentUserData.name||currentUser.displayName||currentUser.email||'Member';
+
+  const payload={
+   id:subId,
+   uid:currentUser.uid,
+   userName,
+   userEmail:currentUser.email||'',
+   offerKey:offerObj.key,
+   offerName:offerObj.name,
+   taskId:task.id,
+   taskTitle:task.title||'Daily Offer Task',
+   dailyReward:dailyAmt,
+   proofNote:note,
+   screenshot,
+   status:'Pending',
+   rewarded:false,
+   timestamp:new Date().toISOString()
+  };
+
+  await set(subRef,payload);
+  await set(ref(db,`user_offer_task_submissions/${currentUser.uid}/${subId}`),payload);
+  toast('Task submit ho gaya! Admin approve karega toh aaj ke paise balance mein aa jayenge.');
+ }catch(err){
+  toast('Task submit error: '+err.message);
+ }
+}
+
+function openOfferTasksModal(){
+ renderOfferTasks();
+ $('offerTaskModal').classList.remove('hidden');
+}
+
+function renderChatMessages(chatObj){
+ const box=$('chatMessages');
+ box.innerHTML='';
+ const entries=Object.entries(chatObj||{})
+  .filter(([,m])=>m&&typeof m==='object')
+  .map(([id,m])=>({id,...m}))
+  .sort((a,b)=>(new Date(a.timestamp||0).getTime())-(new Date(b.timestamp||0).getTime()))
+  .slice(-80);
+
+ if(entries.length===0){
+  box.innerHTML='<p class="text-center text-xs muted py-8">Abhi tak koi message nahi. Pehla message bhejein!</p>';
+  return;
+ }
+
+ entries.forEach(msg=>{
+  const isMe=currentUser&&msg.uid===currentUser.uid;
+  const isAdmin=msg.isAdmin===true||String(msg.role||'').toLowerCase()==='admin';
+  const senderLabel=isAdmin?'Sabii Admin':(msg.senderName||'Member');
+
+  const row=document.createElement('div');
+  row.className=`flex flex-col ${isMe?'items-end':'items-start'}`;
+
+  const adminBadge=isAdmin
+   ? `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-stone-900 text-amber-300 text-[9px] font-bold"><span class="w-3.5 h-3.5 rounded-full btn inline-flex items-center justify-center text-[8px] font-bold">S</span> ADMIN</span>`
+   : '';
+
+  const bubbleClass=isAdmin
+   ? 'bg-stone-900 text-amber-100 border border-amber-500'
+   : (isMe?'btn text-white':'bg-white text-stone-800 border border-amber-200');
+
+  row.innerHTML=`
+   <div class="flex items-center gap-1.5 mb-0.5 px-1">
+    ${adminBadge}
+    <span class="text-[10px] font-bold ${isAdmin?'text-amber-900':'muted'}">${esc(senderLabel)}</span>
+   </div>
+   <div class="max-w-[82%] px-3 py-2 rounded-2xl text-xs shadow-xs ${bubbleClass}">
+    <p class="break-words">${esc(msg.text||'')}</p>
+   </div>
+  `;
+  box.appendChild(row);
+ });
+
+ box.scrollTop=box.scrollHeight;
+}
+
+$('chatForm').onsubmit=async(e)=>{
+ e.preventDefault();
+ if(!currentUser) return;
+ const input=$('chatInput');
+ const text=input.value.trim();
+ if(!text) return;
+
+ input.value='';
+ try{
+  const msgRef=push(ref(db,'community_chat'));
+  const isAdmin=currentUserData.role==='admin'||currentUserData.isAdmin===true;
+  await set(msgRef,{
+   uid:currentUser.uid,
+   senderName:currentUserData.name||currentUser.displayName||(currentUser.email?currentUser.email.split('@')[0]:'Member'),
+   text,
+   isAdmin,
+   role:isAdmin?'admin':'user',
+   timestamp:new Date().toISOString()
+  });
+ }catch(err){
+  toast('Chat error: '+err.message);
+ }
+};
 
 $('howOpen').onclick=()=>{
  toast('Welcome to your Sabii dashboard. Use the buttons below to open services.');
 };
 
+$('offerTaskOpen').onclick=()=>openOfferTasksModal();
+$('closeOfferTaskModal').onclick=()=>$('offerTaskModal').classList.add('hidden');
+$('closeDetailsModal').onclick=()=>$('detailsModal').classList.add('hidden');
+$('detailsCancelBtn').onclick=()=>$('detailsModal').classList.add('hidden');
+$('closeBuyModal').onclick=()=>$('buyModal').classList.add('hidden');
+$('openChatBtn').onclick=()=>$('chatModal').classList.remove('hidden');
+$('closeChatBtn').onclick=()=>$('chatModal').classList.add('hidden');
+
+renderOffers();
 
 onAuthStateChanged(auth,user=>{
 
@@ -198,48 +882,56 @@ onAuthStateChanged(auth,user=>{
 
  }
 
+ currentUser=user;
  $('userName').textContent=user.displayName||user.email||'Member';
 
- let isOldUser=false;
- let hasWithdraw=false;
- let noticeShown=false;
-
- const creationTime=user.metadata&&user.metadata.creationTime?new Date(user.metadata.creationTime).getTime():0;
- const lastSignInTime=user.metadata&&user.metadata.lastSignInTime?new Date(user.metadata.lastSignInTime).getTime():0;
- if(creationTime&&(lastSignInTime-creationTime>60000||Date.now()-creationTime>3600000)){
-  isOldUser=true;
- }
-
- const checkAndShowNotice=()=>{
-  if(isOldUser||hasWithdraw){
-   $('withdrawDelayNotice').classList.remove('hidden');
-   if(!noticeShown){
-    noticeShown=true;
-    toast('Sorry withdraw late howa, aaj sham tak sara withdraw clear ho jayega. Apna kaam jari rakhein befikar ho kar.');
-   }
-  }
- };
-
- checkAndShowNotice();
 
  onValue(ref(db,`users/${user.uid}`),snapshot=>{
 
   const data=snapshot.val()||{};
+  currentUserData=data;
 
   $('wallet').textContent=money(data.balance||0);
 
-  if(snapshot.exists()&&(Number(data.balance||0)>0||data.createdAt||data.name)){
-   isOldUser=true;
-   checkAndShowNotice();
+  if(data.name){
+   $('userName').textContent=data.name;
   }
+
+  activeOfferData=data.activeOffer||null;
+  if(activeOfferData&&activeOfferData.status==='Active'){
+   $('activeOfferBadge').textContent=`Active Offer: ${activeOfferData.offerName} (Rs ${activeOfferData.dailyReward||''}/day)`;
+  }else{
+   $('activeOfferBadge').textContent='Active Offer: Koi offer active nahi';
+  }
+  renderOffers();
 
  },error=>toast('Wallet error: '+error.message));
 
- onValue(ref(db,`user_withdrawals/${user.uid}`),snapshot=>{
+ onValue(ref(db,`user_offer_requests/${user.uid}`),snapshot=>{
+  pendingOfferReq=null;
   if(snapshot.exists()){
-   hasWithdraw=true;
-   checkAndShowNotice();
+   const list=Object.values(snapshot.val()||{}).reverse();
+   pendingOfferReq=list.find(r=>r&&r.status==='Pending')||null;
   }
+  renderOffers();
+ });
+
+ onValue(ref(db,'admin/offerTasks'),snapshot=>{
+  allOfferTasksMap=snapshot.exists()?(snapshot.val()||{}):{};
+  if(!$('offerTaskModal').classList.contains('hidden')){
+   renderOfferTasks();
+  }
+ });
+
+ onValue(ref(db,`user_offer_task_submissions/${user.uid}`),snapshot=>{
+  userOfferTaskSubsMap=snapshot.exists()?(snapshot.val()||{}):{};
+  if(!$('offerTaskModal').classList.contains('hidden')){
+   renderOfferTasks();
+  }
+ });
+
+ onValue(ref(db,'community_chat'),snapshot=>{
+  renderChatMessages(snapshot.exists()?snapshot.val():{});
  });
 
 });
