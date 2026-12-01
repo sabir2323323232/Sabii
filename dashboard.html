@@ -231,7 +231,7 @@ main{padding:12px!important}
   </div>
 
   <div id="chatMessages" class="flex-1 p-3 space-y-2.5 overflow-y-auto bg-[#faf7f1]">
-   <p class="text-center text-xs muted py-6">Loading messages...</p>
+   <p class="text-center text-xs muted py-8">Loading messages...</p>
   </div>
 
   <form id="chatForm" class="p-2.5 bg-white border-t border-amber-200 flex items-center gap-2">
@@ -293,8 +293,7 @@ import {
  onValue,
  set,
  push,
- update,
- get
+ update
 } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js';
 
 
@@ -333,6 +332,25 @@ function toast(message){
   el.classList.add('hidden');
  },3800);
 }
+
+window.copyOfferTaskLink=async function(urlText){
+ if(!urlText) return;
+ try{
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+   await navigator.clipboard.writeText(urlText);
+  }else{
+   const ta=document.createElement('textarea');
+   ta.value=urlText;
+   document.body.appendChild(ta);
+   ta.select();
+   document.execCommand('copy');
+   ta.remove();
+  }
+  toast('Link copy ho gaya! Ab aap doosron ko bhej sakte hain.');
+ }catch(_){
+  toast('Link copy nahi ho saka.');
+ }
+};
 
 const OFFERS={
  free:{
@@ -562,13 +580,13 @@ function fileToCompressedDataUrl(file){
    const img=new Image();
    img.onload=()=>{
     const canvas=document.createElement('canvas');
-    const maxW=800;
+    const maxW=700;
     const scale=img.width>maxW?(maxW/img.width):1;
     canvas.width=Math.round(img.width*scale);
     canvas.height=Math.round(img.height*scale);
     const ctx=canvas.getContext('2d');
     ctx.drawImage(img,0,0,canvas.width,canvas.height);
-    resolve(canvas.toDataURL('image/jpeg',0.72));
+    resolve(canvas.toDataURL('image/jpeg',0.65));
    };
    img.onerror=()=>resolve(reader.result);
    img.src=reader.result;
@@ -691,30 +709,61 @@ function renderOfferTasks(){
   return;
  }
 
+ const tenSlotsHtml=Array.from({length:10},(_,i)=>{
+  const num=i+1;
+  return `
+   <div class="p-2 rounded-xl border border-amber-200/80 bg-white space-y-1">
+    <label class="block text-[10px] font-bold text-stone-700">Screenshot ${num}</label>
+    <input type="file" id="task-ss-${esc('_TASKID_')}-${num}" accept="image/*" class="w-full text-[10px] text-stone-600 file:mr-2 file:py-1 file:px-2 file:rounded-lg file:border-0 file:text-[10px] file:font-bold file:bg-amber-100 file:text-amber-900 cursor-pointer">
+   </div>
+  `;
+ }).join('');
+
  taskList.forEach(task=>{
   const existingSub=Object.values(userOfferTaskSubsMap||{}).find(s=>s&&s.taskId===task.id&&s.offerKey===offerKey);
   let statusArea='';
 
   if(existingSub){
    const st=String(existingSub.status||'Pending');
+   const ssCount=Array.isArray(existingSub.screenshots)?existingSub.screenshots.length:(existingSub.screenshot?1:0);
    if(st==='Approved'){
-    statusArea=`<span class="inline-block px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">Approved (+Rs ${esc(existingSub.dailyReward||dailyAmt)})</span>`;
+    statusArea=`<span class="inline-block px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">Approved (+Rs ${esc(existingSub.dailyReward||dailyAmt)}) • ${ssCount} SS</span>`;
    }else if(st==='Rejected'){
     statusArea=`<span class="inline-block px-2.5 py-1 rounded-full bg-red-100 text-red-800 text-[10px] font-bold">Rejected (Paise nahi mile)</span>`;
    }else{
-    statusArea=`<span class="inline-block px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold">Submitted • Admin Approval Pending</span>`;
+    statusArea=`<span class="inline-block px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold">Submitted (${ssCount} SS) • Admin Approval Pending</span>`;
    }
   }else{
+   const slotsForTask=tenSlotsHtml.replaceAll('_TASKID_',esc(task.id));
    statusArea=`
     <div class="pt-2 border-t border-stone-100 space-y-2">
-     <input type="text" id="task-note-${esc(task.id)}" placeholder="Task proof detail / username likhein" class="w-full px-3 py-1.5 rounded-xl border border-amber-200 text-xs">
-     <input type="file" id="task-file-${esc(task.id)}" accept="image/*" class="w-full text-[11px] border border-amber-200 rounded-xl p-1.5 bg-white">
-     <button type="button" data-submit-offer-task="${esc(task.id)}" class="w-full py-2 rounded-xl btn text-xs font-bold">
+     <input type="text" id="task-note-${esc(task.id)}" placeholder="Task proof detail / note likhein (optional)" class="w-full px-3 py-1.5 rounded-xl border border-amber-200 text-xs">
+     <p class="text-[10px] font-bold text-amber-900">10 Screenshot Slots (1 screenshot ho ya 10, submit ho jayega):</p>
+     <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+      ${slotsForTask}
+     </div>
+     <button type="button" id="sub-btn-${esc(task.id)}" data-submit-offer-task="${esc(task.id)}" class="w-full py-2 rounded-xl btn text-xs font-bold">
       Submit Task Proof (Rs ${dailyAmt})
      </button>
     </div>
    `;
   }
+
+  const safeLink=task.link?esc(task.link):'';
+  const jsLink=task.link?String(task.link).replace(/\\/g,'\\\\').replace(/'/g,"\\'"):'';
+  const linkBoxHtml=task.link?`
+   <div class="p-2 rounded-xl bg-white border border-amber-200/80 space-y-1.5">
+    <p class="text-[10px] text-stone-500 break-all">${safeLink}</p>
+    <div class="flex items-center gap-2">
+     <a href="${safeLink}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-[10px] font-bold inline-flex items-center gap-1">
+      <i class="fa-solid fa-up-right-from-square"></i> Open Link
+     </a>
+     <button type="button" onclick="copyOfferTaskLink('${jsLink}')" class="px-3 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 text-[10px] font-bold inline-flex items-center gap-1">
+      <i class="fa-solid fa-copy"></i> Copy Link
+     </button>
+    </div>
+   </div>
+  `:'';
 
   const card=document.createElement('div');
   card.className='p-3.5 rounded-2xl bg-stone-50 border border-amber-200/70 space-y-2';
@@ -727,7 +776,7 @@ function renderOfferTasks(){
     <span class="text-xs font-bold text-emerald-700 shrink-0">Rs ${dailyAmt}</span>
    </div>
    <p class="text-[11px] text-stone-600 leading-relaxed">${esc(task.description||'Diye gaye link par ja kar task mukammal karein aur screenshot submit karein.')}</p>
-   ${task.link?`<a href="${esc(task.link)}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-[11px] font-bold text-sky-700 underline"><i class="fa-solid fa-up-right-from-square"></i> Open Task Link</a>`:''}
+   ${linkBoxHtml}
    ${statusArea}
   `;
 
@@ -742,17 +791,34 @@ function renderOfferTasks(){
 async function submitOfferTaskProof(task,offerObj,dailyAmt){
  if(!currentUser) return;
  const noteEl=$(`task-note-${task.id}`);
- const fileEl=$(`task-file-${task.id}`);
+ const subBtn=$(`sub-btn-${task.id}`);
  const note=(noteEl?noteEl.value.trim():'');
- const file=(fileEl&&fileEl.files?fileEl.files[0]:null);
 
- if(!note&&!file){
-  toast('Task proof ke liye detail ya gallery se screenshot select karein!');
+ const selectedFiles=[];
+ for(let i=1;i<=10;i++){
+  const inp=$(`task-ss-${task.id}-${i}`);
+  if(inp&&inp.files&&inp.files[0]){
+   selectedFiles.push(inp.files[0]);
+  }
+ }
+
+ if(!note&&selectedFiles.length===0){
+  toast('Kam az kam 1 screenshot (ya 1 se 10 tak) ya note zaroori hai!');
   return;
  }
 
+ if(subBtn){
+  subBtn.disabled=true;
+  subBtn.textContent=`Uploading (${selectedFiles.length} SS)...`;
+ }
+
  try{
-  const screenshot=file?await fileToCompressedDataUrl(file):'';
+  const screenshots=[];
+  for(const f of selectedFiles){
+   const dataUrl=await fileToCompressedDataUrl(f);
+   screenshots.push(dataUrl);
+  }
+
   const subRef=push(ref(db,'admin/offerTaskSubmissions'));
   const subId=subRef.key;
   const userName=currentUserData.name||currentUser.displayName||currentUser.email||'Member';
@@ -768,7 +834,8 @@ async function submitOfferTaskProof(task,offerObj,dailyAmt){
    taskTitle:task.title||'Daily Offer Task',
    dailyReward:dailyAmt,
    proofNote:note,
-   screenshot,
+   screenshot:screenshots[0]||'',
+   screenshots,
    status:'Pending',
    rewarded:false,
    timestamp:new Date().toISOString()
@@ -776,9 +843,13 @@ async function submitOfferTaskProof(task,offerObj,dailyAmt){
 
   await set(subRef,payload);
   await set(ref(db,`user_offer_task_submissions/${currentUser.uid}/${subId}`),payload);
-  toast('Task submit ho gaya! Admin approve karega toh aaj ke paise balance mein aa jayenge.');
+  toast(`Task submit ho gaya (${screenshots.length} screenshot)! Admin approve karega toh aaj ke paise balance mein aa jayenge.`);
  }catch(err){
   toast('Task submit error: '+err.message);
+  if(subBtn){
+   subBtn.disabled=false;
+   subBtn.textContent=`Submit Task Proof (Rs ${dailyAmt})`;
+  }
  }
 }
 
