@@ -573,25 +573,31 @@ function openBuyModal(offerKey){
  $('buyModal').classList.remove('hidden');
 }
 
-function fileToCompressedDataUrl(file){
- return new Promise((resolve,reject)=>{
+function fileToCompressedDataUrl(file,maxW=420,quality=0.45){
+ return new Promise(resolve=>{
+  if(!file) return resolve('');
   const reader=new FileReader();
   reader.onload=()=>{
+   const raw=String(reader.result||'');
+   if(!raw.startsWith('data:image')) return resolve('');
    const img=new Image();
    img.onload=()=>{
-    const canvas=document.createElement('canvas');
-    const maxW=700;
-    const scale=img.width>maxW?(maxW/img.width):1;
-    canvas.width=Math.round(img.width*scale);
-    canvas.height=Math.round(img.height*scale);
-    const ctx=canvas.getContext('2d');
-    ctx.drawImage(img,0,0,canvas.width,canvas.height);
-    resolve(canvas.toDataURL('image/jpeg',0.65));
+    try{
+     const canvas=document.createElement('canvas');
+     const scale=img.width>maxW?(maxW/img.width):1;
+     canvas.width=Math.max(1,Math.round(img.width*scale));
+     canvas.height=Math.max(1,Math.round(img.height*scale));
+     const ctx=canvas.getContext('2d');
+     ctx.drawImage(img,0,0,canvas.width,canvas.height);
+     resolve(canvas.toDataURL('image/jpeg',quality));
+    }catch(_){
+     resolve(raw.length<140000?raw:'');
+    }
    };
-   img.onerror=()=>resolve(reader.result);
-   img.src=reader.result;
+   img.onerror=()=>resolve(raw.length<140000?raw:'');
+   img.src=raw;
   };
-  reader.onerror=reject;
+  reader.onerror=()=>resolve('');
   reader.readAsDataURL(file);
  });
 }
@@ -625,7 +631,7 @@ $('buyOfferForm').onsubmit=async(e)=>{
   }
   btn.disabled=true;
   btn.textContent='Uploading...';
-  screenshotData=await fileToCompressedDataUrl(file);
+  screenshotData=await fileToCompressedDataUrl(file,700,0.65);
  }else{
   btn.disabled=true;
   btn.textContent='Submitting...';
@@ -789,7 +795,12 @@ function renderOfferTasks(){
 }
 
 async function submitOfferTaskProof(task,offerObj,dailyAmt){
- if(!currentUser) return;
+ const activeAuthUser=auth.currentUser||currentUser;
+ if(!activeAuthUser){
+  toast('Please login first.');
+  return;
+ }
+
  const noteEl=$(`task-note-${task.id}`);
  const subBtn=$(`sub-btn-${task.id}`);
  const note=(noteEl?noteEl.value.trim():'');
@@ -797,7 +808,7 @@ async function submitOfferTaskProof(task,offerObj,dailyAmt){
  const selectedFiles=[];
  for(let i=1;i<=10;i++){
   const inp=$(`task-ss-${task.id}-${i}`);
-  if(inp&&inp.files&&inp.files[0]){
+  if(inp&&inp.files&&inp.files.length>0){
    selectedFiles.push(inp.files[0]);
   }
  }
@@ -812,44 +823,79 @@ async function submitOfferTaskProof(task,offerObj,dailyAmt){
   subBtn.textContent=`Uploading (${selectedFiles.length} SS)...`;
  }
 
- try{
-  const screenshots=[];
-  for(const f of selectedFiles){
-   const dataUrl=await fileToCompressedDataUrl(f);
+ const screenshots=[];
+ const quality=selectedFiles.length>=6?0.35:0.45;
+ const maxW=selectedFiles.length>=6?360:420;
+
+ for(const f of selectedFiles){
+  const dataUrl=await fileToCompressedDataUrl(f,maxW,quality);
+  if(dataUrl){
    screenshots.push(dataUrl);
   }
+ }
 
+ const userName=currentUserData.name||activeAuthUser.displayName||activeAuthUser.email||'Member';
+ const payload={
+  id:'',
+  uid:activeAuthUser.uid,
+  userName,
+  userEmail:activeAuthUser.email||'',
+  offerKey:offerObj.key||activeOfferData?.offerKey||'free',
+  offerName:offerObj.name||activeOfferData?.offerName||'Offer',
+  taskId:task.id||'',
+  taskTitle:task.title||'Daily Offer Task',
+  dailyReward:Number(dailyAmt||0),
+  proofNote:note||'',
+  screenshot:screenshots[0]||'',
+  screenshots,
+  status:'Pending',
+  rewarded:false,
+  timestamp:new Date().toISOString()
+ };
+
+ let savedAdmin=false;
+ let savedUser=false;
+
+ try{
   const subRef=push(ref(db,'admin/offerTaskSubmissions'));
-  const subId=subRef.key;
-  const userName=currentUserData.name||currentUser.displayName||currentUser.email||'Member';
-
-  const payload={
-   id:subId,
-   uid:currentUser.uid,
-   userName,
-   userEmail:currentUser.email||'',
-   offerKey:offerObj.key,
-   offerName:offerObj.name,
-   taskId:task.id,
-   taskTitle:task.title||'Daily Offer Task',
-   dailyReward:dailyAmt,
-   proofNote:note,
-   screenshot:screenshots[0]||'',
-   screenshots,
-   status:'Pending',
-   rewarded:false,
-   timestamp:new Date().toISOString()
-  };
-
+  payload.id=subRef.key||String(Date.now());
   await set(subRef,payload);
-  await set(ref(db,`user_offer_task_submissions/${currentUser.uid}/${subId}`),payload);
-  toast(`Task submit ho gaya (${screenshots.length} screenshot)! Admin approve karega toh aaj ke paise balance mein aa jayenge.`);
- }catch(err){
-  toast('Task submit error: '+err.message);
-  if(subBtn){
-   subBtn.disabled=false;
-   subBtn.textContent=`Submit Task Proof (Rs ${dailyAmt})`;
+  savedAdmin=true;
+ }catch(_){
+  // Agar 10 screenshots se payload bara ho jaye toh screenshots ko light compress karke retry karein
+  try{
+   const lightShots=[];
+   for(const f of selectedFiles){
+    const tiny=await fileToCompressedDataUrl(f,260,0.3);
+    if(tiny) lightShots.push(tiny);
+   }
+   payload.screenshots=lightShots;
+   payload.screenshot=lightShots[0]||'';
+   const retryRef=push(ref(db,'admin/offerTaskSubmissions'));
+   payload.id=retryRef.key||String(Date.now());
+   await set(retryRef,payload);
+   savedAdmin=true;
+  }catch(_2){
+   savedAdmin=false;
   }
+ }
+
+ try{
+  await set(ref(db,`user_offer_task_submissions/${activeAuthUser.uid}/${payload.id}`),payload);
+  savedUser=true;
+ }catch(_3){
+  savedUser=false;
+ }
+
+ if(savedAdmin||savedUser){
+  toast(`Task submit ho gaya (${screenshots.length} screenshot)!`);
+ }else{
+  toast('Submit nahi ho saka, dobara koshish karein.');
+ }
+
+ if(subBtn){
+  subBtn.disabled=false;
+  subBtn.textContent=`Submit Task Proof (Rs ${dailyAmt})`;
  }
 }
 
