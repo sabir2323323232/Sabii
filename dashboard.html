@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="clckd" content="d986237bbff9e8f4f76e4c8c6404a900" />
 <title>Sabii Dashboard</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
@@ -417,7 +418,7 @@ function getOfferDetailsHtml(offer){
  const buyLine=offer.isFree
   ? `<li>Yeh <b>Free Offer</b> hai jo direct lagaya ja sakta hai (Buy Price: <b>Rs 0</b>).</li>`
   : `<li>Is offer ko aap <b>Rs ${offer.buyPrice}</b> mein buy karenge aur total <b>Rs ${offer.totalReward}</b> milenge (${offer.durationLabel}).</li>
-     <li>Aap <b>Website Balance</b> se ya <b>EasyPaisa (03428051256 - Sajjad Ali)</b> par payment bhej kar kharid sakte hain. Admin approve karega toh offer lag jayega.</li>`;
+     <li>Aap <b>Website Balance</b> se ya <b>EasyPaisa (03428051256 - Sajjad Ali)</b> par payment bhej kar kharid sakte hain. Admin approval ke baad aapka offer lag jayega.</li>`;
 
  return `
   <div class="p-3 rounded-xl bg-amber-50 border border-amber-200">
@@ -862,7 +863,6 @@ async function submitOfferTaskProof(task,offerObj,dailyAmt){
   await set(subRef,payload);
   savedAdmin=true;
  }catch(_){
-  // Agar 10 screenshots se payload bara ho jaye toh screenshots ko light compress karke retry karein
   try{
    const lightShots=[];
    for(const f of selectedFiles){
