@@ -29,6 +29,9 @@ body{margin:0;padding-bottom:110px;font-family:Arial,sans-serif;background:#faf7
 .action{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 8px;text-align:center;transition:transform .15s,border-color .15s}
 .action:hover{transform:translateY(-2px);border-color:#c5a059}
 .action:focus-visible,.rank:focus-visible{outline:2px solid #a37f38;outline-offset:2px}
+.islamic-btn{background:linear-gradient(145deg,#064e3b,#065f46 55%,#a37f38);color:#fff;border:1.5px solid #d4af37;box-shadow:0 8px 20px rgba(6,78,59,.25)}
+.islamic-btn:hover{border-color:#fef08a}
+.islamic-icon{background:rgba(255,255,255,.16);color:#fde68a;border:1px solid rgba(253,230,138,.45)}
 .live-dot{width:8px;height:8px;border-radius:50%;background:#16a34a;box-shadow:0 0 0 0 #16a34a88;animation:live 1.8s infinite}
 @keyframes live{0%{box-shadow:0 0 0 0 #16a34a88}70%{box-shadow:0 0 0 7px #16a34a00}100%{box-shadow:0 0 0 0 #16a34a00}}
 .rank{border-radius:16px;padding:12px 6px;text-align:center;border:1px solid #e7e5e4;background:#fff;min-width:0}
@@ -104,15 +107,22 @@ main{padding:12px!important}
   <i class="fa-solid fa-trophy trophy-anim text-xl text-yellow-600"></i>
   <span class="flex-1 min-w-0">
    <b class="block text-xs text-stone-800">Aaj ka leaderboard</b>
-   <span id="lbTeaserText" class="block text-[11px] muted truncate">Neeche dekhein: top 3 winners ko roz reward milega hai</span>
+   <span id="lbTeaserText" class="block text-[11px] muted truncate">Neeche dekhein: top 3 winners, aur cheezein aur bottom menu maujood hain</span>
   </span>
   <i class="fa-solid fa-angles-down text-amber-700"></i>
  </a>
 
  <!-- Earn buttons -->
  <section class="space-y-2.5">
-  <h2 class="text-sm font-bold text-stone-800">Start earning</h2>
-  <div id="actionsGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3"></div>
+  <div class="flex items-center justify-between gap-2">
+   <h2 class="text-sm font-bold text-stone-800">Start earning</h2>
+   <span class="text-[10px] font-bold text-amber-800">Neeche scroll karein: aur options &amp; leaderboard</span>
+  </div>
+  <div id="actionsGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3"></div>
+  <p class="text-[11px] muted text-center pt-0.5">
+   <i class="fa-solid fa-arrow-down text-amber-700 mr-1"></i>
+   Neeche <strong>Top Earners Leaderboard</strong> aur neeche bar mein <strong>Payment, Gmail, Referral, Help &amp; Tasks</strong> bhi hain.
+  </p>
  </section>
 
  <!-- Top earners -->
@@ -120,7 +130,7 @@ main{padding:12px!important}
   <div class="flex items-center justify-between gap-2">
    <div>
     <h2 class="text-base font-bold text-stone-800 flex items-center gap-2"><i class="fa-solid fa-trophy trophy-anim text-yellow-600"></i> Top earners today</h2>
-    <p class="text-[11px] muted">sabse zyada kamane wale 3 users ko reward milta hai (referral, ads, tasks, Gmail)</p>
+    <p class="text-[11px] muted">Roz sabse zyada kamane wale 3 users ko reward milta hai (referral, ads, tasks, Gmail)</p>
    </div>
    <span class="flex items-center gap-1.5 text-[11px] font-bold text-emerald-700 shrink-0">
     <span class="live-dot"></span> Live
@@ -151,12 +161,12 @@ main{padding:12px!important}
 
   <a href="gmail-selling.html" class="nav-item text-sky-700">
    <i class="fa-solid fa-envelope"></i>
-   Gmail Rs 45
+   Gmail Rs 50
   </a>
 
   <a href="referral.html" class="nav-item text-orange-700">
    <i class="fa-solid fa-users"></i>
-   Referral 
+   Referral Rs 50
   </a>
 
   <a href="help-centre.html" class="nav-item text-rose-700">
@@ -236,18 +246,19 @@ let currentUserData={};
 /* ---------- Earn buttons (page links yahan se badal sakte hain) ---------- */
 const ACTIONS=[
  {label:'Task',sub:'Daily tasks',icon:'fa-list-check',href:'task.html',tone:'bg-amber-100 text-amber-800'},
- {label:'Free Promotion',sub:'Promote karke kamayein',icon:'fa-bullhorn',href:'free-promotion.html',tone:'bg-emerald-100 text-emerald-700'},
+ {label:'Promotion',sub:'Apna social account promote karein',icon:'fa-bullhorn',href:'free-promotion.html',tone:'bg-emerald-100 text-emerald-700'},
  {label:'Click Ads',sub:'Ads dekhein',icon:'fa-hand-pointer',href:'click-ads.html',tone:'bg-sky-100 text-sky-700'},
  {label:'Golden Ads',sub:'Premium ads',icon:'fa-star',href:'golden-ads.html',tone:'bg-yellow-100 text-yellow-700'},
- {label:'VIP Ads',sub:'VIP members ke liye',icon:'fa-crown',href:'vip.html',tone:'bg-purple-100 text-purple-700'}
+ {label:'VIP Ads',sub:'VIP members ke liye',icon:'fa-crown',href:'vip.html',tone:'bg-purple-100 text-purple-700'},
+ {label:'Islamic Ads',sub:'Special clean ads',icon:'fa-moon',href:'islamic-ads.html',tone:'',featured:true}
 ];
 
 function renderActions(){
- $('actionsGrid').innerHTML=ACTIONS.map((a,i)=>`
-  <a href="${esc(a.href)}" class="card action ${i===ACTIONS.length-1?'col-span-2 sm:col-span-1':''}">
-   <span class="w-12 h-12 rounded-2xl ${a.tone} flex items-center justify-center text-xl"><i class="fa-solid ${a.icon}"></i></span>
-   <span class="text-xs font-bold text-stone-800">${esc(a.label)}</span>
-   <span class="text-[10px] muted">${esc(a.sub)}</span>
+ $('actionsGrid').innerHTML=ACTIONS.map(a=>`
+  <a href="${esc(a.href)}" class="card action ${a.featured?'islamic-btn':'text-stone-800'}">
+   <span class="w-12 h-12 rounded-2xl ${a.featured?'islamic-icon':a.tone} flex items-center justify-center text-xl"><i class="fa-solid ${a.icon}"></i></span>
+   <span class="text-xs font-bold ${a.featured?'text-amber-100':'text-stone-800'}">${esc(a.label)}</span>
+   <span class="text-[10px] ${a.featured?'text-amber-200/90':'muted'}">${esc(a.sub)}</span>
   </a>
  `).join('');
 }
@@ -267,8 +278,8 @@ const pkDay=()=>new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Karachi'})
 
 function renderLeaderboard(list){
  $('lbTeaserText').textContent=list[0]
-  ?`#1 ${list[0].name} • ${money(list[0].amount)} — poora leaderboard neeche dekhein`
-  :'Neeche dekhein: top 3 winners ko roz reward milta hai';
+  ?`#1 ${list[0].name} • ${money(list[0].amount)} — neeche aur cheezein & leaderboard dekhein`
+  :'Neeche dekhein: top 3 winners, aur cheezein aur bottom menu maujood hain';
  $('leaderboard').innerHTML=RANKS.map((r,i)=>{
   const u=list[i];
   const isMe=u&&currentUser&&u.uid===currentUser.uid;
