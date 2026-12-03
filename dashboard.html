@@ -24,7 +24,6 @@ body{margin:0;padding-bottom:110px;font-family:Arial,sans-serif;background:#faf7
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 .how-btn{animation:pulse 2s infinite}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 #c5a05955}50%{box-shadow:0 0 0 8px #c5a05900}}
-.chat-fab{animation:chatPulse 2.2s infinite}
 @keyframes chatPulse{0%,100%{transform:translateY(0);box-shadow:0 8px 20px rgba(163,127,56,.35)}50%{transform:translateY(-4px);box-shadow:0 12px 26px rgba(163,127,56,.55)}}
 .wallet-card{background:linear-gradient(135deg,#292524,#44392a 60%,#6b5427);color:#fff;border-radius:20px;box-shadow:0 10px 26px #29252433}
 .action{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 8px;text-align:center;transition:transform .15s,border-color .15s}
@@ -141,44 +140,6 @@ main{padding:12px!important}
  <span class="text-[11px] font-bold">Leaderboard</span>
 </a>
 
-<!-- Live Chat Button -->
-<button type="button" id="openChatBtn" class="chat-fab fixed bottom-20 right-4 z-40 px-3.5 py-3 rounded-full btn flex items-center gap-2 shadow-lg" aria-label="Live Community & Admin Chat">
- <i class="fa-solid fa-comments text-lg"></i>
- <span class="text-[11px] font-bold">Live Chat</span>
-</button>
-
-<!-- Community & Admin Chat Modal -->
-<div id="chatModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
- <div class="card w-full sm:max-w-md h-[82vh] sm:h-[520px] rounded-t-3xl sm:rounded-2xl flex flex-col overflow-hidden">
-  <div class="p-3.5 bg-stone-900 text-white flex items-center justify-between border-b-2 border-amber-500">
-   <div class="flex items-center gap-2.5">
-    <span class="w-9 h-9 rounded-xl btn flex items-center justify-center font-bold text-base shadow">S</span>
-    <div>
-     <h3 class="text-xs font-bold text-amber-200 flex items-center gap-1.5">
-      Sabii Live Chat
-      <span class="px-1.5 py-0.5 rounded bg-amber-500/20 border border-amber-400 text-[9px] text-amber-200">Users + Admin</span>
-     </h3>
-     <p class="text-[10px] text-stone-300">Sab users aur Admin se seedhi baat karein</p>
-    </div>
-   </div>
-   <button type="button" id="closeChatBtn" class="w-8 h-8 rounded-full bg-white/10 text-white hover:bg-white/20">
-    <i class="fa-solid fa-xmark"></i>
-   </button>
-  </div>
-
-  <div id="chatMessages" class="flex-1 p-3 space-y-2.5 overflow-y-auto bg-[#faf7f1]">
-   <p class="text-center text-xs muted py-8">Loading messages...</p>
-  </div>
-
-  <form id="chatForm" class="p-2.5 bg-white border-t border-amber-200 flex items-center gap-2">
-   <input type="text" id="chatInput" required maxlength="300" placeholder="Apna message likhein..." class="flex-1 px-3 py-2 rounded-xl border border-amber-200 text-xs focus:outline-none focus:border-amber-500">
-   <button type="submit" class="px-4 py-2 rounded-xl btn text-xs font-bold" aria-label="Send">
-    <i class="fa-solid fa-paper-plane"></i>
-   </button>
-  </form>
- </div>
-</div>
-
 <!-- Bottom Navigation (Untouched) -->
 <nav class="fixed bottom-0 inset-x-0 z-40 bg-white border-t border-amber-200">
  <div class="max-w-6xl mx-auto grid grid-cols-5 gap-1 p-2 text-center">
@@ -227,8 +188,6 @@ import {
  getDatabase,
  ref,
  onValue,
- set,
- push,
  query,
  orderByChild,
  limitToLast
@@ -355,81 +314,9 @@ function watchLeaderboard(){
  );
 }
 
-/* ---------- Live chat ---------- */
-function renderChatMessages(chatObj){
- const box=$('chatMessages');
- box.innerHTML='';
- const entries=Object.entries(chatObj||{})
-  .filter(([,m])=>m&&typeof m==='object')
-  .map(([id,m])=>({id,...m}))
-  .sort((a,b)=>(new Date(a.timestamp||0).getTime())-(new Date(b.timestamp||0).getTime()))
-  .slice(-80);
-
- if(entries.length===0){
-  box.innerHTML='<p class="text-center text-xs muted py-8">Abhi tak koi message nahi. Pehla message bhejein!</p>';
-  return;
- }
-
- entries.forEach(msg=>{
-  const isMe=currentUser&&msg.uid===currentUser.uid;
-  const isAdmin=msg.isAdmin===true||String(msg.role||'').toLowerCase()==='admin';
-  const senderLabel=isAdmin?'Sabii Admin':(msg.senderName||'Member');
-
-  const row=document.createElement('div');
-  row.className=`flex flex-col ${isMe?'items-end':'items-start'}`;
-
-  const adminBadge=isAdmin
-   ? `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-stone-900 text-amber-300 text-[9px] font-bold"><span class="w-3.5 h-3.5 rounded-full btn inline-flex items-center justify-center text-[8px] font-bold">S</span> ADMIN</span>`
-   : '';
-
-  const bubbleClass=isAdmin
-   ? 'bg-stone-900 text-amber-100 border border-amber-500'
-   : (isMe?'btn text-white':'bg-white text-stone-800 border border-amber-200');
-
-  row.innerHTML=`
-   <div class="flex items-center gap-1.5 mb-0.5 px-1">
-    ${adminBadge}
-    <span class="text-[10px] font-bold ${isAdmin?'text-amber-900':'muted'}">${esc(senderLabel)}</span>
-   </div>
-   <div class="max-w-[82%] px-3 py-2 rounded-2xl text-xs shadow-xs ${bubbleClass}">
-    <p class="break-words">${esc(msg.text||'')}</p>
-   </div>
-  `;
-  box.appendChild(row);
- });
-
- box.scrollTop=box.scrollHeight;
-}
-
-$('chatForm').onsubmit=async(e)=>{
- e.preventDefault();
- if(!currentUser) return;
- const input=$('chatInput');
- const text=input.value.trim();
- if(!text) return;
-
- input.value='';
- try{
-  const msgRef=push(ref(db,'community_chat'));
-  const isAdmin=currentUserData.role==='admin'||currentUserData.isAdmin===true;
-  await set(msgRef,{
-   uid:currentUser.uid,
-   senderName:currentUserData.name||currentUser.displayName||(currentUser.email?currentUser.email.split('@')[0]:'Member'),
-   text,
-   isAdmin,
-   role:isAdmin?'admin':'user',
-   timestamp:new Date().toISOString()
-  });
- }catch(err){
-  toast('Chat error: '+err.message);
- }
-};
-
 $('howOpen').onclick=()=>{
  toast('Welcome to your Sabii dashboard. Use the buttons below to open services.');
 };
-$('openChatBtn').onclick=()=>$('chatModal').classList.remove('hidden');
-$('closeChatBtn').onclick=()=>$('chatModal').classList.add('hidden');
 
 renderActions();
 new IntersectionObserver(([e])=>$('lbFab').classList.toggle('hidden',e.isIntersecting),{threshold:.25}).observe($('leaderboardSection'));
@@ -457,10 +344,6 @@ onAuthStateChanged(auth,user=>{
 
  watchLeaderboard();
  setInterval(watchLeaderboard,60000);
-
- onValue(ref(db,'community_chat'),snapshot=>{
-  renderChatMessages(snapshot.exists()?snapshot.val():{});
- });
 
 });
 
