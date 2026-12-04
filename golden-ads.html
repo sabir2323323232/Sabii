@@ -1,396 +1,603 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sabii Golden Ads (0.010)</title>
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <!-- Font Awesome Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            sabii: {
-              gold: '#C5A059',
-              lightgold: '#E5D3B3',
-              darkgold: '#A37F38',
-              accent: '#D4AF37',
-              bg: '#FFFFFF',
-            }
-          },
-          fontFamily: {
-            brand: ['Cormorant Garamond', 'serif'],
-            sans: ['Montserrat', 'sans-serif'],
-          }
-        }
-      }
-    }
-  </script>
-  <style>
-    body {
-      background: linear-gradient(135deg, #FAF9F6 0%, #F5F0EB 100%);
-      font-family: 'Montserrat', sans-serif;
-      min-height: 100vh;
-    }
-    .sabii-card {
-      background: #FFFFFF;
-      border: 1px solid rgba(197, 160, 89, 0.3);
-      box-shadow: 0 10px 30px rgba(197, 160, 89, 0.08);
-    }
-    .sabii-gold-text {
-      background: linear-gradient(135deg, #A37F38 0%, #C5A059 50%, #D4AF37 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .sabii-button {
-      background: linear-gradient(135deg, #C5A059 0%, #D4AF37 50%, #A37F38 100%);
-      color: #FFFFFF;
-      transition: all 0.3s ease;
-    }
-    .sabii-button:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 4px 15px rgba(197, 160, 89, 0.35);
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sabii - 100 Golden Ads</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+.hidden{display:none!important}
+*{box-sizing:border-box}
+body{margin:0;padding-bottom:95px;font-family:Arial,sans-serif;background:#faf7f1;color:#292524;overflow-x:hidden}
+.gold{color:#a37f38}
+.card{background:#fff;border:1px solid #e8d9bb;border-radius:18px;box-shadow:0 5px 18px #a37f3810}
+.btn{background:linear-gradient(120deg,#c5a059,#a37f38);color:#fff;transition:opacity .2s,transform .15s}
+.btn:hover:not(:disabled){opacity:.95;transform:translateY(-1px)}
+.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.muted{color:#78716c}
+.golden-hero{background:linear-gradient(135deg,#292524,#453415 55%,#7c5c1e);color:#fff;border:1.5px solid #d4af37;border-radius:18px;box-shadow:0 8px 24px rgba(163,127,56,.22)}
+.ad-btn{border:1.5px solid #e5c97b;background:linear-gradient(180deg,#fffdf7,#fff7e0);border-radius:14px;padding:10px 6px;text-align:center;transition:all .15s;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.ad-btn:hover:not(:disabled){border-color:#a37f38;background:#fef0c7;transform:translateY(-2px);box-shadow:0 4px 12px rgba(163,127,56,.2)}
+.ad-btn.active-ad{border-color:#d97706;background:#fde68a;box-shadow:0 0 0 2px #f59e0b55}
+.ad-btn.ready-claim{border-color:#059669;background:#ecfdf5;box-shadow:0 0 0 2px #10b98144}
+.ad-btn.locked-ad{border-color:#e7e5e4;background:#f5f5f4;opacity:.6;cursor:not-allowed}
+.nav-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;border-radius:12px;font-size:9px;font-weight:bold;padding:8px 2px}
+.nav-item i{font-size:16px}
+</style>
 </head>
-<body class="flex flex-col min-h-screen text-stone-800 pb-12">
 
-  <!-- Toast Container -->
-  <div id="toast-container" class="fixed top-5 right-5 z-50 flex flex-col gap-3 max-w-sm w-full pointer-events-none"></div>
+<body>
 
-  <!-- Header -->
-  <header class="bg-white/90 backdrop-blur-md border-b border-sabii-gold/20 sticky top-0 z-40 shadow-sm">
-    <div class="max-w-4xl mx-auto px-4 h-16 flex items-center justify-between">
-      <a href="dashboard.html" class="flex items-center gap-2 text-sabii-darkgold font-bold text-sm">
-        <i class="fa-solid fa-arrow-left"></i> Back to Dashboard
-      </a>
-      <h1 class="font-brand text-xl font-bold sabii-gold-text">Golden Ads (0.010)</h1>
-      <span id="header-balance" class="text-xs font-bold bg-sabii-gold/10 text-sabii-darkgold px-3 py-1 rounded-xl">Rs 0</span>
-    </div>
-  </header>
+<!-- Header -->
+<header class="sticky top-0 z-30 bg-white border-b border-amber-200">
+ <div class="max-w-6xl mx-auto px-3 h-16 flex items-center justify-between">
+  <a href="dashboard.html" class="flex items-center gap-2">
+   <span class="w-10 h-10 rounded-xl btn flex items-center justify-center text-xl font-bold">S</span>
+   <span>
+    <b class="text-xl gold">Sabii</b>
+    <small class="block text-[9px] muted uppercase tracking-wider">Golden Ads • 100 Ads</small>
+   </span>
+  </a>
 
-  <!-- Main Content -->
-  <main class="flex-grow max-w-2xl w-full mx-auto px-4 py-6 space-y-5">
+  <div class="flex items-center gap-2.5">
+   <div class="text-right">
+    <span class="block text-[9px] muted">Balance</span>
+    <strong id="headerWallet" class="text-xs font-bold text-emerald-700">Rs 0.00</strong>
+   </div>
+   <a href="dashboard.html" class="px-3 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs font-bold flex items-center gap-1.5">
+    <i class="fa-solid fa-arrow-left"></i> Dashboard
+   </a>
+  </div>
+ </div>
+</header>
 
-    <!-- Rules Box -->
-    <div class="sabii-card rounded-2xl p-4 bg-amber-50/60 border border-amber-200 text-xs space-y-2">
-      <h4 class="font-bold text-amber-900 flex items-center gap-1.5 text-sm">
-        <i class="fa-solid fa-shield-halved text-amber-600"></i> Golden Ads Task Rules:
-      </h4>
-      <ul class="list-disc list-inside space-y-1 text-stone-700">
-        <li>Har ad par <b>0.010</b> milenge.</li>
-        <li>Ads par kam az kam <b>15 seconds</b> rokna lazmi hai. Agar 15 second se pehle wapis aaye toh sakht restriction lagegi aur ad dobara dekhna hoga.</li>
-        <li>Har ad <b>24 hours (1 Day)</b> ke baad dobara unlock hoga.</li>
-      </ul>
-    </div>
+<main class="max-w-6xl mx-auto p-3.5 sm:p-4 space-y-4">
 
-    <!-- Ad List Container -->
-    <div id="ads-container" class="space-y-3">
-      <!-- Dynamic Ads will load here -->
-    </div>
-  </main>
+ <!-- Golden Hero Banner -->
+ <div class="golden-hero p-4 flex items-center justify-between gap-3">
+  <div>
+   <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-[10px] font-bold">
+    <i class="fa-solid fa-star text-yellow-300"></i> Golden Ads Zone
+   </span>
+   <h1 class="text-base sm:text-lg font-bold text-amber-100 mt-1">100 Golden Ads — Har Ad Par Rs 0.40</h1>
+   <p class="text-[11px] text-amber-200/85">Har ad par <strong>20 seconds</strong> lazmi rukain; wapas aate hi <strong>Rs 0.40</strong> aapke balance mein add ho jayenge.</p>
+  </div>
+  <span class="w-12 h-12 rounded-2xl bg-amber-400/15 border border-amber-300/30 flex items-center justify-center shrink-0">
+   <i class="fa-solid fa-star text-2xl text-yellow-300"></i>
+  </span>
+ </div>
 
-  <!-- Ad Task Modal / Screen -->
-  <div id="task-modal" class="hidden fixed inset-0 z-50 bg-stone-900/70 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="sabii-card max-w-md w-full rounded-3xl p-6 bg-white shadow-2xl space-y-4 text-center relative overflow-hidden">
+ <!-- Top Stats -->
+ <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+  <div class="card p-3 text-center">
+   <span class="block text-[10px] muted">Per Golden Ad</span>
+   <strong class="text-sm font-bold gold">Rs 0.40</strong>
+  </div>
+  <div class="card p-3 text-center">
+   <span class="block text-[10px] muted">Total Golden Buttons</span>
+   <strong class="text-sm font-bold text-stone-800">100 Ads</strong>
+  </div>
+  <div class="card p-3 text-center">
+   <span class="block text-[10px] muted">24h Locked</span>
+   <strong id="statLocked" class="text-sm font-bold text-rose-700">0 / 100</strong>
+  </div>
+  <div class="card p-3 text-center">
+   <span class="block text-[10px] muted">Aaj Ki Golden Kamai</span>
+   <strong id="statTodayEarned" class="text-sm font-bold text-emerald-700">Rs 0.00</strong>
+  </div>
+ </div>
 
-      <!-- Explicit Loading Spinner Overlay -->
-      <div id="loading-overlay" class="hidden absolute inset-0 z-20 bg-white flex flex-col items-center justify-center space-y-3">
-        <div class="w-12 h-12 border-4 border-amber-600 border-t-transparent rounded-full animate-spin"></div>
-        <p class="text-xs font-bold text-stone-700">Ad load aur verify ho raha hai, intezar karein...</p>
-      </div>
-
-      <div id="modal-content" class="space-y-4">
-        <h3 id="modal-title" class="font-brand text-xl font-bold text-stone-800">Golden Ad Task</h3>
-        <p id="modal-desc" class="text-xs text-stone-500">Neeche diye gaye link par click karein aur <b>15 seconds</b> tak ad page par rukein.</p>
-
-        <div id="timer-box" class="py-4 bg-amber-50 rounded-2xl border border-amber-200">
-          <p class="text-[10px] uppercase font-bold text-stone-400">Rukne ka Waqt (Timer)</p>
-          <span id="countdown-timer" class="text-3xl font-bold text-amber-700">15</span> Seconds
-        </div>
-
-        <div id="action-area" class="space-y-3">
-          <a id="ad-link-btn" href="#" target="_blank" rel="noopener noreferrer" onclick="startAdSession()" class="block w-full py-3 rounded-xl bg-gradient-to-r from-amber-500 to-amber-700 text-white font-bold text-xs uppercase tracking-wider shadow-md hover:opacity-95">
-            <i class="fa-solid fa-external-link-alt mr-1"></i> Visit Ad Link & Start 15s Timer
-          </a>
-        </div>
-
-        <div id="claim-area" class="hidden space-y-3 pt-2 border-t border-stone-100">
-          <p class="text-xs text-amber-800 font-bold">15 Seconds poore ho gaye! Neeche click karke reward lein.</p>
-          <button onclick="claimGoldenAd()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs uppercase tracking-wider shadow-md">
-            Claim Reward (0.010)
-          </button>
-        </div>
-      </div>
-
-      <button onclick="closeTaskModal()" class="text-xs text-stone-400 hover:text-stone-600 pt-2">Cancel / Close</button>
-    </div>
+ <!-- Active Control & Instructions -->
+ <section class="card p-4 space-y-3">
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+   <div>
+    <h2 class="text-sm sm:text-base font-bold text-stone-800">Instructions &amp; Live Timer (20 Seconds Lazmi)</h2>
+    <p class="text-[11px] muted">Kisi bhi Golden Ad button par click karein, <strong>20 seconds</strong> rukain. 20s se kam mein wapas aaye toh Rs 0 milenge. Har claimed ad <strong>24 hours</strong> lock hoga.</p>
+   </div>
+   <span id="timerChip" class="px-3 py-1 rounded-full bg-amber-100 text-amber-950 text-xs font-bold shrink-0 self-start sm:self-center">
+    Timer: 0s / 20s
+   </span>
   </div>
 
-  <!-- Firebase Scripts & Logic -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-    import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
-    import { getDatabase, ref, get, update, onValue } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+  <div id="instructionBanner" class="p-3 rounded-xl bg-amber-50/90 border border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+   <p id="instructionText" class="text-xs text-stone-800">
+    Neeche 100 Golden Ad buttons mein se koi bhi button dabayein. Ad open hone ke baad 20 seconds rukain, wapas aate hi Rs 0.40 mil jayenge.
+   </p>
+   <button type="button" id="claimActiveBtn" disabled class="py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:bg-stone-300 disabled:text-stone-600 text-white text-xs font-bold shrink-0 flex items-center justify-center gap-1.5">
+    <i class="fa-solid fa-circle-check"></i>
+    <span id="claimActiveBtnText">Auto Reward (20s)</span>
+   </button>
+  </div>
+ </section>
 
-    const firebaseConfig = {
-      apiKey: "AIzaSyC0ufsDkglGIXuU8Tj3wg4-yexoI6oxBm4",
-      authDomain: "sabi-3ea84.firebaseapp.com",
-      projectId: "sabi-3ea84",
-      storageBucket: "sabi-3ea84.firebasestorage.app",
-      messagingSenderId: "124632688151",
-      appId: "1:124632688151:web:b4804b0cc7f301d30d9e52",
-      measurementId: "G-837LHT24Y3"
-    };
+ <!-- 100 Separate Golden Ad Buttons Grid -->
+ <section class="card p-4 space-y-3">
+  <div class="flex items-center justify-between gap-2 border-b border-amber-100 pb-2">
+   <h2 class="text-sm font-bold text-stone-800 flex items-center gap-1.5">
+    <i class="fa-solid fa-star text-yellow-600"></i> All 100 Golden Ads
+   </h2>
+   <span class="text-[10px] muted">Used links end mein jaate hain • 24h lock</span>
+  </div>
+  <div id="adsGrid" class="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-8 lg:grid-cols-10 gap-2"></div>
+ </section>
 
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const db = getDatabase(app);
+</main>
 
-    const adLinks = [
-      "https://uplcm.com/4/12325143",
-      "https://uplcm.com/4/12325189",
-      "https://uplcm.com/4/12325228",
-      "https://uplcm.com/4/12325234",
-      "https://uplcm.com/4/12325236",
-      "https://uplcm.com/4/12325239",
-      "https://uplcm.com/4/12325241",
-      "https://uplcm.com/4/12325243",
-      "https://uplcm.com/4/12325244",
-      "https://uplcm.com/4/12325246",
-      "https://uplcm.com/4/12325247",
-      "https://uplcm.com/4/12325248",
-      "https://uplcm.com/4/12325250",
-      "https://uplcm.com/4/12325252",
-      "https://uplcm.com/4/12325253",
-      "https://uplcm.com/4/12325254",
-      "https://uplcm.com/4/12325255",
-      "https://uplcm.com/4/10475294",
-      "https://uplcm.com/4/10475279",
-      "https://uplcm.com/4/10475296",
-      "https://uplcm.com/4/10475282",
-      "https://uplcm.com/4/10475278",
-      "https://uplcm.com/4/10475291",
-      "https://uplcm.com/4/10475297",
-      "https://uplcm.com/4/10475280",
-      "https://uplcm.com/4/10475284",
-      "https://uplcm.com/4/10475283"
-    ];
+<!-- Bottom Navigation -->
+<nav class="fixed bottom-0 inset-x-0 z-40 bg-white border-t border-amber-200">
+ <div class="max-w-6xl mx-auto grid grid-cols-5 gap-1 p-2 text-center">
+  <a href="dashboard.html" class="nav-item text-amber-800">
+   <i class="fa-solid fa-house"></i>
+   Home
+  </a>
+  <a href="payment.html" class="nav-item text-emerald-700">
+   <i class="fa-solid fa-credit-card"></i>
+   Payment
+  </a>
+  <a href="free-promotion.html" class="nav-item text-sky-700">
+   <i class="fa-solid fa-bullhorn"></i>
+   Promotion
+  </a>
+  <a href="referral.html" class="nav-item text-orange-700">
+   <i class="fa-solid fa-users"></i>
+   Referral
+  </a>
+  <a href="task.html" class="nav-item text-rose-700">
+   <i class="fa-solid fa-list-check"></i>
+   Tasks
+  </a>
+ </div>
+</nav>
 
-    const AD_REWARD = 0.010;
-    const REQUIRED_SECONDS = 15;
+<div id="toast" class="hidden fixed top-20 right-4 z-[90] bg-stone-900 text-white p-3 rounded-xl text-xs max-w-xs shadow-lg"></div>
 
-    let currentUser = null;
-    let activeAdIndex = null;
-    let timerInterval = null;
-    let isAdVisited = false;
-    let isTimerCompleted = false;
-    let startTime = 0;
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js';
+import { getAuth, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js';
+import {
+ getDatabase,
+ ref,
+ onValue,
+ set,
+ push,
+ runTransaction
+} from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js';
 
-    window.showToast = function (message, type = 'success') {
-      const container = document.getElementById('toast-container');
-      const toast = document.createElement('div');
-      const bgColor = type === 'success' ? 'bg-stone-900 border-sabii-gold text-sabii-lightgold' : 'bg-red-900 border-red-500 text-white';
-      toast.className = `p-3.5 rounded-xl border ${bgColor} shadow-xl text-xs font-semibold flex items-center justify-between gap-2 pointer-events-auto`;
-      toast.innerHTML = `<div class="flex items-center gap-2"><span>${message}</span></div>`;
-      container.appendChild(toast);
-      setTimeout(() => toast.remove(), 4500);
-    };
+const firebaseConfig = {
+ apiKey: 'AIzaSyC0ufsDkglGIXuU8Tj3wg4-yexoI6oxBm4',
+ authDomain: 'sabi-3ea84.firebaseapp.com',
+ databaseURL: 'https://sabi-3ea84-default-rtdb.firebaseio.com',
+ projectId: 'sabi-3ea84',
+ storageBucket: 'sabi-3ea84.firebasestorage.app',
+ messagingSenderId: '124632688151',
+ appId: '1:124632688151:web:b4804b0cc7f301d30d9e52'
+};
 
-    function renderAds(completedAds = {}) {
-      const container = document.getElementById('ads-container');
-      container.innerHTML = "";
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getDatabase(app);
 
-      for (let i = 0; i < adLinks.length; i++) {
-        let adNum = i + 1;
-        let isLocked = false;
-        let lockText = `Earn ${AD_REWARD}`;
+// Golden Ads Settings
+const AD_REWARD = 0.40;              // Har Golden Ad par Rs 0.40
+const REQUIRED_SECONDS = 20;         // Minimum 20 seconds lazmi
+const LOCK_MS = 24 * 60 * 60 * 1000; // 24 hours lock
+const SESSION_KEY = 'sabii_golden_ad_session_v1';
 
-        if (completedAds[i]) {
-          let lastTime = completedAds[i];
-          let diffHours = (Date.now() - lastTime) / (1000 * 60 * 60);
-          if (diffHours < 24) {
-            isLocked = true;
-            let timeLeft = Math.ceil(24 - diffHours);
-            lockText = `Locked (${timeLeft}h left)`;
-          }
-        }
+// 45 Links (unique 44 after removing duplicate 10475283)
+const BASE_LINKS = [
+ 'https://uplcm.com/4/10475294',
+ 'https://uplcm.com/4/10475279',
+ 'https://uplcm.com/4/10475296',
+ 'https://uplcm.com/4/10475282',
+ 'https://uplcm.com/4/10475278',
+ 'https://uplcm.com/4/10475291',
+ 'https://uplcm.com/4/10475297',
+ 'https://uplcm.com/4/10475280',
+ 'https://uplcm.com/4/10475284',
+ 'https://uplcm.com/4/10475283',
+ 'https://uplcm.com/4/10475290',
+ 'https://uplcm.com/4/10475295',
+ 'https://uplcm.com/4/10475281',
+ 'https://uplcm.com/4/10475292',
+ 'https://uplcm.com/4/10475293',
+ 'https://uplcm.com/4/10475299',
+ 'https://uplcm.com/4/10440633',
+ 'https://uplcm.com/4/10475285',
+ 'https://uplcm.com/4/10475298',
+ 'https://uplcm.com/4/10474554',
+ 'https://uplcm.com/4/12325255',
+ 'https://uplcm.com/4/12325254',
+ 'https://uplcm.com/4/12325253',
+ 'https://uplcm.com/4/12325252',
+ 'https://uplcm.com/4/12325250',
+ 'https://uplcm.com/4/12325248',
+ 'https://uplcm.com/4/12325246',
+ 'https://uplcm.com/4/12325228',
+ 'https://uplcm.com/4/12325234',
+ 'https://uplcm.com/4/12325236',
+ 'https://uplcm.com/4/12325241',
+ 'https://uplcm.com/4/12325244',
+ 'https://uplcm.com/4/12277308',
+ 'https://uplcm.com/4/12325143',
+ 'https://uplcm.com/4/12325189',
+ 'https://uplcm.com/4/11668537',
+ 'https://uplcm.com/4/11668536',
+ 'https://uplcm.com/4/11668535',
+ 'https://uplcm.com/4/11668534',
+ 'https://uplcm.com/4/11668533',
+ 'https://uplcm.com/4/11668531',
+ 'https://uplcm.com/4/11668510',
+ 'https://uplcm.com/4/11668513',
+ 'https://uplcm.com/4/11668514'
+];
 
-        const card = document.createElement('div');
-        card.className = `sabii-card rounded-2xl p-3.5 flex items-center justify-between bg-white ${isLocked ? 'opacity-60' : ''}`;
-        card.innerHTML = `
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center font-bold text-xs">
-              #${adNum}
-            </div>
-            <div>
-              <h4 class="text-xs font-bold text-stone-800">Golden Ad #${adNum}</h4>
-              <p class="text-[10px] text-stone-500">Reward: <span class="text-amber-700 font-bold">${AD_REWARD}</span></p>
-            </div>
-          </div>
-          <button onclick="${isLocked ? '' : `openTaskModal(${i}, '${adLinks[i]}')`}"
-            class="text-xs font-bold px-3.5 py-1.5 rounded-xl ${isLocked ? 'bg-stone-200 text-stone-400 cursor-not-allowed' : 'sabii-button shadow-sm'}">
-            ${lockText}
-          </button>
-        `;
-        container.appendChild(card);
-      }
-    }
+// Mix karke 100 Golden Ads banayein taake har link unique lage
+function build100GoldenAds() {
+ const list = [];
+ for (let i = 0; i < 100; i++) {
+  const baseUrl = BASE_LINKS[(i * 11 + 3) % BASE_LINKS.length];
+  const adNum = i + 1;
+  const sep = baseUrl.includes('?') ? '&' : '?';
+  list.push({
+   id: `gold_${String(adNum).padStart(3, '0')}`,
+   adNumber: adNum,
+   baseUrl,
+   url: `${baseUrl}${sep}tier=gold&slot=${adNum}&ref_id=${2000 + adNum * 43}&v=${(i % 11) + 1}`
+  });
+ }
+ return list;
+}
 
-    window.openTaskModal = function(index, link) {
-      activeAdIndex = index;
-      isAdVisited = false;
-      isTimerCompleted = false;
-      startTime = 0;
-      document.getElementById('task-modal').classList.remove('hidden');
-      document.getElementById('loading-overlay').classList.add('hidden');
-      document.getElementById('ad-link-btn').href = link;
-      document.getElementById('countdown-timer').innerText = String(REQUIRED_SECONDS);
-      document.getElementById('timer-box').classList.remove('hidden');
-      document.getElementById('action-area').classList.remove('hidden');
-      document.getElementById('claim-area').classList.add('hidden');
-    };
+const GOLDEN_ADS_100 = build100GoldenAds();
 
-    window.closeTaskModal = function() {
-      document.getElementById('task-modal').classList.add('hidden');
-      document.getElementById('loading-overlay').classList.add('hidden');
-      clearInterval(timerInterval);
-      window.removeEventListener('focus', checkReturnTime);
-      document.removeEventListener('visibilitychange', handleVisibilityChange);
-    };
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({
+ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+}[c]));
+const money = n => 'Rs ' + Number(n || 0).toLocaleString('en-PK', {
+ minimumFractionDigits: 2,
+ maximumFractionDigits: 2
+});
+const pkDay = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Karachi' });
 
-    function handleVisibilityChange() {
-      if (document.visibilityState === 'visible') {
-        checkReturnTime();
-      }
-    }
+function toast(msg) {
+ const el = $('toast');
+ el.textContent = msg;
+ el.classList.remove('hidden');
+ clearTimeout(window._tTimer);
+ window._tTimer = setTimeout(() => el.classList.add('hidden'), 4200);
+}
 
-    window.startAdSession = function() {
-      isAdVisited = true;
-      isTimerCompleted = false;
-      startTime = Date.now();
-      let timeLeft = REQUIRED_SECONDS;
-      clearInterval(timerInterval);
-      document.getElementById('countdown-timer').innerText = String(timeLeft);
+let currentUser = null;
+let currentUserData = {};
+let userAdState = {};
+let activeSession = null; // { adId, adNumber, openedAtMs, leftPage }
+let ticker = null;
+let isClaiming = false;
+let lastReturnCheckAt = 0;
 
-      window.addEventListener('focus', checkReturnTime);
-      document.addEventListener('visibilitychange', handleVisibilityChange);
+function saveSession(sess) {
+ activeSession = sess;
+ try {
+  if (sess) {
+   localStorage.setItem(SESSION_KEY, JSON.stringify(sess));
+  } else {
+   localStorage.removeItem(SESSION_KEY);
+  }
+ } catch (_) {}
+}
 
-      timerInterval = setInterval(() => {
-        timeLeft--;
-        document.getElementById('countdown-timer').innerText = String(Math.max(0, timeLeft));
+function loadSavedSession() {
+ try {
+  const raw = localStorage.getItem(SESSION_KEY);
+  if (!raw) return null;
+  const parsed = JSON.parse(raw);
+  if (!parsed || !parsed.adId || !parsed.openedAtMs) return null;
+  if ((Date.now() - Number(parsed.openedAtMs)) > 15 * 60 * 1000) {
+   localStorage.removeItem(SESSION_KEY);
+   return null;
+  }
+  return parsed;
+ } catch (_) {
+  return null;
+ }
+}
 
-        if (timeLeft <= 0) {
-          clearInterval(timerInterval);
-          isTimerCompleted = true;
-          window.removeEventListener('focus', checkReturnTime);
-          document.removeEventListener('visibilitychange', handleVisibilityChange);
-          document.getElementById('timer-box').classList.add('hidden');
-          document.getElementById('action-area').classList.add('hidden');
-          document.getElementById('claim-area').classList.remove('hidden');
-          showToast("15 seconds poore ho gaye! Ab claim karein.", "success");
-        }
-      }, 1000);
-    };
+function isLocked(adId, now = Date.now()) {
+ const rec = userAdState[adId];
+ if (!rec || !rec.lastClaimedAt) return false;
+ return (now - Number(rec.lastClaimedAt)) < LOCK_MS;
+}
 
-    function checkReturnTime() {
-      if (!isAdVisited || isTimerCompleted || !startTime) return;
+function getSortedAdsForButtons() {
+ const now = Date.now();
+ return [...GOLDEN_ADS_100]
+  .map(ad => {
+   const rec = userAdState[ad.id];
+   const locked = Boolean(rec && rec.lastClaimedAt && (now - Number(rec.lastClaimedAt)) < LOCK_MS);
+   return {
+    ...ad,
+    locked,
+    lastClaimedAt: Number(rec?.lastClaimedAt || 0)
+   };
+  })
+  // Used links aakhir mein jaate hain
+  .sort((a, b) => a.lastClaimedAt - b.lastClaimedAt);
+}
 
-      let elapsedTime = (Date.now() - startTime) / 1000;
-      if (elapsedTime < REQUIRED_SECONDS) {
-        clearInterval(timerInterval);
-        window.removeEventListener('focus', checkReturnTime);
-        document.removeEventListener('visibilitychange', handleVisibilityChange);
-        isAdVisited = false;
+function setBannerState(text, isError = false) {
+ $('instructionText').textContent = text;
+ $('instructionBanner').className = isError
+  ? 'p-3 rounded-xl bg-red-50 border border-red-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-red-900'
+  : 'p-3 rounded-xl bg-amber-50/90 border border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-stone-800';
+}
 
-        document.getElementById('loading-overlay').classList.remove('hidden');
-        setTimeout(() => {
-          document.getElementById('loading-overlay').classList.add('hidden');
-          showToast("⚠️ Sakht Restriction! 15 seconds se pehle wapis aane par ad cancel ho gaya, dobara dekhein!", "error");
-          closeTaskModal();
-        }, 1000);
-      }
-    }
+function render100Buttons() {
+ const sorted = getSortedAdsForButtons();
+ const now = Date.now();
+ const lockedCount = sorted.filter(x => x.locked).length;
+ $('statLocked').textContent = `${lockedCount} / 100`;
 
-    window.claimGoldenAd = async function() {
-      if (!isTimerCompleted || activeAdIndex === null || !currentUser) return;
+ const day = pkDay();
+ const todayEarned = Object.values(userAdState || {})
+  .filter(v => v && v.lastClaimedAt && new Date(Number(v.lastClaimedAt)).toLocaleDateString('en-CA', { timeZone: 'Asia/Karachi' }) === day)
+  .length * AD_REWARD;
+ $('statTodayEarned').textContent = money(todayEarned);
 
-      let elapsedTime = (Date.now() - startTime) / 1000;
-      if (elapsedTime < REQUIRED_SECONDS) {
-        showToast("⚠️ Sakht Restriction! 15 seconds poore nahi hue, ad dobara dekhein!", "error");
-        closeTaskModal();
-        return;
-      }
+ $('adsGrid').innerHTML = sorted.map(ad => {
+  const isCurrent = activeSession && activeSession.adId === ad.id;
+  const spent = isCurrent ? (Date.now() - Number(activeSession.openedAtMs)) / 1000 : 0;
+  const isReady = isCurrent && spent >= REQUIRED_SECONDS;
+  let cls = 'ad-btn';
+  let statusLine = '+Rs 0.40';
 
-      document.getElementById('loading-overlay').classList.remove('hidden');
+  if (ad.locked) {
+   cls += ' locked-ad';
+   const remHrs = Math.max(1, Math.ceil(((Number(userAdState[ad.id].lastClaimedAt) + LOCK_MS) - now) / (60 * 60 * 1000)));
+   statusLine = `Lock ${remHrs}h`;
+  } else if (isReady) {
+   cls += ' ready-claim';
+   statusLine = 'Adding...';
+  } else if (isCurrent) {
+   cls += ' active-ad';
+   statusLine = '20s Rukain...';
+  }
 
-      const userRef = ref(db, 'users/' + currentUser.uid);
-      const snapshot = await get(userRef);
+  return `
+   <button type="button" data-ad-id="${esc(ad.id)}" ${ad.locked ? 'disabled' : ''} class="${cls}">
+    <span class="text-[11px] font-bold text-stone-800"><i class="fa-solid fa-star text-yellow-600 text-[9px] mr-0.5"></i>Gold #${ad.adNumber}</span>
+    <span class="text-[9px] font-bold ${ad.locked ? 'text-rose-600' : (isReady ? 'text-emerald-700' : 'gold')}">${esc(statusLine)}</span>
+   </button>
+  `;
+ }).join('');
 
-      if (snapshot.exists()) {
-        let data = snapshot.val();
-        let currentBalance = Number(data.balance || 0);
-        let completedAds = data.goldenAds || {};
+ document.querySelectorAll('#adsGrid .ad-btn:not(:disabled)').forEach(btn => {
+  btn.onclick = () => onClickAdButton(btn.dataset.adId);
+ });
+}
 
-        completedAds[activeAdIndex] = Date.now();
-        let newBalance = Number((currentBalance + AD_REWARD).toFixed(4));
+async function claimSessionReward(sessionToClaim) {
+ if (!currentUser || !sessionToClaim || isClaiming) return;
 
-        await update(userRef, {
-          balance: newBalance,
-          goldenAds: completedAds
-        });
+ const ad = GOLDEN_ADS_100.find(x => x.id === sessionToClaim.adId);
+ if (!ad) {
+  saveSession(null);
+  return;
+ }
 
-        showToast(`Ad mukammal ho gaya! ${AD_REWARD} aapke account mein add ho gaye.`, "success");
-        closeTaskModal();
-      }
-    };
+ const spent = (Date.now() - Number(sessionToClaim.openedAtMs)) / 1000;
+ if (spent < REQUIRED_SECONDS) {
+  saveSession(null);
+  if (ticker) clearInterval(ticker);
+  $('claimActiveBtn').disabled = true;
+  $('claimActiveBtnText').textContent = 'Auto Reward (20s)';
+  $('timerChip').textContent = `Timer: ${spent.toFixed(1)}s / ${REQUIRED_SECONDS}s`;
+  setBannerState(`20 second se kam roka wapis aya — ek rupaya nahi milega! Golden Ad #${ad.adNumber} wapis dekhein aur 20 seconds poore karein.`, true);
+  toast('20 second se kam roka wapis aya — ek rupaya nahi milega! Wapis ad dekhein.');
+  render100Buttons();
+  return;
+ }
 
-    onAuthStateChanged(auth, (user) => {
-      if (!user) {
-        window.location.href = "index.html";
-      } else {
-        currentUser = user;
-        const userRef = ref(db, 'users/' + user.uid);
-        onValue(userRef, (snapshot) => {
-          if (snapshot.exists()) {
-            const data = snapshot.val();
-            document.getElementById('header-balance').innerText = `Rs ${data.balance || 0}`;
-            renderAds(data.goldenAds || {});
-          }
-        });
-      }
-    });
-  </script>
+ if (isLocked(ad.id)) {
+  saveSession(null);
+  render100Buttons();
+  return;
+ }
 
-  <!-- Start of global snippet: Please do not remove -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=DC-16361189"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() {dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'DC-16361189');
-  </script>
-  <!-- End of global snippet: Please do not remove -->
+ isClaiming = true;
+ $('claimActiveBtn').disabled = true;
+ $('claimActiveBtnText').textContent = 'Adding Rs 0.40...';
 
-  <!-- Event snippet for sabii-seven.vercel.app -->
-  <script>
-    gtag('event', 'conversion', {
-      'allow_custom_scripts': true,
-      'send_to': 'DC-16361189/manau0/sabii0+standard'
-    });
-  </script>
-  <noscript>
-    <img src="https://ad.doubleclick.net/ddm/activity/src=16361189;type=manau0;cat=sabii0;dc_lat=;dc_rdid=;tag_for_child_directed_treatment=;tfua=;npa=;gdpr=;ord=1?" width="1" height="1" alt=""/>
-  </noscript>
-  <!-- End of event snippet: Please do not remove -->
+ try {
+  const nowMs = Date.now();
+  const nowISO = new Date(nowMs).toISOString();
+  const day = pkDay();
+  const uid = currentUser.uid;
+  const userName = currentUserData.name || currentUserData.username || currentUser.displayName || currentUser.email || 'Member';
+
+  userAdState[ad.id] = {
+   adId: ad.id,
+   adNumber: ad.adNumber,
+   baseUrl: ad.baseUrl,
+   lastClaimedAt: nowMs,
+   lockUntil: nowMs + LOCK_MS,
+   lastClaimedISO: nowISO
+  };
+
+  await set(ref(db, `golden_ads_locks/${uid}/${ad.id}`), userAdState[ad.id]);
+
+  await runTransaction(ref(db, `users/${uid}/balance`), bal => {
+   return Number(((Number(bal || 0)) + AD_REWARD).toFixed(2));
+  });
+
+  await runTransaction(ref(db, `daily_earnings/${day}/${uid}`), curr => {
+   const prev = curr && typeof curr === 'object' ? curr : {};
+   return {
+    name: prev.name || userName,
+    amount: Number(((Number(prev.amount || 0)) + AD_REWARD).toFixed(2))
+   };
+  });
+
+  const earnRef = push(ref(db, `user_earnings/${uid}`));
+  await set(earnRef, {
+   source: `Golden Ad #${ad.adNumber}`,
+   amount: AD_REWARD,
+   timestamp: nowISO
+  });
+
+  saveSession(null);
+  if (ticker) clearInterval(ticker);
+  $('claimActiveBtn').disabled = true;
+  $('claimActiveBtnText').textContent = 'Auto Reward (20s)';
+  $('timerChip').textContent = 'Timer: 20s / 20s Done';
+  setBannerState(`Mubarak! Golden Ad #${ad.adNumber} ke Rs 0.40 aapke balance mein add ho gaye aur yeh ad 24h lock ho gaya.`);
+  toast(`Golden Ad #${ad.adNumber} ke Rs 0.40 mil gaye!`);
+  render100Buttons();
+ } catch (err) {
+  $('claimActiveBtn').disabled = false;
+  $('claimActiveBtnText').textContent = `Claim Rs 0.40 (Gold #${ad.adNumber})`;
+  toast('Reward error: ' + err.message);
+ } finally {
+  isClaiming = false;
+ }
+}
+
+function startTimerLoop() {
+ if (ticker) clearInterval(ticker);
+ ticker = setInterval(() => {
+  if (!activeSession) return;
+  const spent = (Date.now() - Number(activeSession.openedAtMs)) / 1000;
+  const shown = Math.min(Math.floor(spent), REQUIRED_SECONDS);
+  $('timerChip').textContent = `Timer: ${shown}s / ${REQUIRED_SECONDS}s`;
+
+  if (spent >= REQUIRED_SECONDS) {
+   $('claimActiveBtn').disabled = false;
+   $('claimActiveBtnText').textContent = `Claim Rs 0.40 (Gold #${activeSession.adNumber})`;
+   if (document.visibilityState === 'visible' && document.hasFocus()) {
+    claimSessionReward(activeSession);
+   }
+  }
+ }, 300);
+}
+
+function handleUserReturnedToPage() {
+ const now = Date.now();
+ if (now - lastReturnCheckAt < 350) return;
+ lastReturnCheckAt = now;
+
+ const sess = activeSession || loadSavedSession();
+ if (!sess) return;
+ activeSession = sess;
+
+ const spent = (now - Number(sess.openedAtMs)) / 1000;
+ if (spent < 1.2 && !sess.leftPage) return;
+
+ if (spent < REQUIRED_SECONDS) {
+  saveSession(null);
+  if (ticker) clearInterval(ticker);
+  $('claimActiveBtn').disabled = true;
+  $('claimActiveBtnText').textContent = 'Auto Reward (20s)';
+  $('timerChip').textContent = `Timer: ${spent.toFixed(1)}s / ${REQUIRED_SECONDS}s`;
+  setBannerState(`20 second se kam roka wapis aya — ek rupaya nahi milega! Golden Ad #${sess.adNumber} wapis dekhein aur 20 seconds poore karein.`, true);
+  toast('20 second se kam roka wapis aya — ek rupaya nahi milega! Wapis ad dekhein.');
+  render100Buttons();
+ } else {
+  claimSessionReward(sess);
+ }
+}
+
+window.addEventListener('blur', () => {
+ if (activeSession) {
+  activeSession.leftPage = true;
+  saveSession(activeSession);
+ }
+});
+
+document.addEventListener('visibilitychange', () => {
+ if (document.visibilityState === 'hidden') {
+  if (activeSession) {
+   activeSession.leftPage = true;
+   saveSession(activeSession);
+  }
+ } else if (document.visibilityState === 'visible') {
+  handleUserReturnedToPage();
+ }
+});
+
+window.addEventListener('focus', () => {
+ handleUserReturnedToPage();
+});
+
+window.addEventListener('pageshow', () => {
+ handleUserReturnedToPage();
+});
+
+function onClickAdButton(adId) {
+ if (!currentUser) {
+  toast('Pehle login karein.');
+  return;
+ }
+ if (isLocked(adId)) {
+  toast('Yeh Golden Ad 24 hour lock mein hai.');
+  render100Buttons();
+  return;
+ }
+ const ad = GOLDEN_ADS_100.find(x => x.id === adId);
+ if (!ad) return;
+
+ const sess = {
+  adId: ad.id,
+  adNumber: ad.adNumber,
+  openedAtMs: Date.now(),
+  leftPage: false
+ };
+ saveSession(sess);
+
+ $('claimActiveBtn').disabled = true;
+ $('claimActiveBtnText').textContent = '20s Rukain...';
+ $('timerChip').textContent = `Timer: 0s / ${REQUIRED_SECONDS}s`;
+ setBannerState(`Golden Ad #${ad.adNumber} open ho raha hai! Kam az kam 20 seconds ruken; wapas aate hi Rs 0.40 khud add ho jayenge.`);
+ render100Buttons();
+ startTimerLoop();
+
+ const win = window.open(ad.url, '_blank', 'noopener');
+ if (!win) {
+  window.location.href = ad.url;
+ }
+}
+
+$('claimActiveBtn').addEventListener('click', () => {
+ const sess = activeSession || loadSavedSession();
+ if (sess) claimSessionReward(sess);
+});
+
+render100Buttons();
+
+onAuthStateChanged(auth, user => {
+ if (!user) {
+  location.href = 'index.html';
+  return;
+ }
+ currentUser = user;
+
+ onValue(ref(db, `users/${user.uid}`), snap => {
+  const data = snap.val() || {};
+  currentUserData = data;
+  $('headerWallet').textContent = money(data.balance || 0);
+ });
+
+ onValue(ref(db, `golden_ads_locks/${user.uid}`), snap => {
+  userAdState = snap.exists() ? (snap.val() || {}) : {};
+  render100Buttons();
+  const pending = loadSavedSession();
+  if (pending) {
+   activeSession = pending;
+   handleUserReturnedToPage();
+  }
+ });
+});
+</script>
 
 </body>
 </html>
