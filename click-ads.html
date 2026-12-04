@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sabii - Click Ads</title>
+<title>Sabii - Click Ads (100 Ads)</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <style>
@@ -30,7 +30,7 @@ body{margin:0;padding-bottom:95px;font-family:Arial,sans-serif;background:#faf7f
    <span class="w-10 h-10 rounded-xl btn flex items-center justify-center text-xl font-bold">S</span>
    <span>
     <b class="text-xl gold">Sabii</b>
-    <small class="block text-[9px] muted uppercase tracking-wider">Click Ads</small>
+    <small class="block text-[9px] muted uppercase tracking-wider">Click Ads • 100 Ads</small>
    </span>
   </a>
 
@@ -48,15 +48,19 @@ body{margin:0;padding-bottom:95px;font-family:Arial,sans-serif;background:#faf7f
 
 <main class="max-w-4xl mx-auto p-4 space-y-4">
 
- <!-- Top Stats -->
- <div class="grid grid-cols-3 gap-2.5">
+ <!-- Stats -->
+ <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
   <div class="card p-3 text-center">
-   <span class="block text-[10px] muted">Per Click Reward</span>
-   <strong id="statReward" class="text-sm font-bold gold">Rs 0.50</strong>
+   <span class="block text-[10px] muted">Per Ad Reward</span>
+   <strong class="text-sm font-bold gold">Rs 0.30</strong>
   </div>
   <div class="card p-3 text-center">
-   <span class="block text-[10px] muted">Aaj Ke Clicks</span>
-   <strong id="statTodayClicks" class="text-sm font-bold text-stone-800">0 / 20</strong>
+   <span class="block text-[10px] muted">Total Ads Pool</span>
+   <strong class="text-sm font-bold text-stone-800">100 Ads</strong>
+  </div>
+  <div class="card p-3 text-center">
+   <span class="block text-[10px] muted">24h Locked Ads</span>
+   <strong id="statLocked" class="text-sm font-bold text-rose-700">0 / 100</strong>
   </div>
   <div class="card p-3 text-center">
    <span class="block text-[10px] muted">Aaj Ki Kamai</span>
@@ -64,52 +68,56 @@ body{margin:0;padding-bottom:95px;font-family:Arial,sans-serif;background:#faf7f
   </div>
  </div>
 
- <!-- Main Evadav Smart Link Ad Card -->
+ <!-- Active Ad Card -->
  <section class="card p-5 space-y-4">
   <div class="flex items-start justify-between gap-2 border-b border-amber-100 pb-3">
    <div>
-    <span class="inline-block px-2.5 py-0.5 rounded-full bg-sky-50 border border-sky-200 text-sky-800 text-[10px] font-bold mb-1">
-     <i class="fa-solid fa-hand-pointer mr-1"></i> Evadav Smart Link Ad
+    <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-900 text-[10px] font-bold mb-1">
+     <i class="fa-solid fa-hand-pointer mr-1"></i> <span id="adSlotBadge">Ad #1 of 100</span>
     </span>
-    <h1 class="text-base sm:text-lg font-bold text-stone-800">Ad Open Karein Aur Reward Claim Karein</h1>
-    <p class="text-xs muted mt-0.5">Neeche button se ad open karein, <strong id="timerSecLabel">12</strong> seconds tak rukain, phir reward claim karein.</p>
+    <h1 id="adTitle" class="text-base sm:text-lg font-bold text-stone-800">Ad Dekhein Aur Rs 0.30 Kamayein</h1>
+    <p class="text-xs muted mt-0.5">Ad par click karein, <strong>kam az kam 5 seconds</strong> rukain, phir wapas aakar reward claim karein. Har claimed ad <strong>24 hours</strong> ke liye lock ho jata hai.</p>
    </div>
-   <span class="px-2.5 py-1 rounded-xl bg-amber-50 border border-amber-200 text-xs font-bold text-amber-900 shrink-0" id="rewardBadge">
-    +Rs 0.50
+   <span class="px-2.5 py-1 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-800 shrink-0">
+    +Rs 0.30
    </span>
   </div>
 
-  <!-- Smart Link Button & Claim Button -->
+  <!-- Action Buttons -->
   <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-   <a id="smartLinkBtn" href="https://ditats.com/gosl/InNpZCI6MTgzNDAyMSwic21hcnRsaW5rIjp0cnVlfQ==eyJwaWQiOjEyNDM0OTEs?si1=&si2=" target="_blank" rel="noopener noreferrer" class="flex-1 py-3.5 px-4 rounded-2xl btn text-xs sm:text-sm font-bold flex items-center justify-center gap-2 shadow-sm">
+   <button type="button" id="openAdBtn" class="flex-1 py-3.5 px-4 rounded-2xl btn text-xs sm:text-sm font-bold flex items-center justify-center gap-2 shadow-sm">
     <i class="fa-solid fa-up-right-from-square"></i>
-    <span>Open Sponsored Ad Link</span>
-   </a>
+    <span id="openAdBtnText">Ad Open Karein (5s Lazmi)</span>
+   </button>
 
-   <button type="button" id="claimBtn" disabled class="py-3.5 px-5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 disabled:bg-stone-300 disabled:text-stone-600 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition">
-    <i class="fa-solid fa-gift"></i>
-    <span id="claimBtnText">Pehle Ad Open Karein</span>
+   <button type="button" id="claimAdBtn" disabled class="py-3.5 px-5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 disabled:bg-stone-300 disabled:text-stone-600 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition">
+    <i class="fa-solid fa-circle-check"></i>
+    <span id="claimAdBtnText">Claim Rs 0.30</span>
    </button>
   </div>
 
-  <!-- Status / Timer Box -->
-  <div id="statusBox" class="p-3 rounded-xl bg-amber-50/80 border border-amber-200 text-xs text-stone-700 flex items-center justify-between gap-2">
-   <span id="statusText">Step 1: "Open Sponsored Ad Link" par click karein.</span>
-   <span id="timerCountdown" class="font-bold text-amber-900 shrink-0">Ready</span>
+  <!-- Instruction / Status Box -->
+  <div id="instructionBox" class="p-3.5 rounded-xl bg-amber-50/90 border border-amber-200 text-xs text-stone-800 space-y-1">
+   <div class="flex items-center justify-between gap-2">
+    <strong id="statusTitle" class="text-amber-950">Instructions:</strong>
+    <span id="secBadge" class="px-2 py-0.5 rounded-full bg-white border border-amber-300 text-[11px] font-bold text-stone-800">0s / 5s</span>
+   </div>
+   <p id="statusMsg" class="text-xs text-stone-700">
+    "Ad Open Karein" dabayein. Ad tab/window mein 5 seconds tak ruken. Agar 5 second se pehle wapas aaye toh Rs 0 milenge aur wapis ad dekhna hoga.
+   </p>
   </div>
  </section>
 
- <!-- Recent Clicks History -->
+ <!-- Recent Claims -->
  <section class="card p-4 sm:p-5 space-y-3">
   <div class="border-b border-amber-100 pb-2.5 flex items-center justify-between">
    <h2 class="text-sm font-bold text-stone-800 flex items-center gap-2">
-    <i class="fa-solid fa-clock-rotate-left gold"></i> Aaj Ki Click Ads History
+    <i class="fa-solid fa-lock gold"></i> Recently Claimed (24h Lock)
    </h2>
    <span class="text-[10px] muted">Real-time</span>
   </div>
-
-  <div id="historyList" class="space-y-2 max-h-64 overflow-y-auto pr-1">
-   <p class="text-center text-xs muted py-5">Loading history...</p>
+  <div id="claimedList" class="space-y-2 max-h-60 overflow-y-auto pr-1">
+   <p class="text-center text-xs muted py-5">Loading...</p>
   </div>
  </section>
 
@@ -169,10 +177,80 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getDatabase(app);
 
-// Click Ads Settings (apne budget ke mutabiq adjust kar sakte hain)
-const CLICK_REWARD = 0.50;   // Har valid click ka reward (Rs)
-const DAILY_LIMIT = 20;      // Rozana maximum clicks
-const WAIT_SECONDS = 12;     // Ad open karne ke baad timer (seconds)
+// Configuration
+const AD_REWARD = 0.30;            // Har ad ka reward: Rs 0.30
+const REQUIRED_SECONDS = 5;       // Minimum 5 seconds lazmi
+const LOCK_MS = 24 * 60 * 60 * 1000; // 24 hours lock
+
+// Base links (duplicate 10475283 removed)
+const BASE_LINKS = [
+ 'https://uplcm.com/4/10475294',
+ 'https://uplcm.com/4/10475279',
+ 'https://uplcm.com/4/10475296',
+ 'https://uplcm.com/4/10475282',
+ 'https://uplcm.com/4/10475278',
+ 'https://uplcm.com/4/10475291',
+ 'https://uplcm.com/4/10475297',
+ 'https://uplcm.com/4/10475280',
+ 'https://uplcm.com/4/10475284',
+ 'https://uplcm.com/4/10475283',
+ 'https://uplcm.com/4/10475290',
+ 'https://uplcm.com/4/10475295',
+ 'https://uplcm.com/4/10475281',
+ 'https://uplcm.com/4/10475292',
+ 'https://uplcm.com/4/10475293',
+ 'https://uplcm.com/4/10475299',
+ 'https://uplcm.com/4/10440633',
+ 'https://uplcm.com/4/10475285',
+ 'https://uplcm.com/4/10475298',
+ 'https://uplcm.com/4/10474554',
+ 'https://uplcm.com/4/12325255',
+ 'https://uplcm.com/4/12325254',
+ 'https://uplcm.com/4/12325253',
+ 'https://uplcm.com/4/12325252',
+ 'https://uplcm.com/4/12325250',
+ 'https://uplcm.com/4/12325248',
+ 'https://uplcm.com/4/12325246',
+ 'https://uplcm.com/4/12325228',
+ 'https://uplcm.com/4/12325234',
+ 'https://uplcm.com/4/12325236',
+ 'https://uplcm.com/4/12325241',
+ 'https://uplcm.com/4/12325244',
+ 'https://uplcm.com/4/12277308',
+ 'https://uplcm.com/4/12325143',
+ 'https://uplcm.com/4/12325189',
+ 'https://uplcm.com/4/11668537',
+ 'https://uplcm.com/4/11668536',
+ 'https://uplcm.com/4/11668535',
+ 'https://uplcm.com/4/11668534',
+ 'https://uplcm.com/4/11668533',
+ 'https://uplcm.com/4/11668531',
+ 'https://uplcm.com/4/11668510',
+ 'https://uplcm.com/4/11668513',
+ 'https://uplcm.com/4/11668514'
+];
+
+// Interleaved mix karke 100 ads banayein taake har ad unique aur fresh lage
+function build100Ads() {
+ const list = [];
+ const total = 100;
+ for (let i = 0; i < total; i++) {
+  const stepIndex = (i * 7) % BASE_LINKS.length;
+  const baseUrl = BASE_LINKS[stepIndex];
+  const adNum = i + 1;
+  const sep = baseUrl.includes('?') ? '&' : '?';
+  const uniqueUrl = `${baseUrl}${sep}slot=${adNum}&ref_id=${1000 + adNum * 37}&v=${(i % 9) + 1}`;
+  list.push({
+   id: `ad_${String(adNum).padStart(3, '0')}`,
+   adNumber: adNum,
+   baseUrl,
+   url: uniqueUrl
+  });
+ }
+ return list;
+}
+
+const ADS_100 = build100Ads();
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({
@@ -189,154 +267,311 @@ function toast(msg) {
  el.textContent = msg;
  el.classList.remove('hidden');
  clearTimeout(window._tTimer);
- window._tTimer = setTimeout(() => el.classList.add('hidden'), 3800);
+ window._tTimer = setTimeout(() => el.classList.add('hidden'), 4200);
 }
-
-$('statReward').textContent = money(CLICK_REWARD);
-$('rewardBadge').textContent = '+' + money(CLICK_REWARD);
-$('timerSecLabel').textContent = String(WAIT_SECONDS);
 
 let currentUser = null;
 let currentUserData = {};
-let todayClickCount = 0;
-let timerInterval = null;
-let canClaim = false;
+let userAdState = {}; // { [adId]: { lastClaimedAt: ms, lastClaimedISO: '' } }
+let activeSession = null; // { ad, openedAtMs }
+let elapsedTimer = null;
 let isClaiming = false;
 
-function refreshStatsUI() {
- $('statTodayClicks').textContent = `${todayClickCount} / ${DAILY_LIMIT}`;
- $('statTodayEarned').textContent = money(todayClickCount * CLICK_REWARD);
-
- if (todayClickCount >= DAILY_LIMIT) {
-  $('claimBtn').disabled = true;
-  $('claimBtnText').textContent = 'Aaj Ki Limit Poori';
-  $('statusText').textContent = 'Aaj ke click ads ki limit poori ho chuki hai. Kal dobara try karein.';
-  $('timerCountdown').textContent = 'Limit Reached';
- }
+function isAdLocked(adId, now = Date.now()) {
+ const rec = userAdState[adId];
+ if (!rec || !rec.lastClaimedAt) return false;
+ return (now - Number(rec.lastClaimedAt)) < LOCK_MS;
 }
 
-function startAdTimer() {
- if (todayClickCount >= DAILY_LIMIT) {
-  toast('Aaj ke click ads ki limit poori ho chuki hai.');
+function getOrderedAvailableAds() {
+ const now = Date.now();
+ const unlocked = [];
+ const locked = [];
+
+ ADS_100.forEach(ad => {
+  const rec = userAdState[ad.id];
+  if (rec && rec.lastClaimedAt && (now - Number(rec.lastClaimedAt)) < LOCK_MS) {
+   locked.push({ ...ad, lastClaimedAt: Number(rec.lastClaimedAt) });
+  } else {
+   unlocked.push({ ...ad, lastClaimedAt: Number(rec?.lastClaimedAt || 0) });
+  }
+ });
+
+ // Jo purana kabhi use hua ho woh aakhir mein aaye, aur naye/oldest used pehle aayein
+ unlocked.sort((a, b) => a.lastClaimedAt - b.lastClaimedAt);
+ return { unlocked, locked };
+}
+
+function getCurrentAd() {
+ const { unlocked } = getOrderedAvailableAds();
+ return unlocked[0] || null;
+}
+
+function setStatus(title, msg, badgeText, isError = false) {
+ $('statusTitle').textContent = title;
+ $('statusTitle').className = isError ? 'text-red-700 font-bold' : 'text-amber-950 font-bold';
+ $('statusMsg').textContent = msg;
+ $('secBadge').textContent = badgeText;
+ $('instructionBox').className = isError
+  ? 'p-3.5 rounded-xl bg-red-50 border border-red-200 text-xs text-red-900 space-y-1'
+  : 'p-3.5 rounded-xl bg-amber-50/90 border border-amber-200 text-xs text-stone-800 space-y-1';
+}
+
+function renderAdView() {
+ const { unlocked, locked } = getOrderedAvailableAds();
+ $('statLocked').textContent = `${locked.length} / 100`;
+
+ const ad = unlocked[0] || null;
+
+ if (!ad) {
+  $('adSlotBadge').textContent = 'All 100 Ads Locked (24h)';
+  $('adTitle').textContent = '24 Hour Lock Active — Sabhi 100 Ads Complete!';
+  $('openAdBtn').disabled = true;
+  $('claimAdBtn').disabled = true;
+  $('openAdBtnText').textContent = '24 Hour Lock';
+  $('claimAdBtnText').textContent = 'Locked (24h)';
+  setStatus(
+   '24 Hour Lock:',
+   'Aapne sabhi 100 ads complete kar liye hain. Har ad 24 ghante ke liye lock rehta hai; 24 ghante baad ads dubara open honge.',
+   '24h Lock'
+  );
   return;
  }
- if (timerInterval) clearInterval(timerInterval);
- canClaim = false;
- $('claimBtn').disabled = true;
 
- let left = WAIT_SECONDS;
- $('claimBtnText').textContent = `Wait ${left}s...`;
- $('statusText').textContent = 'Ad open ho chuka hai — reward claim karne ke liye timer poora honay dein.';
- $('timerCountdown').textContent = `${left}s`;
+ $('adSlotBadge').textContent = `Ad #${ad.adNumber} of 100 • ${unlocked.length} Available`;
+ $('adTitle').textContent = `Sponsored Ad #${ad.adNumber} — Rs 0.30`;
 
- timerInterval = setInterval(() => {
-  left -= 1;
-  if (left > 0) {
-   $('claimBtnText').textContent = `Wait ${left}s...`;
-   $('timerCountdown').textContent = `${left}s`;
+ if (!activeSession || activeSession.ad.id !== ad.id) {
+  $('openAdBtn').disabled = false;
+  $('claimAdBtn').disabled = true;
+  $('openAdBtnText').textContent = 'Ad Open Karein (5s Lazmi)';
+  $('claimAdBtnText').textContent = 'Claim Rs 0.30';
+  $('secBadge').textContent = `0s / ${REQUIRED_SECONDS}s`;
+ } else {
+  const spent = Math.floor((Date.now() - activeSession.openedAtMs) / 1000);
+  $('secBadge').textContent = `${Math.min(spent, REQUIRED_SECONDS)}s / ${REQUIRED_SECONDS}s`;
+  if (spent >= REQUIRED_SECONDS) {
+   $('claimAdBtn').disabled = false;
+   $('claimAdBtnText').textContent = 'Claim Rs 0.30';
   } else {
-   clearInterval(timerInterval);
-   timerInterval = null;
-   canClaim = true;
-   $('claimBtn').disabled = false;
-   $('claimBtnText').textContent = `Claim ${money(CLICK_REWARD)}`;
-   $('statusText').textContent = 'Timer poora ho gaya! Ab "Claim" button dabayein.';
-   $('timerCountdown').textContent = 'Ready to Claim';
+   $('claimAdBtn').disabled = true;
+   $('claimAdBtnText').textContent = `Wait ${REQUIRED_SECONDS - spent}s...`;
   }
- }, 1000);
+ }
 }
 
-$('smartLinkBtn').addEventListener('click', () => {
- startAdTimer();
+function startSessionWatcher() {
+ if (elapsedTimer) clearInterval(elapsedTimer);
+ elapsedTimer = setInterval(() => {
+  if (!activeSession) return;
+  const spent = Math.floor((Date.now() - activeSession.openedAtMs) / 1000);
+  const shown = Math.min(spent, REQUIRED_SECONDS);
+  $('secBadge').textContent = `${shown}s / ${REQUIRED_SECONDS}s`;
+  if (spent >= REQUIRED_SECONDS) {
+   $('claimAdBtn').disabled = false;
+   $('claimAdBtnText').textContent = 'Claim Rs 0.30';
+   setStatus(
+    '5 Seconds Poore Ho Gaye!',
+    'Ab "Claim Rs 0.30" par click karein taake aapke balance mein Rs 0.30 add ho jayein.',
+    `${REQUIRED_SECONDS}s / ${REQUIRED_SECONDS}s Ready`
+   );
+  } else {
+   $('claimAdBtn').disabled = true;
+   $('claimAdBtnText').textContent = `Wait ${REQUIRED_SECONDS - spent}s...`;
+  }
+ }, 250);
+}
+
+// Jab user ad tab se wapas page par aaye toh 5s check karein
+document.addEventListener('visibilitychange', () => {
+ if (document.visibilityState !== 'visible' || !activeSession) return;
+ const spent = (Date.now() - activeSession.openedAtMs) / 1000;
+ if (spent < REQUIRED_SECONDS) {
+  const left = Math.ceil(REQUIRED_SECONDS - spent);
+  activeSession = null;
+  if (elapsedTimer) clearInterval(elapsedTimer);
+  $('claimAdBtn').disabled = true;
+  $('claimAdBtnText').textContent = 'Claim Rs 0.30';
+  setStatus(
+   '5 Second Se Kam Waqt Mein Wapas Aaye!',
+   `5 second se kam roka wapis aya — ek rupaya nahi milega! Wapis ad dekhein (${left}s baqi tha) aur kam az kam 5 seconds poore karein.`,
+   `${spent.toFixed(1)}s / ${REQUIRED_SECONDS}s`,
+   true
+  );
+  toast('5 second se kam waqt mein wapas aaye! Ek rupaya nahi milega — wapis ad dekhein.');
+ } else {
+  renderAdView();
+ }
 });
 
-$('claimBtn').addEventListener('click', async () => {
- if (!currentUser || !canClaim || isClaiming) return;
- if (todayClickCount >= DAILY_LIMIT) {
-  toast('Aaj ki limit poori ho chuki hai.');
+$('openAdBtn').addEventListener('click', () => {
+ if (!currentUser) {
+  toast('Pehle login karein.');
+  return;
+ }
+ const ad = getCurrentAd();
+ if (!ad) {
+  renderAdView();
+  return;
+ }
+ if (isAdLocked(ad.id)) {
+  renderAdView();
+  return;
+ }
+
+ // Unique URL ke saath naye tab/window mein open karein
+ const win = window.open(ad.url, '_blank', 'noopener,noreferrer');
+ if (!win) {
+  toast('Popup block hua hai — browser se popup/new tab allow karein.');
+  return;
+ }
+
+ activeSession = {
+  ad,
+  openedAtMs: Date.now()
+ };
+
+ $('openAdBtnText').textContent = 'Ad Khul Gaya (5s Rukain)';
+ setStatus(
+  'Ad Open Ho Gaya — 5 Seconds Lazmi Rukain!',
+  'Ad page par 5 seconds tak ruken. Agar 5 second se pehle wapas aaye toh Rs 0 milenge. 5 seconds poore hone ke baad Claim dabayein.',
+  `0s / ${REQUIRED_SECONDS}s`
+ );
+ startSessionWatcher();
+});
+
+$('claimAdBtn').addEventListener('click', async () => {
+ if (!currentUser || !activeSession || isClaiming) return;
+
+ const { ad, openedAtMs } = activeSession;
+ const spentSeconds = (Date.now() - openedAtMs) / 1000;
+
+ if (spentSeconds < REQUIRED_SECONDS) {
+  activeSession = null;
+  if (elapsedTimer) clearInterval(elapsedTimer);
+  $('claimAdBtn').disabled = true;
+  setStatus(
+   '5 Second Se Kam Waqt Mein Wapas Aaye!',
+   '5 second se kam roka wapis aya — ek rupaya nahi milega! Wapis ad dekhein aur 5 seconds poore karein.',
+   `${spentSeconds.toFixed(1)}s / ${REQUIRED_SECONDS}s`,
+   true
+  );
+  toast('5 second se kam roka wapis aya — ek rupaya nahi milega! Wapis ad dekhein.');
+  return;
+ }
+
+ if (isAdLocked(ad.id)) {
+  activeSession = null;
+  renderAdView();
+  toast('Yeh ad pehle se 24 hour lock mein hai.');
   return;
  }
 
  isClaiming = true;
- canClaim = false;
- $('claimBtn').disabled = true;
- $('claimBtnText').textContent = 'Adding Reward...';
+ $('claimAdBtn').disabled = true;
+ $('claimAdBtnText').textContent = 'Saving...';
 
  try {
+  const nowMs = Date.now();
+  const nowISO = new Date(nowMs).toISOString();
   const day = pkDay();
   const uid = currentUser.uid;
   const userName = currentUserData.name || currentUserData.username || currentUser.displayName || currentUser.email || 'Member';
 
-  // 1. Add reward to main wallet balance
-  await runTransaction(ref(db, `users/${uid}/balance`), bal => {
-   return Number(((Number(bal || 0)) + CLICK_REWARD).toFixed(2));
+  // 1. 24-hour lock save karein (aur used queue ke aakhir mein bhejne ke liye timestamp)
+  await set(ref(db, `click_ads_locks/${uid}/${ad.id}`), {
+   adId: ad.id,
+   adNumber: ad.adNumber,
+   baseUrl: ad.baseUrl,
+   lastClaimedAt: nowMs,
+   lockUntil: nowMs + LOCK_MS,
+   lastClaimedISO: nowISO
   });
 
-  // 2. Update daily earnings for leaderboard
+  // 2. Balance mein Rs 0.30 add karein
+  await runTransaction(ref(db, `users/${uid}/balance`), bal => {
+   return Number(((Number(bal || 0)) + AD_REWARD).toFixed(2));
+  });
+
+  // 3. Leaderboard daily earnings update karein
   await runTransaction(ref(db, `daily_earnings/${day}/${uid}`), curr => {
    const prev = curr && typeof curr === 'object' ? curr : {};
    return {
     name: prev.name || userName,
-    amount: Number(((Number(prev.amount || 0)) + CLICK_REWARD).toFixed(2))
+    amount: Number(((Number(prev.amount || 0)) + AD_REWARD).toFixed(2))
    };
   });
 
-  // 3. Log click record
-  const logRef = push(ref(db, `click_ads_logs/${uid}/${day}`));
-  await set(logRef, {
-   source: 'Click Ads (Evadav Smart Link)',
-   amount: CLICK_REWARD,
-   day,
-   timestamp: new Date().toISOString()
-  });
-
-  // 4. Add earning history entry
+  // 4. User earnings history
   const earnRef = push(ref(db, `user_earnings/${uid}`));
   await set(earnRef, {
-   source: 'Click Ads',
-   amount: CLICK_REWARD,
-   timestamp: new Date().toISOString()
+   source: `Click Ad #${ad.adNumber}`,
+   amount: AD_REWARD,
+   timestamp: nowISO
   });
 
-  $('claimBtnText').textContent = 'Pehle Ad Open Karein';
-  $('statusText').textContent = `Reward ${money(CLICK_REWARD)} aapke balance mein add ho gaya! Naye click ke liye dubara ad open karein.`;
-  $('timerCountdown').textContent = 'Claimed';
-  toast(`Mubarak! ${money(CLICK_REWARD)} aapke balance mein add ho gaye.`);
+  activeSession = null;
+  if (elapsedTimer) clearInterval(elapsedTimer);
+
+  toast(`Shabash! Ad #${ad.adNumber} ke Rs 0.30 add ho gaye aur yeh ad 24h lock ho gaya.`);
+  setStatus(
+   'Reward Add Ho Gaya!',
+   `Ad #${ad.adNumber} ke Rs 0.30 mil gaye aur ab yeh aakhir mein chala gaya + 24h lock ho gaya. Agla naya ad tayar hai!`,
+   'Claimed +0.30'
+  );
+  renderAdView();
  } catch (err) {
-  canClaim = true;
-  $('claimBtn').disabled = false;
-  $('claimBtnText').textContent = `Claim ${money(CLICK_REWARD)}`;
-  toast('Reward error: ' + err.message);
+  $('claimAdBtn').disabled = false;
+  $('claimAdBtnText').textContent = 'Claim Rs 0.30';
+  toast('Error: ' + err.message);
  } finally {
   isClaiming = false;
  }
 });
 
-function renderTodayLogs(logsObj) {
- const listEl = $('historyList');
- const items = Object.entries(logsObj || {})
-  .filter(([, v]) => v && typeof v === 'object')
-  .map(([id, v]) => ({ id, ...v }))
-  .reverse();
+function renderClaimedHistory(locksObj) {
+ const listEl = $('claimedList');
+ const day = pkDay();
+ const now = Date.now();
 
- todayClickCount = items.length;
- refreshStatsUI();
+ const entries = Object.values(locksObj || {})
+  .filter(v => v && typeof v === 'object' && v.lastClaimedAt)
+  .sort((a, b) => Number(b.lastClaimedAt) - Number(a.lastClaimedAt));
 
- if (items.length === 0) {
-  listEl.innerHTML = '<p class="text-center text-xs muted py-5">Aaj abhi tak koi click claim nahi hua.</p>';
+ const todayEarned = entries
+  .filter(e => {
+   const d = new Date(Number(e.lastClaimedAt)).toLocaleDateString('en-CA', { timeZone: 'Asia/Karachi' });
+   return d === day;
+  })
+  .length * AD_REWARD;
+
+ $('statTodayEarned').textContent = money(todayEarned);
+
+ if (entries.length === 0) {
+  listEl.innerHTML = '<p class="text-center text-xs muted py-5">Abhi tak koi ad claim nahi hua.</p>';
   return;
  }
 
- listEl.innerHTML = items.map((item, idx) => `
-  <div class="p-2.5 rounded-xl bg-stone-50 border border-amber-200/70 flex items-center justify-between text-xs">
-   <div>
-    <strong class="text-stone-800">Click #${items.length - idx}</strong>
-    <span class="block text-[10px] muted">${item.timestamp ? new Date(item.timestamp).toLocaleTimeString() : 'Today'}</span>
+ listEl.innerHTML = entries.slice(0, 20).map(item => {
+  const remMs = Math.max(0, (Number(item.lastClaimedAt) + LOCK_MS) - now);
+  const remHrs = Math.ceil(remMs / (60 * 60 * 1000));
+  const statusLabel = remMs > 0
+   ? `<span class="text-rose-700 font-bold">24h Lock (${remHrs}h baqi)</span>`
+   : `<span class="text-emerald-700 font-bold">Unlocked (Ready)</span>`;
+
+  return `
+   <div class="p-2.5 rounded-xl bg-stone-50 border border-amber-200/70 flex items-center justify-between text-xs">
+    <div>
+     <strong class="text-stone-800">Ad #${esc(item.adNumber || '')}</strong>
+     <span class="block text-[10px] muted">${statusLabel}</span>
+    </div>
+    <span class="font-bold text-emerald-700">+Rs 0.30</span>
    </div>
-   <span class="font-bold text-emerald-700">+${money(item.amount || CLICK_REWARD)}</span>
-  </div>
- `).join('');
+  `;
+ }).join('');
 }
+
+renderAdView();
 
 onAuthStateChanged(auth, user => {
  if (!user) {
@@ -344,7 +579,6 @@ onAuthStateChanged(auth, user => {
   return;
  }
  currentUser = user;
- const day = pkDay();
 
  onValue(ref(db, `users/${user.uid}`), snap => {
   const data = snap.val() || {};
@@ -352,8 +586,10 @@ onAuthStateChanged(auth, user => {
   $('headerWallet').textContent = money(data.balance || 0);
  });
 
- onValue(ref(db, `click_ads_logs/${user.uid}/${day}`), snap => {
-  renderTodayLogs(snap.exists() ? snap.val() : {});
+ onValue(ref(db, `click_ads_locks/${user.uid}`), snap => {
+  userAdState = snap.exists() ? (snap.val() || {}) : {};
+  renderClaimedHistory(userAdState);
+  renderAdView();
  });
 });
 </script>
