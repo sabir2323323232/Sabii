@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sabii - Islamic Ads (Tariq Jameel Reels)</title>
+<title>Sabii - Islamic Ads (1 Min Lazmi)</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <style>
@@ -58,10 +58,10 @@ body{margin:0;padding-bottom:95px;font-family:Arial,sans-serif;background:#faf7f
  <div class="islamic-hero p-4 flex items-center justify-between gap-3">
   <div>
    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/15 border border-amber-300/40 text-amber-200 text-[10px] font-bold">
-    <i class="fa-solid fa-moon text-yellow-300"></i> Maulana Tariq Jameel Sahab Short Reels
+    <i class="fa-solid fa-moon text-yellow-300"></i> Direct Islamic Reels • 1 Minute Lazmi
    </span>
    <h1 class="text-base sm:text-lg font-bold text-white mt-1">100 Islamic Reels — Har Video Par Rs 1.50</h1>
-   <p class="text-[11px] text-emerald-100/90">Choti reel/video dekhein, wapas aakar <strong>gallery se screenshot</strong> submit karein. Admin approve karega toh <strong>Rs 1.50</strong> milega (24h lock).</p>
+   <p class="text-[11px] text-emerald-100/90">Video/reel par <strong>1 minute (60 seconds)</strong> lazmi rukain; 60s ke baad wapas aakar <strong>screenshot</strong> submit karein. Approve hone par <strong>Rs 1.50</strong> milega (24h lock).</p>
   </div>
   <span class="w-12 h-12 rounded-2xl bg-white/15 border border-amber-300/30 flex items-center justify-center shrink-0">
    <i class="fa-solid fa-moon text-2xl text-yellow-300"></i>
@@ -75,8 +75,8 @@ body{margin:0;padding-bottom:95px;font-family:Arial,sans-serif;background:#faf7f
    <strong class="text-sm font-bold text-emerald-800">Rs 1.50</strong>
   </div>
   <div class="card p-3 text-center">
-   <span class="block text-[10px] muted">Total Islamic Reels</span>
-   <strong class="text-sm font-bold text-stone-800">100 Videos</strong>
+   <span class="block text-[10px] muted">Required Watch Time</span>
+   <strong class="text-sm font-bold text-stone-800">1 Min (60s)</strong>
   </div>
   <div class="card p-3 text-center">
    <span class="block text-[10px] muted">24h Locked</span>
@@ -88,31 +88,31 @@ body{margin:0;padding-bottom:95px;font-family:Arial,sans-serif;background:#faf7f
   </div>
  </div>
 
- <!-- Instructions & Screenshot Proof Form -->
+ <!-- Instructions & 60s Timer Banner -->
  <section class="card p-4 space-y-3">
   <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
    <div>
-    <h2 class="text-sm sm:text-base font-bold text-stone-800">Kaise Kamayein (Rs 1.50 Per Reel)</h2>
+    <h2 class="text-sm sm:text-base font-bold text-stone-800">Kaise Kamayein (1 Minute Lazmi + Screenshot Proof)</h2>
     <p class="text-[11px] muted">
-     1) Neeche kisi bhi <strong>Islamic #1–#100</strong> button par click karke Tariq Jameel sahab ki choti video dekhein. 2) Wapas aakar <strong>gallery se screenshot</strong> select karke submit karein. 3) Approve hone par <strong>Rs 1.50</strong> milega aur video <strong>24 hours</strong> lock ho jayegi.
+     1) Neeche kisi bhi <strong>Reel #1–#100</strong> button par click karke direct video dekhein. 2) Video par <strong>1 minute (60 seconds)</strong> lazmi rukain — 60s se kam mein wapas aaye toh screenshot option <strong>nahi aayega</strong>. 3) 60s poore karke wapas aakar <strong>gallery se screenshot</strong> submit karein; approve hone par <strong>Rs 1.50</strong> milenge.
     </p>
    </div>
-   <span id="statusChip" class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 text-xs font-bold shrink-0 self-start sm:self-center">
-    Ready
+   <span id="timerChip" class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 text-xs font-bold shrink-0 self-start sm:self-center">
+    Timer: 0s / 60s
    </span>
   </div>
 
   <div id="instructionBanner" class="p-3 rounded-xl bg-emerald-50/80 border border-emerald-200 text-xs text-stone-800">
    <p id="instructionText">
-    Kisi bhi video button ko dabayein, Tariq Jameel sahab ki short video dekhein, phir wapas aakar screenshot submit karein.
+    Kisi bhi video button ko dabayein aur video par kam az kam 1 minute (60 seconds) rukain. 60 seconds poore hone ke baad hi screenshot submit karne ka box khulega.
    </p>
   </div>
 
-  <!-- Screenshot Upload Form -->
+  <!-- Screenshot Upload Form (Sirf 60s poore hone ke baad show hota hai) -->
   <form id="islamicProofForm" class="hidden p-4 rounded-2xl bg-emerald-50/80 border border-emerald-300 space-y-3">
    <div class="flex items-center justify-between gap-2 border-b border-emerald-200 pb-2">
     <div>
-     <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-800">Video Watched • Proof Required</span>
+     <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-800">1 Minute (60s) Completed</span>
      <h3 id="proofReelHeading" class="text-sm font-bold text-stone-900">Islamic Video #1 — Screenshot Submit Karein</h3>
     </div>
     <span class="px-2.5 py-1 rounded-full bg-emerald-700 text-white text-[11px] font-bold">Reward: Rs 1.50</span>
@@ -146,9 +146,9 @@ body{margin:0;padding-bottom:95px;font-family:Arial,sans-serif;background:#faf7f
  <section class="card p-4 space-y-3">
   <div class="flex items-center justify-between gap-2 border-b border-amber-100 pb-2">
    <h2 class="text-sm font-bold text-stone-800 flex items-center gap-1.5">
-    <i class="fa-solid fa-moon text-emerald-700"></i> All 100 Tariq Jameel Reels
+    <i class="fa-solid fa-moon text-emerald-700"></i> All 100 Direct Islamic Reels
    </h2>
-   <span class="text-[10px] muted">Used links end mein jaate hain • 24h lock</span>
+   <span class="text-[10px] muted">1 Min Lazmi • Used end mein jaate hain • 24h lock</span>
   </div>
   <div id="reelsGrid" class="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-8 lg:grid-cols-10 gap-2"></div>
  </section>
@@ -223,50 +223,41 @@ const db = getDatabase(app);
 
 // Islamic Reels Configuration
 const ISLAMIC_REWARD = 1.50;         // Har video par Rs 1.50 (Admin approve karne par)
+const REQUIRED_SECONDS = 60;         // 1 minute (60 seconds) lazmi
 const LOCK_MS = 24 * 60 * 60 * 1000; // 24 hours lock
-const SESSION_KEY = 'sabii_islamic_reel_session_v1';
+const SESSION_KEY = 'sabii_islamic_direct_reel_v1';
 
-// Maulana Tariq Jameel Sahab Short Reels / Search Links (apne pasandida live reel links yahan bhi paste kar sakte hain)
-const TARIQ_JAMEEL_REELS = [
- 'https://www.youtube.com/results?search_query=Maulana+Tariq+Jameel+short+clip+bayan',
- 'https://www.youtube.com/results?search_query=Tariq+Jameel+shorts+sabr+aur+shukar',
- 'https://www.youtube.com/results?search_query=Tariq+Jameel+shorts+namaz+ki+ehmiyat',
- 'https://www.youtube.com/results?search_query=Tariq+Jameel+shorts+tauba+aur+rahmat',
- 'https://www.youtube.com/results?search_query=Tariq+Jameel+shorts+walidain+ka+haq',
- 'https://www.youtube.com/results?search_query=Tariq+Jameel+shorts+rizq+aur+tawakkal',
- 'https://www.youtube.com/results?search_query=Tariq+Jameel+shorts+ikhlas+aur+amal',
- 'https://www.youtube.com/results?search_query=Tariq+Jameel+shorts+zaban+ki+hifazat',
- 'https://www.youtube.com/results?search_query=Tariq+Jameel+shorts+qurani+nasihat',
- 'https://www.youtube.com/results?search_query=Tariq+Jameel+shorts+ramzan+aur+ibaadat',
- 'https://www.youtube.com/results?search_query=Tariq+Jameel+shorts+akhlaq+aur+mohabbat',
- 'https://www.youtube.com/results?search_query=Tariq+Jameel+shorts+maafi+aur+dar Guzar',
- 'https://www.youtube.com/results?search_query=Tariq+Jameel+shorts+mushkil+waqt+mein+sabr',
- 'https://www.youtube.com/results?search_query=Tariq+Jameel+shorts+dua+ki+taqat',
- 'https://www.youtube.com/results?search_query=Tariq+Jameel+shorts+duniya+aur+aakhirat',
- 'https://www.youtube.com/results?search_query=Tariq+Jameel+shorts+islami+tarbiyat',
- 'https://www.youtube.com/results?search_query=Tariq+Jameel+shorts+dil+ki+safai',
- 'https://www.youtube.com/results?search_query=Tariq+Jameel+shorts+haq+o+halal+rizq',
- 'https://www.youtube.com/results?search_query=Tariq+Jameel+shorts+istiqamat+on+deen',
- 'https://www.youtube.com/results?search_query=Tariq+Jameel+shorts+bayan+emotional+clip'
+// Yahan apne mukhtalif direct Islamic video / reel links paste karein
+// (Agar 100 se kam links dein ge toh baqi slots unhi links ko mix karke 100 buttons bana denge)
+const DIRECT_ISLAMIC_REEL_LINKS = [
+ 'https://www.youtube.com/shorts/01',
+ 'https://www.youtube.com/shorts/02',
+ 'https://www.youtube.com/shorts/03',
+ 'https://www.youtube.com/shorts/04',
+ 'https://www.youtube.com/shorts/05',
+ 'https://www.youtube.com/shorts/06',
+ 'https://www.youtube.com/shorts/07',
+ 'https://www.youtube.com/shorts/08',
+ 'https://www.youtube.com/shorts/09',
+ 'https://www.youtube.com/shorts/10'
 ];
 
-function build100IslamicReels() {
+function build100DirectReels() {
  const list = [];
  for (let i = 0; i < 100; i++) {
-  const baseUrl = TARIQ_JAMEEL_REELS[(i * 7 + 3) % TARIQ_JAMEEL_REELS.length];
+  const baseUrl = DIRECT_ISLAMIC_REEL_LINKS[i % DIRECT_ISLAMIC_REEL_LINKS.length];
   const reelNum = i + 1;
-  const sep = baseUrl.includes('?') ? '&' : '?';
   list.push({
    id: `islamic_${String(reelNum).padStart(3, '0')}`,
    reelNumber: reelNum,
    baseUrl,
-   url: `${baseUrl}${sep}reel=${reelNum}&ref=${4000 + reelNum * 29}&v=${(i % 10) + 1}`
+   url: baseUrl
   });
  }
  return list;
 }
 
-const ISLAMIC_REELS_100 = build100IslamicReels();
+const ISLAMIC_REELS_100 = build100DirectReels();
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({
@@ -282,13 +273,14 @@ function toast(msg) {
  el.textContent = msg;
  el.classList.remove('hidden');
  clearTimeout(window._tTimer);
- window._tTimer = setTimeout(() => el.classList.add('hidden'), 4400);
+ window._tTimer = setTimeout(() => el.classList.add('hidden'), 4600);
 }
 
 let currentUser = null;
 let currentUserData = {};
 let userIslamicLocks = {};
 let activeSession = null; // { reelId, reelNumber, openedAtMs, leftPage, readyForScreenshot }
+let ticker = null;
 let lastReturnCheckAt = 0;
 let compressedScreenshotDataUrl = '';
 
@@ -337,7 +329,6 @@ function getSortedReelButtons() {
     lastSubmittedAt: Number(rec?.lastSubmittedAt || 0)
    };
   })
-  // Jo purana use hua ho woh aakhir mein jaye
   .sort((a, b) => a.lastSubmittedAt - b.lastSubmittedAt);
 }
 
@@ -383,7 +374,7 @@ function render100ReelButtons() {
    statusLine = 'Upload Proof';
   } else if (isCurrent) {
    cls += ' active-reel';
-   statusLine = 'Watching...';
+   statusLine = '60s Rukain...';
   }
 
   return `
@@ -399,6 +390,27 @@ function render100ReelButtons() {
  });
 }
 
+function startWatchTimer() {
+ if (ticker) clearInterval(ticker);
+ ticker = setInterval(() => {
+  if (!activeSession) return;
+  const spent = (Date.now() - Number(activeSession.openedAtMs)) / 1000;
+  const shown = Math.min(Math.floor(spent), REQUIRED_SECONDS);
+  $('timerChip').textContent = `Timer: ${shown}s / ${REQUIRED_SECONDS}s`;
+
+  if (spent >= REQUIRED_SECONDS && !activeSession.readyForScreenshot) {
+   activeSession.readyForScreenshot = true;
+   saveSession(activeSession);
+   const reel = ISLAMIC_REELS_100.find(x => x.id === activeSession.reelId);
+   if (reel && document.visibilityState === 'visible') {
+    setBannerState(`Islamic Video #${reel.reelNumber} par 1 minute (60 seconds) poore ho gaye! Ab gallery se screenshot select karke submit karein.`);
+    showProofForm(reel);
+    render100ReelButtons();
+   }
+  }
+ }, 300);
+}
+
 function handleUserReturnedToPage() {
  const now = Date.now();
  if (now - lastReturnCheckAt < 350) return;
@@ -409,7 +421,7 @@ function handleUserReturnedToPage() {
  activeSession = sess;
 
  const spent = (now - Number(sess.openedAtMs)) / 1000;
- if (spent < 1.0 && !sess.leftPage) return;
+ if (spent < 1.2 && !sess.leftPage) return;
 
  const reel = ISLAMIC_REELS_100.find(x => x.id === sess.reelId);
  if (!reel) {
@@ -417,12 +429,24 @@ function handleUserReturnedToPage() {
   return;
  }
 
- sess.readyForScreenshot = true;
- saveSession(sess);
- $('statusChip').textContent = `Ready • Reel #${reel.reelNumber}`;
- setBannerState(`Islamic Video #${reel.reelNumber} ke baad aap wapas aa gaye hain! Neeche gallery se screenshot select karke submit karein.`);
- showProofForm(reel);
- render100ReelButtons();
+ if (spent < REQUIRED_SECONDS) {
+  const left = Math.ceil(REQUIRED_SECONDS - spent);
+  saveSession(null);
+  if (ticker) clearInterval(ticker);
+  hideProofForm();
+  $('timerChip').textContent = `Timer: ${Math.floor(spent)}s / ${REQUIRED_SECONDS}s`;
+  setBannerState(`1 minute (60 seconds) se kam waqt mein wapas aaye (${left}s baqi tha) — screenshot option nahi aayega! Reel #${reel.reelNumber} par wapas jaakar 1 minute lazmi rukain.`, true);
+  toast(`1 minute lazmi rukain (${left}s baqi tha)! Screenshot tabhi aayega jab 60s poore honge.`);
+  render100ReelButtons();
+ } else {
+  sess.readyForScreenshot = true;
+  saveSession(sess);
+  if (ticker) clearInterval(ticker);
+  $('timerChip').textContent = `Timer: ${REQUIRED_SECONDS}s / ${REQUIRED_SECONDS}s Done`;
+  setBannerState(`Islamic Video #${reel.reelNumber} par 1 minute (60 seconds) poore ho gaye! Neeche gallery se screenshot select karke submit karein.`);
+  showProofForm(reel);
+  render100ReelButtons();
+ }
 }
 
 window.addEventListener('blur', () => {
@@ -469,9 +493,10 @@ function onClickReelButton(reelId) {
  };
  saveSession(sess);
 
- $('statusChip').textContent = `Watching #${reel.reelNumber}`;
- setBannerState(`Tariq Jameel sahab ki video #${reel.reelNumber} open ho rahi hai! Video dekhein, phir wapas aakar screenshot submit karein.`);
+ $('timerChip').textContent = `Timer: 0s / ${REQUIRED_SECONDS}s`;
+ setBannerState(`Islamic Video #${reel.reelNumber} open ho rahi hai! Video par 1 minute (60 seconds) lazmi ruken — warna wapas aane par screenshot nahi aayega.`);
  render100ReelButtons();
+ startWatchTimer();
 
  const win = window.open(reel.url, '_blank', 'noopener');
  if (!win) {
@@ -521,8 +546,9 @@ $('islamicScreenshotInput').addEventListener('change', async e => {
 
 $('cancelProofBtn').addEventListener('click', () => {
  saveSession(null);
+ if (ticker) clearInterval(ticker);
  hideProofForm();
- $('statusChip').textContent = 'Ready';
+ $('timerChip').textContent = 'Timer: 0s / 60s';
  setBannerState('Submission cancel kar di gayi. Koi bhi video button dabayein.');
  render100ReelButtons();
 });
@@ -534,8 +560,12 @@ $('islamicProofForm').addEventListener('submit', async e => {
   return;
  }
  const sess = activeSession || loadSavedSession();
- if (!sess) {
-  toast('Pehle kisi video button par click karke video dekhein.');
+ const spent = sess ? (Date.now() - Number(sess.openedAtMs)) / 1000 : 0;
+
+ if (!sess || !sess.readyForScreenshot || spent < REQUIRED_SECONDS) {
+  saveSession(null);
+  hideProofForm();
+  toast('Pehle video par 1 minute (60 seconds) poore karein.');
   return;
  }
  if (!compressedScreenshotDataUrl) {
@@ -574,17 +604,16 @@ $('islamicProofForm').addEventListener('submit', async e => {
    userEmail: currentUser.email || '',
    reelId: reel.id,
    reelNumber: reel.reelNumber,
-   reelUrl: reel.baseUrl,
+   reelUrl: reel.url,
+   watchDurationSec: Math.round(spent),
    rewardAmount: ISLAMIC_REWARD,
    screenshotUrl: compressedScreenshotDataUrl,
    status: 'Pending',
    timestamp: nowISO
   };
 
-  // 1. Admin approval queue mein save karein
   await set(subRef, payload);
 
-  // 2. User ke apne submissions record mein save karein
   await set(ref(db, `user_islamic_submissions/${uid}/${subId}`), {
    id: subId,
    reelId: reel.id,
@@ -594,11 +623,10 @@ $('islamicProofForm').addEventListener('submit', async e => {
    timestamp: nowISO
   });
 
-  // 3. 24-hour lock lagayein aur queue ke aakhir mein bhejein
   userIslamicLocks[reel.id] = {
    reelId: reel.id,
    reelNumber: reel.reelNumber,
-   baseUrl: reel.baseUrl,
+   baseUrl: reel.url,
    lastSubmittedAt: nowMs,
    lockUntil: nowMs + LOCK_MS,
    lastSubmittedISO: nowISO
@@ -606,8 +634,9 @@ $('islamicProofForm').addEventListener('submit', async e => {
   await set(ref(db, `islamic_ads_locks/${uid}/${reel.id}`), userIslamicLocks[reel.id]);
 
   saveSession(null);
+  if (ticker) clearInterval(ticker);
   hideProofForm();
-  $('statusChip').textContent = 'Submitted';
+  $('timerChip').textContent = 'Timer: 0s / 60s';
   setBannerState(`Islamic Video #${reel.reelNumber} ka screenshot submit ho gaya! Approve hone par Rs 1.50 mil jayega aur video 24h lock ho gayi hai.`);
   toast(`Video #${reel.reelNumber} submit ho gaya! Approve hone par Rs 1.50 milega.`);
   render100ReelButtons();
