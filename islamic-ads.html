@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sabii - Islamic Ads (1 Min Lazmi)</title>
+<title>Sabii - Islamic Ads (TikTok &amp; Instagram Reels)</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <style>
@@ -58,10 +58,10 @@ body{margin:0;padding-bottom:95px;font-family:Arial,sans-serif;background:#faf7f
  <div class="islamic-hero p-4 flex items-center justify-between gap-3">
   <div>
    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/15 border border-amber-300/40 text-amber-200 text-[10px] font-bold">
-    <i class="fa-solid fa-moon text-yellow-300"></i> Direct Islamic Reels • 1 Minute Lazmi
+    <i class="fa-solid fa-moon text-yellow-300"></i> TikTok &amp; Instagram Islamic Reels • 1 Min Lazmi
    </span>
    <h1 class="text-base sm:text-lg font-bold text-white mt-1">100 Islamic Reels — Har Video Par Rs 1.50</h1>
-   <p class="text-[11px] text-emerald-100/90">Video/reel par <strong>1 minute (60 seconds)</strong> lazmi rukain; 60s ke baad wapas aakar <strong>screenshot</strong> submit karein. Approve hone par <strong>Rs 1.50</strong> milega (24h lock).</p>
+   <p class="text-[11px] text-emerald-100/90">Reel/video par <strong>1 minute (60 seconds)</strong> lazmi rukain; 60s ke baad wapas aakar <strong>screenshot</strong> submit karein. Approve hone par <strong>Rs 1.50</strong> milega (24h lock).</p>
   </div>
   <span class="w-12 h-12 rounded-2xl bg-white/15 border border-amber-300/30 flex items-center justify-center shrink-0">
    <i class="fa-solid fa-moon text-2xl text-yellow-300"></i>
@@ -94,7 +94,7 @@ body{margin:0;padding-bottom:95px;font-family:Arial,sans-serif;background:#faf7f
    <div>
     <h2 class="text-sm sm:text-base font-bold text-stone-800">Kaise Kamayein (1 Minute Lazmi + Screenshot Proof)</h2>
     <p class="text-[11px] muted">
-     1) Neeche kisi bhi <strong>Reel #1–#100</strong> button par click karke direct video dekhein. 2) Video par <strong>1 minute (60 seconds)</strong> lazmi rukain — 60s se kam mein wapas aaye toh screenshot option <strong>nahi aayega</strong>. 3) 60s poore karke wapas aakar <strong>gallery se screenshot</strong> submit karein; approve hone par <strong>Rs 1.50</strong> milenge.
+     1) Neeche kisi bhi <strong>Reel #1–#100</strong> button par click karke TikTok/Instagram Islamic video dekhein. 2) Video par <strong>1 minute (60 seconds)</strong> lazmi rukain — 60s se kam mein wapas aaye toh screenshot option <strong>nahi aayega</strong>. 3) 60s poore karke wapas aakar <strong>gallery se screenshot</strong> submit karein; approve hone par <strong>Rs 1.50</strong> milenge.
     </p>
    </div>
    <span id="timerChip" class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 text-xs font-bold shrink-0 self-start sm:self-center">
@@ -146,7 +146,7 @@ body{margin:0;padding-bottom:95px;font-family:Arial,sans-serif;background:#faf7f
  <section class="card p-4 space-y-3">
   <div class="flex items-center justify-between gap-2 border-b border-amber-100 pb-2">
    <h2 class="text-sm font-bold text-stone-800 flex items-center gap-1.5">
-    <i class="fa-solid fa-moon text-emerald-700"></i> All 100 Direct Islamic Reels
+    <i class="fa-solid fa-moon text-emerald-700"></i> All 100 TikTok &amp; Instagram Reels
    </h2>
    <span class="text-[10px] muted">1 Min Lazmi • Used end mein jaate hain • 24h lock</span>
   </div>
@@ -225,39 +225,50 @@ const db = getDatabase(app);
 const ISLAMIC_REWARD = 1.50;         // Har video par Rs 1.50 (Admin approve karne par)
 const REQUIRED_SECONDS = 60;         // 1 minute (60 seconds) lazmi
 const LOCK_MS = 24 * 60 * 60 * 1000; // 24 hours lock
-const SESSION_KEY = 'sabii_islamic_direct_reel_v1';
+const SESSION_KEY = 'sabii_islamic_social_reel_v1';
 
-// Yahan apne mukhtalif direct Islamic video / reel links paste karein
-// (Agar 100 se kam links dein ge toh baqi slots unhi links ko mix karke 100 buttons bana denge)
+// TikTok & Instagram se mukhtalif Islamic reels / videos ke links
+// (Aap chahein toh apne pasandida live TikTok/Instagram reel URLs yahan paste kar sakte hain)
 const DIRECT_ISLAMIC_REEL_LINKS = [
- 'https://www.youtube.com/shorts/01',
- 'https://www.youtube.com/shorts/02',
- 'https://www.youtube.com/shorts/03',
- 'https://www.youtube.com/shorts/04',
- 'https://www.youtube.com/shorts/05',
- 'https://www.youtube.com/shorts/06',
- 'https://www.youtube.com/shorts/07',
- 'https://www.youtube.com/shorts/08',
- 'https://www.youtube.com/shorts/09',
- 'https://www.youtube.com/shorts/10'
+ { platform: 'TikTok', url: 'https://www.tiktok.com/tag/tariqjameel' },
+ { platform: 'Instagram', url: 'https://www.instagram.com/explore/tags/tariqjameel/' },
+ { platform: 'TikTok', url: 'https://www.tiktok.com/tag/islamicreminder' },
+ { platform: 'Instagram', url: 'https://www.instagram.com/explore/tags/islamicreels/' },
+ { platform: 'TikTok', url: 'https://www.tiktok.com/tag/islamicbayan' },
+ { platform: 'Instagram', url: 'https://www.instagram.com/explore/tags/islamicreminder/' },
+ { platform: 'TikTok', url: 'https://www.tiktok.com/tag/sabr' },
+ { platform: 'Instagram', url: 'https://www.instagram.com/explore/tags/deen/' },
+ { platform: 'TikTok', url: 'https://www.tiktok.com/tag/namaz' },
+ { platform: 'Instagram', url: 'https://www.instagram.com/explore/tags/quranquotes/' },
+ { platform: 'TikTok', url: 'https://www.tiktok.com/tag/quran' },
+ { platform: 'Instagram', url: 'https://www.instagram.com/explore/tags/islamicknowledge/' },
+ { platform: 'TikTok', url: 'https://www.tiktok.com/tag/urduquotes' },
+ { platform: 'Instagram', url: 'https://www.instagram.com/explore/tags/urdupoetry/' },
+ { platform: 'TikTok', url: 'https://www.tiktok.com/tag/dua' },
+ { platform: 'Instagram', url: 'https://www.instagram.com/explore/tags/sabr/' },
+ { platform: 'TikTok', url: 'https://www.tiktok.com/tag/deen' },
+ { platform: 'Instagram', url: 'https://www.instagram.com/explore/tags/islamicpost/' },
+ { platform: 'TikTok', url: 'https://www.tiktok.com/tag/sunnah' },
+ { platform: 'Instagram', url: 'https://www.instagram.com/explore/tags/jummahmubarak/' }
 ];
 
-function build100DirectReels() {
+function build100SocialReels() {
  const list = [];
  for (let i = 0; i < 100; i++) {
-  const baseUrl = DIRECT_ISLAMIC_REEL_LINKS[i % DIRECT_ISLAMIC_REEL_LINKS.length];
+  const item = DIRECT_ISLAMIC_REEL_LINKS[i % DIRECT_ISLAMIC_REEL_LINKS.length];
   const reelNum = i + 1;
   list.push({
    id: `islamic_${String(reelNum).padStart(3, '0')}`,
    reelNumber: reelNum,
-   baseUrl,
-   url: baseUrl
+   platform: item.platform,
+   baseUrl: item.url,
+   url: item.url
   });
  }
  return list;
 }
 
-const ISLAMIC_REELS_100 = build100DirectReels();
+const ISLAMIC_REELS_100 = build100SocialReels();
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({
@@ -279,7 +290,7 @@ function toast(msg) {
 let currentUser = null;
 let currentUserData = {};
 let userIslamicLocks = {};
-let activeSession = null; // { reelId, reelNumber, openedAtMs, leftPage, readyForScreenshot }
+let activeSession = null; // { reelId, reelNumber, platform, openedAtMs, leftPage, readyForScreenshot }
 let ticker = null;
 let lastReturnCheckAt = 0;
 let compressedScreenshotDataUrl = '';
@@ -348,7 +359,7 @@ function hideProofForm() {
 }
 
 function showProofForm(reel) {
- $('proofReelHeading').textContent = `Islamic Video #${reel.reelNumber} — Screenshot Submit Karein`;
+ $('proofReelHeading').textContent = `Islamic Video #${reel.reelNumber} (${reel.platform}) — Screenshot Submit Karein`;
  $('islamicProofForm').classList.remove('hidden');
  $('islamicProofForm').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
@@ -379,7 +390,8 @@ function render100ReelButtons() {
 
   return `
    <button type="button" data-reel-id="${esc(reel.id)}" ${reel.locked ? 'disabled' : ''} class="${cls}">
-    <span class="text-[11px] font-bold text-stone-800"><i class="fa-solid fa-moon text-emerald-700 text-[9px] mr-0.5"></i>Reel #${reel.reelNumber}</span>
+    <span class="text-[11px] font-bold text-stone-800">Reel #${reel.reelNumber}</span>
+    <span class="text-[9px] text-stone-500">${esc(reel.platform)}</span>
     <span class="text-[9px] font-bold ${reel.locked ? 'text-rose-600' : 'text-emerald-800'}">${esc(statusLine)}</span>
    </button>
   `;
@@ -403,7 +415,7 @@ function startWatchTimer() {
    saveSession(activeSession);
    const reel = ISLAMIC_REELS_100.find(x => x.id === activeSession.reelId);
    if (reel && document.visibilityState === 'visible') {
-    setBannerState(`Islamic Video #${reel.reelNumber} par 1 minute (60 seconds) poore ho gaye! Ab gallery se screenshot select karke submit karein.`);
+    setBannerState(`Islamic Video #${reel.reelNumber} (${reel.platform}) par 1 minute (60 seconds) poore ho gaye! Ab gallery se screenshot select karke submit karein.`);
     showProofForm(reel);
     render100ReelButtons();
    }
@@ -443,7 +455,7 @@ function handleUserReturnedToPage() {
   saveSession(sess);
   if (ticker) clearInterval(ticker);
   $('timerChip').textContent = `Timer: ${REQUIRED_SECONDS}s / ${REQUIRED_SECONDS}s Done`;
-  setBannerState(`Islamic Video #${reel.reelNumber} par 1 minute (60 seconds) poore ho gaye! Neeche gallery se screenshot select karke submit karein.`);
+  setBannerState(`Islamic Video #${reel.reelNumber} (${reel.platform}) par 1 minute (60 seconds) poore ho gaye! Neeche gallery se screenshot select karke submit karein.`);
   showProofForm(reel);
   render100ReelButtons();
  }
@@ -487,6 +499,7 @@ function onClickReelButton(reelId) {
  const sess = {
   reelId: reel.id,
   reelNumber: reel.reelNumber,
+  platform: reel.platform,
   openedAtMs: Date.now(),
   leftPage: false,
   readyForScreenshot: false
@@ -494,7 +507,7 @@ function onClickReelButton(reelId) {
  saveSession(sess);
 
  $('timerChip').textContent = `Timer: 0s / ${REQUIRED_SECONDS}s`;
- setBannerState(`Islamic Video #${reel.reelNumber} open ho rahi hai! Video par 1 minute (60 seconds) lazmi ruken — warna wapas aane par screenshot nahi aayega.`);
+ setBannerState(`${reel.platform} Islamic Reel #${reel.reelNumber} open ho rahi hai! Video par 1 minute (60 seconds) lazmi ruken — warna wapas aane par screenshot nahi aayega.`);
  render100ReelButtons();
  startWatchTimer();
 
@@ -604,6 +617,7 @@ $('islamicProofForm').addEventListener('submit', async e => {
    userEmail: currentUser.email || '',
    reelId: reel.id,
    reelNumber: reel.reelNumber,
+   platform: reel.platform,
    reelUrl: reel.url,
    watchDurationSec: Math.round(spent),
    rewardAmount: ISLAMIC_REWARD,
@@ -618,6 +632,7 @@ $('islamicProofForm').addEventListener('submit', async e => {
    id: subId,
    reelId: reel.id,
    reelNumber: reel.reelNumber,
+   platform: reel.platform,
    rewardAmount: ISLAMIC_REWARD,
    status: 'Pending',
    timestamp: nowISO
@@ -626,6 +641,7 @@ $('islamicProofForm').addEventListener('submit', async e => {
   userIslamicLocks[reel.id] = {
    reelId: reel.id,
    reelNumber: reel.reelNumber,
+   platform: reel.platform,
    baseUrl: reel.url,
    lastSubmittedAt: nowMs,
    lockUntil: nowMs + LOCK_MS,
@@ -637,7 +653,7 @@ $('islamicProofForm').addEventListener('submit', async e => {
   if (ticker) clearInterval(ticker);
   hideProofForm();
   $('timerChip').textContent = 'Timer: 0s / 60s';
-  setBannerState(`Islamic Video #${reel.reelNumber} ka screenshot submit ho gaya! Approve hone par Rs 1.50 mil jayega aur video 24h lock ho gayi hai.`);
+  setBannerState(`Islamic Video #${reel.reelNumber} (${reel.platform}) ka screenshot submit ho gaya! Approve hone par Rs 1.50 mil jayega aur video 24h lock ho gayi hai.`);
   toast(`Video #${reel.reelNumber} submit ho gaya! Approve hone par Rs 1.50 milega.`);
   render100ReelButtons();
  } catch (err) {
@@ -674,7 +690,7 @@ function renderUserSubmissions(subsObj) {
   return `
    <div class="p-2.5 rounded-xl bg-stone-50 border border-amber-200/70 flex items-center justify-between text-xs">
     <div>
-     <strong class="text-stone-800">Islamic Reel #${esc(item.reelNumber || '')}</strong>
+     <strong class="text-stone-800">Reel #${esc(item.reelNumber || '')} <span class="text-[10px] muted">(${esc(item.platform || 'Social')})</span></strong>
      <span class="block text-[10px] muted">${item.timestamp ? new Date(item.timestamp).toLocaleString() : 'Submitted'}</span>
     </div>
     <div class="text-right">
