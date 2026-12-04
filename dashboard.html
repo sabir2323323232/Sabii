@@ -34,6 +34,7 @@ body{margin:0;padding-bottom:110px;font-family:Arial,sans-serif;background:#faf7
 .islamic-icon{background:rgba(255,255,255,.16);color:#fde68a;border:1px solid rgba(253,230,138,.45)}
 .ronaldo-popup-card{background:linear-gradient(135deg,#1c1917,#292524 55%,#443518);color:#fff;border:1.5px solid #c5a059;border-radius:22px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
 .ronaldo-mini{background:linear-gradient(120deg,#1c1917,#a37f38);color:#fef08a;border:1px solid #f5d061;box-shadow:0 6px 18px rgba(41,37,36,.35)}
+.jumma-popup-card{background:linear-gradient(145deg,#064e3b,#065f46 55%,#3b2d12);color:#fff;border:1.5px solid #d4af37;border-radius:22px;box-shadow:0 18px 42px rgba(0,0,0,.5)}
 .live-dot{width:8px;height:8px;border-radius:50%;background:#16a34a;box-shadow:0 0 0 0 #16a34a88;animation:live 1.8s infinite}
 @keyframes live{0%{box-shadow:0 0 0 0 #16a34a88}70%{box-shadow:0 0 0 7px #16a34a00}100%{box-shadow:0 0 0 0 #16a34a00}}
 .rank{border-radius:16px;padding:12px 6px;text-align:center;border:1px solid #e7e5e4;background:#fff;min-width:0}
@@ -146,8 +147,41 @@ main{padding:12px!important}
 
 </main>
 
+<!-- Jumma Dua Islamic Video Popup (Aaj 12 Baje Tak, Sirf Ek Baar) -->
+<div id="jummaPopup" class="hidden fixed inset-0 z-[60] bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
+ <div class="jumma-popup-card w-full max-w-md p-4 sm:p-5 space-y-3.5 relative">
+  <div class="flex items-start justify-between gap-2 border-b border-amber-300/30 pb-2.5">
+   <div>
+    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-[10px] font-bold">
+     <i class="fa-solid fa-moon text-yellow-300"></i> Jumma Mubarak • Aaj 12 Baje Tak
+    </span>
+    <h3 class="text-sm sm:text-base font-bold text-white mt-1.5 leading-snug">
+     jes bande ne jumme ke din ye Dua pare oske sare gunah Allah map kar dega
+    </h3>
+   </div>
+   <button type="button" id="closeJummaPopup" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-amber-200 flex items-center justify-center shrink-0" aria-label="Close Jumma dua popup">
+    <i class="fa-solid fa-xmark text-sm"></i>
+   </button>
+  </div>
+
+  <p class="text-xs text-emerald-100/90 leading-relaxed bg-white/5 border border-amber-300/20 rounded-2xl p-3">
+   Neeche button par click karke Jumma ke din ki Dua ki video watch karein. Link par click karne ke baad yeh popup aapko dobara show nahi hoga aur aaj 12 baje ke baad khud hat jayega.
+  </p>
+
+  <div class="flex items-center gap-2 pt-1">
+   <button type="button" id="cancelJummaPopup" class="px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-stone-200 text-xs font-bold">
+    Band Karein
+   </button>
+   <a id="jummaVideoLink" href="https://www.instagram.com/reel/DQMstrIAuSX/?knvt=d3Zvdmw1bmxmeDg0" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 px-4 rounded-xl btn text-xs font-bold flex items-center justify-center gap-1.5">
+    <i class="fa-solid fa-play"></i>
+    <span>Dua Video Watch Karein</span>
+   </a>
+  </div>
+ </div>
+</div>
+
 <!-- Ronaldo YouTube Channel Popup Modal -->
-<div id="ronaldoPopup" class="fixed inset-0 z-50 bg-black/65 backdrop-blur-xs flex items-center justify-center p-4">
+<div id="ronaldoPopup" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-xs flex items-center justify-center p-4">
  <div class="ronaldo-popup-card w-full max-w-md p-4 sm:p-5 space-y-3.5 relative">
   <div class="flex items-start justify-between gap-2 border-b border-amber-400/25 pb-2.5">
    <div>
@@ -192,7 +226,7 @@ main{padding:12px!important}
 </div>
 
 <!-- Minimized Ronaldo Popup Re-open Button (Right Side) -->
-<button type="button" id="ronaldoMiniBtn" class="hidden ronaldo-mini fixed top-20 right-3 z-40 px-3 py-2 rounded-full text-[11px] font-bold flex items-center gap-1.5" aria-label="Open Ronaldo channel popup">
+<button type="button" id="ronaldoMiniBtn" class="ronaldo-mini fixed top-20 right-3 z-40 px-3 py-2 rounded-full text-[11px] font-bold flex items-center gap-1.5" aria-label="Open Ronaldo channel popup">
  <i class="fa-brands fa-youtube text-red-400 text-sm"></i>
  <span>Ronaldo Channel</span>
 </button>
@@ -297,6 +331,89 @@ function toast(message){
 
 let currentUser=null;
 let currentUserData={};
+
+/* ---------- Jumma Dua Popup (Aaj 12 Baje Tak, Sirf Ek Baar) ---------- */
+const JUMMA_REEL_ID='jumma_dua_DQMstrIAuSX';
+const JUMMA_STORAGE_KEY=`sabii_seen_${JUMMA_REEL_ID}`;
+
+function getPKParts(){
+ const fmt=new Intl.DateTimeFormat('en-CA',{
+  timeZone:'Asia/Karachi',
+  year:'numeric',
+  month:'2-digit',
+  day:'2-digit',
+  hour:'2-digit',
+  minute:'2-digit',
+  hour12:false
+ });
+ const parts={};
+ for(const p of fmt.formatToParts(new Date())){
+  if(p.type!=='literal') parts[p.type]=p.value;
+ }
+ return {
+  date:`${parts.year}-${parts.month}-${parts.day}`,
+  hour:Number(parts.hour||0),
+  minute:Number(parts.minute||0)
+ };
+}
+
+function isJummaActiveToday(){
+ const pk=getPKParts();
+ // Sirf aaj (2026-12-04) 12:00 baje (din khatam hone tak) active
+ return pk.date==='2026-12-04';
+}
+
+function hasSeenJummaToday(){
+ const pk=getPKParts();
+ try{
+  return localStorage.getItem(JUMMA_STORAGE_KEY)===pk.date;
+ }catch(_){
+  return false;
+ }
+}
+
+function markJummaSeenToday(){
+ const pk=getPKParts();
+ try{
+  localStorage.setItem(JUMMA_STORAGE_KEY,pk.date);
+ }catch(_){}
+ if(currentUser){
+  set(ref(db,`jumma_popup_seen/${currentUser.uid}/${pk.date}`),{
+   reelId:JUMMA_REEL_ID,
+   watchedAt:new Date().toISOString()
+  }).catch(()=>{});
+ }
+}
+
+function closeJummaPopup(){
+ $('jummaPopup').classList.add('hidden');
+}
+
+function syncJummaPopupVisibility(){
+ if(!isJummaActiveToday() || hasSeenJummaToday()){
+  closeJummaPopup();
+  return;
+ }
+ $('jummaPopup').classList.remove('hidden');
+}
+
+$('closeJummaPopup').onclick=()=>{
+ markJummaSeenToday();
+ closeJummaPopup();
+};
+
+$('cancelJummaPopup').onclick=()=>{
+ markJummaSeenToday();
+ closeJummaPopup();
+};
+
+$('jummaVideoLink').addEventListener('click',()=>{
+ markJummaSeenToday();
+ setTimeout(closeJummaPopup,150);
+});
+
+syncJummaPopupVisibility();
+setInterval(syncJummaPopupVisibility,30000);
 
 /* ---------- Ronaldo YouTube Channel Popup ---------- */
 function hideRonaldoPopupToMini(){
@@ -459,6 +576,14 @@ onAuthStateChanged(auth,user=>{
 
  currentUser=user;
  $('userName').textContent=user.displayName||user.email||'Member';
+
+ const pk=getPKParts();
+ onValue(ref(db,`jumma_popup_seen/${user.uid}/${pk.date}`),snap=>{
+  if(snap.exists()){
+   try{localStorage.setItem(JUMMA_STORAGE_KEY,pk.date);}catch(_){}
+  }
+  syncJummaPopupVisibility();
+ });
 
  onValue(ref(db,`users/${user.uid}`),snapshot=>{
   const data=snapshot.val()||{};
