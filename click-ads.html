@@ -78,7 +78,7 @@ body{margin:0;padding-bottom:95px;font-family:Arial,sans-serif;background:#faf7f
   <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
    <div>
     <h1 class="text-sm sm:text-base font-bold text-stone-800">100 Ads Buttons — Har Ad Par Rs 0.30</h1>
-    <p class="text-[11px] muted">Kisi bhi ad button par click karein, <strong>5 seconds</strong> lazmi rukain, phir claim karein. 5s se kam mein wapas aaye toh Rs 0 milenge. Har claimed ad <strong>24 hours</strong> lock hoga.</p>
+    <p class="text-[11px] muted">Kisi bhi ad button par click karein, <strong>5 seconds</strong> lazmi rukain, wapas aate hi <strong>Rs 0.30</strong> khud ba khud add ho jayenge. 5s se kam mein wapas aaye toh Rs 0 milenge. Har ad <strong>24 hours</strong> lock hoga.</p>
    </div>
    <span id="timerChip" class="px-3 py-1 rounded-full bg-amber-100 text-amber-950 text-xs font-bold shrink-0 self-start sm:self-center">
     Timer: 0s / 5s
@@ -87,11 +87,11 @@ body{margin:0;padding-bottom:95px;font-family:Arial,sans-serif;background:#faf7f
 
   <div id="instructionBanner" class="p-3 rounded-xl bg-amber-50/90 border border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
    <p id="instructionText" class="text-xs text-stone-800">
-    Neeche 100 ad buttons mein se koi bhi button dabayein. Ad open hone ke baad 5 seconds ruken.
+    Neeche 100 ad buttons mein se koi bhi button dabayein. Ad open hone ke baad 5 seconds ruken, wapas aate hi paise mil jayenge.
    </p>
    <button type="button" id="claimActiveBtn" disabled class="py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:bg-stone-300 disabled:text-stone-600 text-white text-xs font-bold shrink-0 flex items-center justify-center gap-1.5">
     <i class="fa-solid fa-circle-check"></i>
-    <span id="claimActiveBtnText">Claim Rs 0.30</span>
+    <span id="claimActiveBtnText">Auto Reward (5s)</span>
    </button>
   </div>
  </section>
@@ -100,7 +100,7 @@ body{margin:0;padding-bottom:95px;font-family:Arial,sans-serif;background:#faf7f
  <section class="card p-4 space-y-3">
   <div class="flex items-center justify-between gap-2 border-b border-amber-100 pb-2">
    <h2 class="text-sm font-bold text-stone-800">All 100 Ads</h2>
-   <span class="text-[10px] muted">Used links rotation end mein jaate hain • 24h lock</span>
+   <span class="text-[10px] muted">Used links end mein jaate hain • 24h lock</span>
   </div>
   <div id="adsGrid" class="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-8 lg:grid-cols-10 gap-2"></div>
  </section>
@@ -164,6 +164,7 @@ const db = getDatabase(app);
 const AD_REWARD = 0.30;
 const REQUIRED_SECONDS = 5;
 const LOCK_MS = 24 * 60 * 60 * 1000;
+const SESSION_KEY = 'sabii_click_ad_session_v2';
 
 const BASE_LINKS = [
  'https://uplcm.com/4/10475294',
@@ -251,9 +252,38 @@ function toast(msg) {
 let currentUser = null;
 let currentUserData = {};
 let userAdState = {};
-let activeSession = null; // { ad, openedAtMs, readyToClaim }
+let activeSession = null; // { adId, adNumber, openedAtMs, leftPage }
 let ticker = null;
 let isClaiming = false;
+let lastReturnCheckAt = 0;
+
+function saveSession(sess) {
+ activeSession = sess;
+ try {
+  if (sess) {
+   localStorage.setItem(SESSION_KEY, JSON.stringify(sess));
+  } else {
+   localStorage.removeItem(SESSION_KEY);
+  }
+ } catch (_) {}
+}
+
+function loadSavedSession() {
+ try {
+  const raw = localStorage.getItem(SESSION_KEY);
+  if (!raw) return null;
+  const parsed = JSON.parse(raw);
+  if (!parsed || !parsed.adId || !parsed.openedAtMs) return null;
+  // 15 minute se zyada purana stale session discard karein
+  if ((Date.now() - Number(parsed.openedAtMs)) > 15 * 60 * 1000) {
+   localStorage.removeItem(SESSION_KEY);
+   return null;
+  }
+  return parsed;
+ } catch (_) {
+  return null;
+ }
+}
 
 function isLocked(adId, now = Date.now()) {
  const rec = userAdState[adId];
@@ -273,7 +303,6 @@ function getSortedAdsForButtons() {
     lastClaimedAt: Number(rec?.lastClaimedAt || 0)
    };
   })
-  // Jo purana use hua ho woh aakhir mein jaye
   .sort((a, b) => a.lastClaimedAt - b.lastClaimedAt);
 }
 
@@ -297,8 +326,9 @@ function render100Buttons() {
  $('statTodayEarned').textContent = money(todayEarned);
 
  $('adsGrid').innerHTML = sorted.map(ad => {
-  const isCurrent = activeSession && activeSession.ad.id === ad.id;
-  const isReady = isCurrent && activeSession.readyToClaim;
+  const isCurrent = activeSession && activeSession.adId === ad.id;
+  const spent = isCurrent ? (Date.now() - Number(activeSession.openedAtMs)) / 1000 : 0;
+  const isReady = isCurrent && spent >= REQUIRED_SECONDS;
   let cls = 'ad-btn';
   let statusLine = '+Rs 0.30';
 
@@ -308,7 +338,7 @@ function render100Buttons() {
    statusLine = `Lock ${remHrs}h`;
   } else if (isReady) {
    cls += ' ready-claim';
-   statusLine = 'Ready Claim';
+   statusLine = 'Adding...';
   } else if (isCurrent) {
    cls += ' active-ad';
    statusLine = '5s Rukain...';
@@ -327,99 +357,37 @@ function render100Buttons() {
  });
 }
 
-function startTimerLoop() {
- if (ticker) clearInterval(ticker);
- ticker = setInterval(() => {
-  if (!activeSession) return;
-  const spent = Math.floor((Date.now() - activeSession.openedAtMs) / 1000);
-  const shown = Math.min(spent, REQUIRED_SECONDS);
-  $('timerChip').textContent = `Timer: ${shown}s / ${REQUIRED_SECONDS}s`;
+async function claimSessionReward(sessionToClaim) {
+ if (!currentUser || !sessionToClaim || isClaiming) return;
 
-  if (spent >= REQUIRED_SECONDS && !activeSession.readyToClaim) {
-   activeSession.readyToClaim = true;
-   $('claimActiveBtn').disabled = false;
-   $('claimActiveBtnText').textContent = `Claim Rs 0.30 (Ad #${activeSession.ad.adNumber})`;
-   setBannerState(`Ad #${activeSession.ad.adNumber} ke 5 seconds poore ho gaye! Ab "Claim Rs 0.30" dabayein.`);
-   render100Buttons();
-  }
- }, 250);
-}
-
-function onClickAdButton(adId) {
- if (!currentUser) {
-  toast('Pehle login karein.');
-  return;
- }
- if (isLocked(adId)) {
-  toast('Yeh ad 24 hour lock mein hai.');
-  render100Buttons();
-  return;
- }
- const ad = ADS_100.find(x => x.id === adId);
- if (!ad) return;
-
- const win = window.open(ad.url, '_blank', 'noopener,noreferrer');
- if (!win) {
-  toast('Popup block hua hai — browser se popup/new tab allow karein.');
+ const ad = ADS_100.find(x => x.id === sessionToClaim.adId);
+ if (!ad) {
+  saveSession(null);
   return;
  }
 
- activeSession = {
-  ad,
-  openedAtMs: Date.now(),
-  readyToClaim: false
- };
-
- $('claimActiveBtn').disabled = true;
- $('claimActiveBtnText').textContent = '5s Rukain...';
- $('timerChip').textContent = `Timer: 0s / ${REQUIRED_SECONDS}s`;
- setBannerState(`Ad #${ad.adNumber} open ho gaya! Kam az kam 5 seconds ruken; 5 second se kam mein wapas aaye toh ek rupaya nahi milega.`);
- render100Buttons();
- startTimerLoop();
-}
-
-document.addEventListener('visibilitychange', () => {
- if (document.visibilityState !== 'visible' || !activeSession) return;
- const spent = (Date.now() - activeSession.openedAtMs) / 1000;
+ const spent = (Date.now() - Number(sessionToClaim.openedAtMs)) / 1000;
  if (spent < REQUIRED_SECONDS) {
-  const adNum = activeSession.ad.adNumber;
-  activeSession = null;
+  saveSession(null);
   if (ticker) clearInterval(ticker);
   $('claimActiveBtn').disabled = true;
-  $('claimActiveBtnText').textContent = 'Claim Rs 0.30';
+  $('claimActiveBtnText').textContent = 'Auto Reward (5s)';
   $('timerChip').textContent = `Timer: ${spent.toFixed(1)}s / ${REQUIRED_SECONDS}s`;
-  setBannerState(`5 second se kam roka wapis aya — ek rupaya nahi milega! Ad #${adNum} wapis dekhein aur 5 seconds poore karein.`, true);
+  setBannerState(`5 second se kam roka wapis aya — ek rupaya nahi milega! Ad #${ad.adNumber} wapis dekhein aur 5 seconds poore karein.`, true);
   toast('5 second se kam roka wapis aya — ek rupaya nahi milega! Wapis ad dekhein.');
-  render100Buttons();
- }
-});
-
-$('claimActiveBtn').addEventListener('click', async () => {
- if (!currentUser || !activeSession || isClaiming) return;
-
- const { ad, openedAtMs } = activeSession;
- const spent = (Date.now() - openedAtMs) / 1000;
-
- if (spent < REQUIRED_SECONDS) {
-  activeSession = null;
-  if (ticker) clearInterval(ticker);
-  $('claimActiveBtn').disabled = true;
-  setBannerState('5 second se kam roka wapis aya — ek rupaya nahi milega! Wapis ad dekhein aur 5 seconds poore karein.', true);
-  toast('5 second se kam roka wapis aya — ek rupaya nahi milega!');
   render100Buttons();
   return;
  }
 
  if (isLocked(ad.id)) {
-  activeSession = null;
+  saveSession(null);
   render100Buttons();
-  toast('Yeh ad pehle se 24h lock mein hai.');
   return;
  }
 
  isClaiming = true;
  $('claimActiveBtn').disabled = true;
- $('claimActiveBtnText').textContent = 'Saving...';
+ $('claimActiveBtnText').textContent = 'Adding Rs 0.30...';
 
  try {
   const nowMs = Date.now();
@@ -428,14 +396,17 @@ $('claimActiveBtn').addEventListener('click', async () => {
   const uid = currentUser.uid;
   const userName = currentUserData.name || currentUserData.username || currentUser.displayName || currentUser.email || 'Member';
 
-  await set(ref(db, `click_ads_locks/${uid}/${ad.id}`), {
+  // Local state pehle update karein taake double-claim na ho
+  userAdState[ad.id] = {
    adId: ad.id,
    adNumber: ad.adNumber,
    baseUrl: ad.baseUrl,
    lastClaimedAt: nowMs,
    lockUntil: nowMs + LOCK_MS,
    lastClaimedISO: nowISO
-  });
+  };
+
+  await set(ref(db, `click_ads_locks/${uid}/${ad.id}`), userAdState[ad.id]);
 
   await runTransaction(ref(db, `users/${uid}/balance`), bal => {
    return Number(((Number(bal || 0)) + AD_REWARD).toFixed(2));
@@ -456,19 +427,133 @@ $('claimActiveBtn').addEventListener('click', async () => {
    timestamp: nowISO
   });
 
-  activeSession = null;
+  saveSession(null);
   if (ticker) clearInterval(ticker);
-  $('claimActiveBtnText').textContent = 'Claim Rs 0.30';
-  $('timerChip').textContent = 'Timer: 0s / 5s';
-  setBannerState(`Ad #${ad.adNumber} ke Rs 0.30 add ho gaye! Yeh ad 24h lock ho gaya aur aakhir mein chala gaya.`);
+  $('claimActiveBtn').disabled = true;
+  $('claimActiveBtnText').textContent = 'Auto Reward (5s)';
+  $('timerChip').textContent = 'Timer: 5s / 5s Done';
+  setBannerState(`Mubarak! Ad #${ad.adNumber} ke Rs 0.30 aapke balance mein add ho gaye aur yeh ad 24h lock ho gaya.`);
   toast(`Ad #${ad.adNumber} ke Rs 0.30 mil gaye!`);
+  render100Buttons();
  } catch (err) {
   $('claimActiveBtn').disabled = false;
-  $('claimActiveBtnText').textContent = 'Claim Rs 0.30';
-  toast('Error: ' + err.message);
+  $('claimActiveBtnText').textContent = `Claim Rs 0.30 (Ad #${ad.adNumber})`;
+  toast('Reward error: ' + err.message);
  } finally {
   isClaiming = false;
  }
+}
+
+function startTimerLoop() {
+ if (ticker) clearInterval(ticker);
+ ticker = setInterval(() => {
+  if (!activeSession) return;
+  const spent = (Date.now() - Number(activeSession.openedAtMs)) / 1000;
+  const shown = Math.min(Math.floor(spent), REQUIRED_SECONDS);
+  $('timerChip').textContent = `Timer: ${shown}s / ${REQUIRED_SECONDS}s`;
+
+  if (spent >= REQUIRED_SECONDS) {
+   $('claimActiveBtn').disabled = false;
+   $('claimActiveBtnText').textContent = `Claim Rs 0.30 (Ad #${activeSession.adNumber})`;
+   // Agar user wapas is page par maujood hai toh foran auto-credit kar dein
+   if (document.visibilityState === 'visible' && document.hasFocus()) {
+    claimSessionReward(activeSession);
+   }
+  }
+ }, 300);
+}
+
+function handleUserReturnedToPage() {
+ const now = Date.now();
+ if (now - lastReturnCheckAt < 350) return;
+ lastReturnCheckAt = now;
+
+ const sess = activeSession || loadSavedSession();
+ if (!sess) return;
+ activeSession = sess;
+
+ const spent = (now - Number(sess.openedAtMs)) / 1000;
+ // 1.2 second se pehle ke browser focus bounce ko ignore karein jab tab khul raha ho
+ if (spent < 1.2 && !sess.leftPage) return;
+
+ if (spent < REQUIRED_SECONDS) {
+  saveSession(null);
+  if (ticker) clearInterval(ticker);
+  $('claimActiveBtn').disabled = true;
+  $('claimActiveBtnText').textContent = 'Auto Reward (5s)';
+  $('timerChip').textContent = `Timer: ${spent.toFixed(1)}s / ${REQUIRED_SECONDS}s`;
+  setBannerState(`5 second se kam roka wapis aya — ek rupaya nahi milega! Ad #${sess.adNumber} wapis dekhein aur 5 seconds poore karein.`, true);
+  toast('5 second se kam roka wapis aya — ek rupaya nahi milega! Wapis ad dekhein.');
+  render100Buttons();
+ } else {
+  claimSessionReward(sess);
+ }
+}
+
+window.addEventListener('blur', () => {
+ if (activeSession) {
+  activeSession.leftPage = true;
+  saveSession(activeSession);
+ }
+});
+
+document.addEventListener('visibilitychange', () => {
+ if (document.visibilityState === 'hidden') {
+  if (activeSession) {
+   activeSession.leftPage = true;
+   saveSession(activeSession);
+  }
+ } else if (document.visibilityState === 'visible') {
+  handleUserReturnedToPage();
+ }
+});
+
+window.addEventListener('focus', () => {
+ handleUserReturnedToPage();
+});
+
+window.addEventListener('pageshow', () => {
+ handleUserReturnedToPage();
+});
+
+function onClickAdButton(adId) {
+ if (!currentUser) {
+  toast('Pehle login karein.');
+  return;
+ }
+ if (isLocked(adId)) {
+  toast('Yeh ad 24 hour lock mein hai.');
+  render100Buttons();
+  return;
+ }
+ const ad = ADS_100.find(x => x.id === adId);
+ if (!ad) return;
+
+ const sess = {
+  adId: ad.id,
+  adNumber: ad.adNumber,
+  openedAtMs: Date.now(),
+  leftPage: false
+ };
+ saveSession(sess);
+
+ $('claimActiveBtn').disabled = true;
+ $('claimActiveBtnText').textContent = '5s Rukain...';
+ $('timerChip').textContent = `Timer: 0s / ${REQUIRED_SECONDS}s`;
+ setBannerState(`Ad #${ad.adNumber} open ho raha hai! Kam az kam 5 seconds ruken; wapas aate hi Rs 0.30 khud add ho jayenge.`);
+ render100Buttons();
+ startTimerLoop();
+
+ // Naye tab mein open karein; agar popup block ho toh same tab mein open karein (session localStorage mein safe hai)
+ const win = window.open(ad.url, '_blank', 'noopener');
+ if (!win) {
+  window.location.href = ad.url;
+ }
+}
+
+$('claimActiveBtn').addEventListener('click', () => {
+ const sess = activeSession || loadSavedSession();
+ if (sess) claimSessionReward(sess);
 });
 
 render100Buttons();
@@ -489,6 +574,12 @@ onAuthStateChanged(auth, user => {
  onValue(ref(db, `click_ads_locks/${user.uid}`), snap => {
   userAdState = snap.exists() ? (snap.val() || {}) : {};
   render100Buttons();
+  // Agar page reload hua tha aur 5s poore ho chuke hain toh foran reward de dein
+  const pending = loadSavedSession();
+  if (pending) {
+   activeSession = pending;
+   handleUserReturnedToPage();
+  }
  });
 });
 </script>
