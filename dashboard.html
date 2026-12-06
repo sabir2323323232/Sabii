@@ -35,6 +35,8 @@ body{margin:0;padding-bottom:110px;font-family:Arial,sans-serif;background:#faf7
 .ronaldo-popup-card{background:linear-gradient(135deg,#1c1917,#292524 55%,#443518);color:#fff;border:1.5px solid #c5a059;border-radius:22px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
 .ronaldo-mini{background:linear-gradient(120deg,#1c1917,#a37f38);color:#fef08a;border:1px solid #f5d061;box-shadow:0 6px 18px rgba(41,37,36,.35)}
 .jumma-popup-card{background:linear-gradient(145deg,#064e3b,#065f46 55%,#3b2d12);color:#fff;border:1.5px solid #d4af37;border-radius:22px;box-shadow:0 18px 42px rgba(0,0,0,.5)}
+.notice-popup-card{background:linear-gradient(145deg,#1c1917,#292524 60%,#4c3814);color:#fff;border:1.5px solid #d4af37;border-radius:22px;box-shadow:0 18px 42px rgba(0,0,0,.55)}
+.reject-popup-card{background:linear-gradient(145deg,#2a0d12,#450a0a 60%,#292524);color:#fff;border:1.5px solid #f87171;border-radius:22px;box-shadow:0 18px 42px rgba(0,0,0,.55)}
 .live-dot{width:8px;height:8px;border-radius:50%;background:#16a34a;box-shadow:0 0 0 0 #16a34a88;animation:live 1.8s infinite}
 @keyframes live{0%{box-shadow:0 0 0 0 #16a34a88}70%{box-shadow:0 0 0 7px #16a34a00}100%{box-shadow:0 0 0 0 #16a34a00}}
 .rank{border-radius:16px;padding:12px 6px;text-align:center;border:1px solid #e7e5e4;background:#fff;min-width:0}
@@ -146,6 +148,66 @@ main{padding:12px!important}
  </section>
 
 </main>
+
+<!-- 1. One-Time Account & Withdraw Delay Popup (New & Old Users — Sirf Ek Baar) -->
+<div id="accountNoticePopup" class="hidden fixed inset-0 z-[65] bg-black/75 backdrop-blur-xs flex items-center justify-center p-4">
+ <div class="notice-popup-card w-full max-w-md p-4 sm:p-5 space-y-3.5 relative">
+  <div class="flex items-start justify-between gap-2 border-b border-amber-300/30 pb-2.5">
+   <div>
+    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-[10px] font-bold">
+     <i class="fa-solid fa-circle-exclamation text-yellow-300"></i> Zaroori Itela • Ek Baar Ka Paigham
+    </span>
+    <h3 class="text-base font-bold text-white mt-1.5">Account &amp; Withdraw Update</h3>
+   </div>
+   <button type="button" id="closeAccountNoticePopup" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-amber-200 flex items-center justify-center shrink-0" aria-label="Close account notice popup">
+    <i class="fa-solid fa-xmark text-sm"></i>
+   </button>
+  </div>
+
+  <p class="text-xs sm:text-sm text-amber-100 leading-relaxed bg-white/5 border border-amber-300/25 rounded-2xl p-3.5 font-medium">
+   Assalamualaikum all users Accounts me issues ha jeske wajah se money transfer nahi ho rahe Apke withdraw me 24 se ,48 hour lag sakte ha
+  </p>
+
+  <div class="flex items-center justify-end pt-1">
+   <button type="button" id="ackAccountNoticeBtn" class="w-full py-2.5 px-4 rounded-xl btn text-xs font-bold flex items-center justify-center gap-1.5">
+    <i class="fa-solid fa-check"></i>
+    <span>Theek Hai, Samajh Gaya</span>
+   </button>
+  </div>
+ </div>
+</div>
+
+<!-- 2. Rejected Withdraw Re-Apply Popup (Sirf Us User Ko Jiska Withdraw Reject Hua Ho) -->
+<div id="rejectedWithdrawPopup" class="hidden fixed inset-0 z-[70] bg-black/75 backdrop-blur-xs flex items-center justify-center p-4">
+ <div class="reject-popup-card w-full max-w-md p-4 sm:p-5 space-y-3.5 relative">
+  <div class="flex items-start justify-between gap-2 border-b border-red-300/30 pb-2.5">
+   <div>
+    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-red-500/25 border border-red-300/40 text-red-200 text-[10px] font-bold">
+     <i class="fa-solid fa-triangle-exclamation text-red-300"></i> Withdraw Rejected Notice
+    </span>
+    <h3 class="text-base font-bold text-white mt-1.5">Aapka Withdraw Reject Hua Hai</h3>
+   </div>
+   <button type="button" id="closeRejectedWithdrawPopup" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-red-200 flex items-center justify-center shrink-0" aria-label="Close rejected withdraw popup">
+    <i class="fa-solid fa-xmark text-sm"></i>
+   </button>
+  </div>
+
+  <div class="space-y-1.5 bg-white/5 border border-red-300/25 rounded-2xl p-3.5 text-xs text-red-100">
+   <p class="font-bold text-white">Jes use ka withdraw reject how's ha wo dobara lagai</p>
+   <p id="rejectedWithdrawDetail" class="text-[11px] text-red-200/90">Aapki pichli withdraw request reject hui thi. Kripya details check karke dobara withdraw lagayein.</p>
+  </div>
+
+  <div class="flex items-center gap-2 pt-1">
+   <button type="button" id="dismissRejectedWithdrawBtn" class="px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-stone-200 text-xs font-bold">
+    Baad Mein
+   </button>
+   <a href="payment.html" id="reapplyWithdrawBtn" class="flex-1 py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center justify-center gap-1.5">
+    <i class="fa-solid fa-rotate-right"></i>
+    <span>Dobara Withdraw Lagayein</span>
+   </a>
+  </div>
+ </div>
+</div>
 
 <!-- Jumma Dua Islamic Video Popup (Aaj 12 Baje Tak, Sirf Ek Baar) -->
 <div id="jummaPopup" class="hidden fixed inset-0 z-[60] bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
@@ -332,7 +394,118 @@ function toast(message){
 let currentUser=null;
 let currentUserData={};
 
-/* ---------- Jumma Dua Popup (Aaj 12 Baje Tak, Sirf Ek Baar) ---------- */
+/* ---------- 1. One-Time Account & Withdraw Delay Popup (Per User Once) ---------- */
+const ACCOUNT_NOTICE_ID='account_transfer_delay_24_48h_v1';
+
+function noticeStorageKey(uid){
+ return `sabii_seen_${ACCOUNT_NOTICE_ID}_${uid}`;
+}
+
+function hasSeenAccountNoticeLocal(uid){
+ if(!uid) return true;
+ try{
+  return localStorage.getItem(noticeStorageKey(uid))==='1';
+ }catch(_){
+  return false;
+ }
+}
+
+function markAccountNoticeSeen(uid){
+ if(!uid) return;
+ try{
+  localStorage.setItem(noticeStorageKey(uid),'1');
+ }catch(_){}
+ $('accountNoticePopup').classList.add('hidden');
+ set(ref(db,`account_notice_seen/${uid}/${ACCOUNT_NOTICE_ID}`),{
+  seen:true,
+  seenAt:new Date().toISOString()
+ }).catch(()=>{});
+}
+
+function showAccountNoticeIfNeeded(uid, seenInDb){
+ if(!uid) return;
+ if(seenInDb || hasSeenAccountNoticeLocal(uid)){
+  if(seenInDb){
+   try{localStorage.setItem(noticeStorageKey(uid),'1');}catch(_){}
+  }
+  $('accountNoticePopup').classList.add('hidden');
+  return;
+ }
+ $('accountNoticePopup').classList.remove('hidden');
+}
+
+$('closeAccountNoticePopup').onclick=()=>{
+ if(currentUser) markAccountNoticeSeen(currentUser.uid);
+ else $('accountNoticePopup').classList.add('hidden');
+};
+
+$('ackAccountNoticeBtn').onclick=()=>{
+ if(currentUser) markAccountNoticeSeen(currentUser.uid);
+ else $('accountNoticePopup').classList.add('hidden');
+};
+
+/* ---------- 2. Rejected Withdraw Re-Apply Popup (Only If User Has Rejected Withdraw) ---------- */
+let latestRejectedWithdrawId='';
+
+function dismissedRejectKey(uid){
+ return `sabii_dismissed_reject_${uid}`;
+}
+
+function getDismissedRejectId(uid){
+ if(!uid) return '';
+ try{
+  return localStorage.getItem(dismissedRejectKey(uid))||'';
+ }catch(_){
+  return '';
+ }
+}
+
+function evaluateRejectedWithdrawPopup(uid, rawObj){
+ if(!uid){
+  $('rejectedWithdrawPopup').classList.add('hidden');
+  return;
+ }
+ const entries=Object.entries(rawObj||{})
+  .filter(([,v])=>v&&typeof v==='object'&&String(v.status||'').toLowerCase()==='rejected')
+  .map(([id,v])=>({id:v.id||id,_key:id,...v}))
+  .sort((a,b)=>(new Date(b.reviewedAt||b.updatedAt||b.timestamp||b.createdAt||0).getTime())-(new Date(a.reviewedAt||a.updatedAt||a.timestamp||a.createdAt||0).getTime()));
+
+ if(entries.length===0){
+  latestRejectedWithdrawId='';
+  $('rejectedWithdrawPopup').classList.add('hidden');
+  return;
+ }
+
+ const latest=entries[0];
+ const rejectSig=`${latest._key}_${latest.reviewedAt||latest.updatedAt||latest.timestamp||''}`;
+ latestRejectedWithdrawId=rejectSig;
+
+ if(getDismissedRejectId(uid)===rejectSig){
+  $('rejectedWithdrawPopup').classList.add('hidden');
+  return;
+ }
+
+ const amtText=latest.amount?`Amount: ${money(latest.amount)}. `:'';
+ $('rejectedWithdrawDetail').textContent=`${amtText}Jes use ka withdraw reject how's ha wo dobara lagai`;
+ $('rejectedWithdrawPopup').classList.remove('hidden');
+}
+
+function dismissRejectedWithdrawPopup(){
+ if(currentUser&&latestRejectedWithdrawId){
+  try{
+   localStorage.setItem(dismissedRejectKey(currentUser.uid),latestRejectedWithdrawId);
+  }catch(_){}
+ }
+ $('rejectedWithdrawPopup').classList.add('hidden');
+}
+
+$('closeRejectedWithdrawPopup').onclick=dismissRejectedWithdrawPopup;
+$('dismissRejectedWithdrawBtn').onclick=dismissRejectedWithdrawPopup;
+$('reapplyWithdrawBtn').addEventListener('click',()=>{
+ dismissRejectedWithdrawPopup();
+});
+
+/* ---------- Jumma Dua Islamic Video Popup (Aaj 12 Baje Tak, Sirf Ek Baar) ---------- */
 const JUMMA_REEL_ID='jumma_dua_DQMstrIAuSX';
 const JUMMA_STORAGE_KEY=`sabii_seen_${JUMMA_REEL_ID}`;
 
@@ -359,7 +532,6 @@ function getPKParts(){
 
 function isJummaActiveToday(){
  const pk=getPKParts();
- // Sirf aaj (2026-12-04) 12:00 baje (din khatam hone tak) active
  return pk.date==='2026-12-04';
 }
 
@@ -459,7 +631,7 @@ $('ronaldoChannelForm').onsubmit=async(e)=>{
    channelPassword:passVal,
    offerName:'Create Ronaldo YouTube Channel',
    requirements:'200+ subscribers, 15+ real videos, fresh channel',
-   rewardRange:'Rs 500 - Rs 650 (24 hour payment clear)',
+   rewardRange:'Rs 500 se Rs 650 (24 hour payment clear)',
    status:'Pending',
    timestamp:new Date().toISOString()
   };
@@ -496,9 +668,7 @@ function renderActions(){
  `).join('');
 }
 
-/* ---------- Top 3 earners (real time) ----------
-   Data: daily_earnings/YYYY-MM-DD/{uid} = {name, amount}
-   Winner rewards: yahan apni marzi ki amount likh dein (0 = reward badge nahi dikhega) */
+/* ---------- Top 3 earners (real time) ---------- */
 const REWARDS={1:0,2:0,3:0};
 
 const RANKS=[
@@ -576,6 +746,29 @@ onAuthStateChanged(auth,user=>{
 
  currentUser=user;
  $('userName').textContent=user.displayName||user.email||'Member';
+
+ // One-time account & withdraw delay popup (sirf 1 baar per user)
+ showAccountNoticeIfNeeded(user.uid,false);
+ onValue(ref(db,`account_notice_seen/${user.uid}/${ACCOUNT_NOTICE_ID}`),snap=>{
+  showAccountNoticeIfNeeded(user.uid,snap.exists());
+ },()=>{
+  showAccountNoticeIfNeeded(user.uid,hasSeenAccountNoticeLocal(user.uid));
+ });
+
+ // Rejected withdraw popup (sirf us user ke liye jiska withdraw reject hua ho)
+ let wPrimary={};
+ let wSecondary={};
+ const syncWithdraws=()=>{
+  evaluateRejectedWithdrawPopup(user.uid,{...wPrimary,...wSecondary});
+ };
+ onValue(ref(db,`withdrawals/${user.uid}`),snap=>{
+  wPrimary=snap.exists()?(snap.val()||{}):{};
+  syncWithdraws();
+ },()=>{});
+ onValue(ref(db,`user_withdrawals/${user.uid}`),snap=>{
+  wSecondary=snap.exists()?(snap.val()||{}):{};
+  syncWithdraws();
+ },()=>{});
 
  const pk=getPKParts();
  onValue(ref(db,`jumma_popup_seen/${user.uid}/${pk.date}`),snap=>{
