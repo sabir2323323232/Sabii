@@ -110,7 +110,133 @@ main{padding:12px!important}
   <i class="fa-solid fa-angles-down text-blue-600"></i>
  </a>
 
- <!-- Leaderboard Upar -->
+ <!-- 4 Buttons Upar (Ads, Task, Promotion, Review Work) -->
+ <section class="space-y-3">
+  <div class="flex items-center justify-between gap-2">
+   <h2 class="text-sm font-bold text-gray-900">Start earning</h2>
+   <span class="text-[10px] font-bold text-blue-700">Choose a section</span>
+  </div>
+
+  <div class="grid grid-cols-1 gap-2.5">
+   <button type="button" id="adsSectionBtn" class="action w-full">
+    <span class="flex items-center gap-3 min-w-0">
+     <span class="w-10 h-10 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center text-lg shrink-0">
+      <i class="fa-solid fa-rectangle-ad"></i>
+     </span>
+     <span class="truncate">
+      <span class="block text-xs font-bold text-gray-900">Ads</span>
+      <span class="block text-[10px] muted">Click, Golden, VIP &amp; Islamic Ads</span>
+     </span>
+    </span>
+    <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full shrink-0">Rs 200 Daily</span>
+   </button>
+
+   <!-- Ads Click Karne Par Neeche Aisi Hi Style Mein Sub-Buttons -->
+   <div id="adsSubsection" class="hidden space-y-2 pl-2 sm:pl-4 border-l-2 border-blue-200">
+    <div class="flex items-center justify-between px-1">
+     <span class="text-[11px] font-bold text-gray-700">Ads Sections (New Tab)</span>
+     <button type="button" id="closeAdsSection" class="text-gray-500 hover:text-gray-800 text-xs" aria-label="Close ads">
+      <i class="fa-solid fa-xmark"></i>
+     </button>
+    </div>
+
+    <a href="click-ads.html" target="_blank" rel="noopener noreferrer" class="action w-full">
+     <span class="flex items-center gap-3 min-w-0">
+      <span class="w-9 h-9 rounded-xl bg-sky-50 text-sky-700 flex items-center justify-center text-base shrink-0">
+       <i class="fa-solid fa-hand-pointer"></i>
+      </span>
+      <span class="truncate">
+       <span class="block text-xs font-bold text-gray-900">Click Ads</span>
+       <span class="block text-[10px] muted">Just click &amp; earn</span>
+      </span>
+     </span>
+     <span class="text-[10px] font-bold text-sky-700 bg-sky-50 border border-sky-200 px-2.5 py-1 rounded-full shrink-0">Open Tab</span>
+    </a>
+
+    <a href="golden-ads.html" target="_blank" rel="noopener noreferrer" class="action w-full">
+     <span class="flex items-center gap-3 min-w-0">
+      <span class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-base shrink-0">
+       <i class="fa-solid fa-star"></i>
+      </span>
+      <span class="truncate">
+       <span class="block text-xs font-bold text-gray-900">Golden Ads</span>
+       <span class="block text-[10px] muted">Golden section ads</span>
+      </span>
+     </span>
+     <span class="text-[10px] font-bold text-amber-700 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-full shrink-0">Open Tab</span>
+    </a>
+
+    <a href="vip.html" target="_blank" rel="noopener noreferrer" class="action w-full">
+     <span class="flex items-center gap-3 min-w-0">
+      <span class="w-9 h-9 rounded-xl bg-purple-50 text-purple-700 flex items-center justify-center text-base shrink-0">
+       <i class="fa-solid fa-crown"></i>
+      </span>
+      <span class="truncate">
+       <span class="block text-xs font-bold text-gray-900">VIP Ads</span>
+       <span class="block text-[10px] muted">VIP section ads</span>
+      </span>
+     </span>
+     <span class="text-[10px] font-bold text-purple-700 bg-purple-50 border border-purple-200 px-2.5 py-1 rounded-full shrink-0">Open Tab</span>
+    </a>
+
+    <a href="islamic-ads.html" target="_blank" rel="noopener noreferrer" class="action islamic-btn w-full">
+     <span class="flex items-center gap-3 min-w-0">
+      <span class="w-9 h-9 rounded-xl bg-white/70 text-emerald-800 flex items-center justify-center text-base shrink-0">
+       <i class="fa-solid fa-moon"></i>
+      </span>
+      <span class="truncate">
+       <span class="block text-xs font-bold">Islamic Ads</span>
+       <span class="block text-[10px] opacity-90">Islamic section ads</span>
+      </span>
+     </span>
+     <span class="text-[10px] font-bold bg-white/80 text-emerald-900 px-2.5 py-1 rounded-full shrink-0">Open Tab</span>
+    </a>
+   </div>
+
+   <a href="task.html" target="_blank" rel="noopener noreferrer" class="action w-full">
+    <span class="flex items-center gap-3 min-w-0">
+     <span class="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center text-lg shrink-0">
+      <i class="fa-solid fa-list-check"></i>
+     </span>
+     <span class="truncate">
+      <span class="block text-xs font-bold text-gray-900">Task</span>
+      <span class="block text-[10px] muted">Complete daily simple tasks</span>
+     </span>
+    </span>
+    <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full shrink-0">Rs 100 Daily</span>
+   </a>
+
+   <a href="free-promotion.html" target="_blank" rel="noopener noreferrer" class="action w-full">
+    <span class="flex items-center gap-3 min-w-0">
+     <span class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center text-lg shrink-0">
+      <i class="fa-solid fa-bullhorn"></i>
+     </span>
+     <span class="truncate">
+      <span class="block text-xs font-bold text-gray-900">Promotion</span>
+      <span class="block text-[10px] muted">Social promotion free section</span>
+     </span>
+    </span>
+    <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full shrink-0">Social Promotion Free</span>
+   </a>
+
+   <a href="review.html" target="_blank" rel="noopener noreferrer" class="action w-full">
+    <span class="flex items-center gap-3 min-w-0">
+     <span class="w-10 h-10 rounded-xl bg-purple-50 text-purple-700 flex items-center justify-center text-lg shrink-0">
+      <i class="fa-solid fa-star"></i>
+     </span>
+     <span class="truncate">
+      <span class="block text-xs font-bold text-gray-900">Review Work</span>
+      <span class="block text-[10px] muted">Submit daily approved reviews</span>
+     </span>
+    </span>
+    <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full shrink-0">Rs 300 Daily</span>
+   </a>
+  </div>
+
+  <p class="text-[11px] muted text-center">Displayed daily amounts are targets, not guaranteed earnings. Approved work and platform rules apply.</p>
+ </section>
+
+ <!-- Leaderboard Buttons Ke Neeche -->
  <section id="leaderboardSection" class="lb-wrap p-4 space-y-3">
   <div class="flex items-center justify-between gap-2">
    <div>
@@ -125,81 +251,6 @@ main{padding:12px!important}
   </div>
   <div id="leaderboard" class="grid grid-cols-3 gap-2.5"></div>
   <p class="text-[11px] muted text-center">Date: <span id="lbDate">-</span> • Har roz raat 12 baje naye winners shuru hote hain</p>
- </section>
-
- <!-- 4 Earning Buttons Line-by-Line -->
- <section class="space-y-3">
-  <div class="flex items-center justify-between gap-2">
-   <h2 class="text-sm font-bold text-gray-900">Start earning</h2>
-   <span class="text-[10px] font-bold text-blue-700">Choose a section</span>
-  </div>
-  <div class="grid grid-cols-1 gap-2.5">
-   <button type="button" id="adsSectionBtn" class="action w-full">
-    <span class="flex items-center gap-3 min-w-0">
-     <span class="w-10 h-10 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center text-lg shrink-0"><i class="fa-solid fa-rectangle-ad"></i></span>
-     <span class="truncate">
-      <span class="block text-xs font-bold text-gray-900">Ads</span>
-      <span class="block text-[10px] muted">Click, Golden, VIP &amp; Islamic Ads</span>
-     </span>
-    </span>
-    <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full shrink-0">Rs 200 Daily</span>
-   </button>
-   <a href="task.html" class="action w-full">
-    <span class="flex items-center gap-3 min-w-0">
-     <span class="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center text-lg shrink-0"><i class="fa-solid fa-list-check"></i></span>
-     <span class="truncate">
-      <span class="block text-xs font-bold text-gray-900">Task</span>
-      <span class="block text-[10px] muted">Complete daily simple tasks</span>
-     </span>
-    </span>
-    <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full shrink-0">Rs 100 Daily</span>
-   </a>
-   <a href="free-promotion.html" class="action w-full">
-    <span class="flex items-center gap-3 min-w-0">
-     <span class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center text-lg shrink-0"><i class="fa-solid fa-bullhorn"></i></span>
-     <span class="truncate">
-      <span class="block text-xs font-bold text-gray-900">Free Promotion</span>
-      <span class="block text-[10px] muted">Social promotion free section</span>
-     </span>
-    </span>
-    <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full shrink-0">Social Promotion Free</span>
-   </a>
-   <a href="review.html" class="action w-full">
-    <span class="flex items-center gap-3 min-w-0">
-     <span class="w-10 h-10 rounded-xl bg-purple-50 text-purple-700 flex items-center justify-center text-lg shrink-0"><i class="fa-solid fa-star"></i></span>
-     <span class="truncate">
-      <span class="block text-xs font-bold text-gray-900">Review Work</span>
-      <span class="block text-[10px] muted">Submit daily approved reviews</span>
-     </span>
-    </span>
-    <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full shrink-0">Rs 300 Daily</span>
-   </a>
-  </div>
-  <div id="adsSubsection" class="hidden card p-3 space-y-2">
-   <div class="flex items-center justify-between">
-    <h3 class="font-bold text-sm text-gray-900">Ads Center</h3>
-    <button type="button" id="closeAdsSection" class="text-gray-500 hover:text-gray-800" aria-label="Close ads"><i class="fa-solid fa-xmark"></i></button>
-   </div>
-   <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-    <a href="click-ads.html" class="action rounded-xl bg-sky-50/70 text-sky-900 border-sky-200">
-     <span class="flex items-center gap-2.5"><i class="fa-solid fa-hand-pointer text-base text-sky-700"></i><b class="text-xs">Click Ads</b></span>
-     <small class="text-[10px] text-sky-700">Just click</small>
-    </a>
-    <a href="golden-ads.html" class="action rounded-xl bg-amber-50/70 text-amber-900 border-amber-200">
-     <span class="flex items-center gap-2.5"><i class="fa-solid fa-star text-base text-amber-600"></i><b class="text-xs">Golden Ads</b></span>
-     <small class="text-[10px] text-amber-700">Golden section</small>
-    </a>
-    <a href="vip.html" class="action rounded-xl bg-purple-50/70 text-purple-900 border-purple-200">
-     <span class="flex items-center gap-2.5"><i class="fa-solid fa-crown text-base text-purple-700"></i><b class="text-xs">VIP Ads</b></span>
-     <small class="text-[10px] text-purple-700">VIP section</small>
-    </a>
-    <a href="islamic-ads.html" class="action islamic-btn rounded-xl">
-     <span class="flex items-center gap-2.5"><i class="fa-solid fa-moon text-base"></i><b class="text-xs">Islamic Ads</b></span>
-     <small class="text-[10px]">Islamic section</small>
-    </a>
-   </div>
-  </div>
-  <p class="text-[11px] muted text-center">Displayed daily amounts are targets, not guaranteed earnings. Approved work and platform rules apply.</p>
  </section>
 
  <!-- Sirf Neeche Wala Ronaldo Button -->
