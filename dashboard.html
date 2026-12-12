@@ -517,7 +517,7 @@ function showWinnerPopup(winner){
  if(!winner || !winner.name) return;
  $('winnerPopupName').textContent=winner.name;
  $('winnerPopupPrize').textContent=winner.prize || 'Special Leaderboard Prize';
- $('winnerPopupAmount').textContent=money(winner.amount || 0);
+ $('winnerPopupAmount').textContent=money(winner.amount ?? winner.price ?? 0);
  $('winnerPopup').classList.remove('hidden');
 }
 
@@ -800,13 +800,14 @@ const pkDay=()=>new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Karachi'})
 
 function renderLeaderboard(list){
  $('lbTeaserText').textContent=list[0]
-  ?`#1 ${list[0].name} • ${money(list[0].amount)} — neeche aur cheezein & leaderboard dekhein`
+  ?`#1 ${list[0].name} • ${money(list[0].shownPrice ?? list[0].amount)} — neeche aur cheezein & leaderboard dekhein`
   :'Neeche dekhein: top 3 winners, aur cheezein aur bottom menu maujood hain';
  $('leaderboard').innerHTML=RANKS.map((r,i)=>{
   const u=list[i];
   const isMe=u&&currentUser&&u.uid===currentUser.uid;
   const name=u?esc(u.name)+(isMe?' (Aap)':''):'Abhi khali';
   const initial=u?esc(String(u.name).trim().charAt(0).toUpperCase()||'M'):'?';
+  const displayAmt=u?Number(u.shownPrice !== undefined ? u.shownPrice : u.amount):0;
   const reward=REWARDS[i+1]>0
    ?`<span class="inline-block mt-1.5 px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">Reward ${money(REWARDS[i+1])}</span>`
    :'';
@@ -816,7 +817,7 @@ function renderLeaderboard(list){
     <p class="text-[10px] font-bold text-gray-600 mt-0.5">${r.label}</p>
     <span class="w-10 h-10 rounded-full btn flex items-center justify-center font-bold text-sm mx-auto my-2 ${u?'':'opacity-40'}">${initial}</span>
     <p class="text-xs font-bold text-gray-900 truncate px-1">${name}</p>
-    <p class="text-[11px] font-bold text-emerald-700 mt-0.5">${u?money(u.amount):'-'}</p>
+    <p class="text-[11px] font-bold text-emerald-700 mt-0.5">${u?money(displayAmt):'-'}</p>
     ${reward}
    </div>`;
  }).join('');
@@ -825,6 +826,16 @@ function renderLeaderboard(list){
 let lbUnsub=null;
 let winnerUnsub=null;
 let lbDay='';
+let latestDailyList=[];
+let latestWinnerTop3=[];
+
+function refreshLeaderboardDisplay(){
+ if(latestWinnerTop3.length>0){
+  renderLeaderboard(latestWinnerTop3);
+  return;
+ }
+ renderLeaderboard(latestDailyList);
+}
 
 function watchLeaderboard(){
  const day=pkDay();
@@ -832,19 +843,29 @@ function watchLeaderboard(){
  lbDay=day;
  if(lbUnsub) lbUnsub();
  if(winnerUnsub) winnerUnsub();
+ latestDailyList=[];
+ latestWinnerTop3=[];
  $('lbDate').textContent=day;
  renderLeaderboard([]);
 
  lbUnsub=onValue(
-  query(ref(db,`daily_earnings/${day}`),orderByChild('amount'),limitToLast(3)),
+  query(ref(db,`daily_earnings/${day}`),orderByChild('amount'),limitToLast(6)),
   snap=>{
    const list=[];
    snap.forEach(c=>{
     const v=c.val()||{};
-    list.push({uid:c.key,name:v.name||'Member',amount:Number(v.amount||0)});
+    const amt=Number(v.amount||0);
+    const shownPrice=v.displayPrice!==undefined?Number(v.displayPrice):amt;
+    list.push({
+     uid:c.key,
+     name:v.name||'Member',
+     amount:amt,
+     shownPrice
+    });
    });
    list.sort((a,b)=>b.amount-a.amount);
-   renderLeaderboard(list.filter(x=>x.amount>0));
+   latestDailyList=list.filter(x=>x.amount>0 || x.shownPrice>0).slice(0,3);
+   refreshLeaderboardDisplay();
   },
   err=>toast('Leaderboard error: '+err.message)
  );
@@ -852,9 +873,29 @@ function watchLeaderboard(){
  winnerUnsub=onValue(
   ref(db,`leaderboard_winner/${day}`),
   snap=>{
-   if(!snap.exists()) return;
+   if(!snap.exists()){
+    latestWinnerTop3=[];
+    refreshLeaderboardDisplay();
+    return;
+   }
    const w=snap.val()||{};
-   const token=`${day}_${w.announcedAt||w.name||''}_${w.prize||''}_${w.amount||0}`;
+   if(Array.isArray(w.top3) && w.top3.length>0){
+    latestWinnerTop3=w.top3
+     .filter(item=>item && String(item.name||'').trim().length>0)
+     .slice(0,3)
+     .map((item,idx)=>({
+      uid:`winner_rank_${idx+1}`,
+      name:String(item.name).trim(),
+      amount:Number(item.price ?? item.amount ?? 0),
+      shownPrice:Number(item.price ?? item.amount ?? 0)
+     }));
+   }else{
+    latestWinnerTop3=[];
+   }
+   refreshLeaderboardDisplay();
+
+   const announceStamp=w.announcedAt||w.updatedAt||'';
+   const token=`${day}_${announceStamp}_${w.name||''}_${w.prize||''}_${w.amount ?? w.price ?? 0}`;
    if(token===lastWinnerAnnouncedAt) return;
    lastWinnerAnnouncedAt=token;
    const uidKey=currentUser?currentUser.uid:'guest';
@@ -894,10 +935,10 @@ $('leaderboardAdminForm').onsubmit=async(e)=>{
   const announcedAt=new Date().toISOString();
   await runTransaction(ref(db,`users/${uid}/balance`),current=>Number(current||0)+amount);
   await set(ref(db,`daily_earnings/${day}/${uid}`),{
-   uid,name,prize,amount,updatedAt:announcedAt,source:'admin'
+   uid,name,prize,amount,displayPrice:amount,updatedAt:announcedAt,source:'admin'
   });
   await set(ref(db,`leaderboard_winner/${day}`),{
-   uid,name,prize,amount,announcedAt,source:'admin'
+   uid,name,prize,amount,price:amount,announcedAt,source:'admin'
   });
   toast('Leaderboard aur winner popup update ho gaya.');
   $('leaderboardAdminForm').reset();
