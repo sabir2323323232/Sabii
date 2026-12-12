@@ -3,466 +3,263 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="clckd" content="d986237bbff9e8f4f76e4c8c6404a900" />
-<title>Sabii Dashboard</title>
+<title>Review Work - Sabii</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <style>
 .hidden{display:none!important}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;padding-bottom:110px;font-family:Inter,Arial,sans-serif;background:#ffffff;color:#1f2937;overflow-x:hidden}
+body{margin:0;padding-bottom:95px;font-family:Inter,Arial,sans-serif;background:#ffffff;color:#1f2937;overflow-x:hidden}
 .brand-accent{color:#1d4ed8}
 .card{background:#ffffff;border:1px solid #e5e7eb;border-radius:16px;box-shadow:0 2px 10px rgba(15,23,42,.04)}
 .btn{background:#1a73e8;color:#ffffff}
 .btn:hover{background:#1558b0}
+.btn:disabled{opacity:.6;cursor:not-allowed}
 .muted{color:#6b7280}
-.nav-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:0;border-radius:12px;font-size:9px;font-weight:bold;padding:9px 2px;animation:float 3s ease-in-out infinite}
-.nav-item i{font-size:17px}
-.nav-item:nth-child(2){animation-delay:.2s}
-.nav-item:nth-child(3){animation-delay:.4s}
-.nav-item:nth-child(4){animation-delay:.6s}
-.nav-item:nth-child(5){animation-delay:.8s}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
-.how-btn{animation:pulse 2s infinite}
-@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(26,115,232,.25)}50%{box-shadow:0 0 0 8px rgba(26,115,232,0)}}
-@keyframes chatPulse{0%,100%{transform:translateY(0);box-shadow:0 6px 16px rgba(15,23,42,.12)}50%{transform:translateY(-3px);box-shadow:0 10px 20px rgba(15,23,42,.18)}}
-.wallet-card{background:#ffffff;color:#111827;border:1px solid #e5e7eb;border-radius:20px;box-shadow:0 6px 20px rgba(15,23,42,.06)}
-.action{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:14px;text-align:left;transition:transform .15s,border-color .15s,background-color .15s;background:#ffffff;border:1px solid #e5e7eb}
-.action:hover{transform:translateY(-1px);border-color:#93c5fd;background:#f8fafc}
-.action:focus-visible,.rank:focus-visible{outline:2px solid #1a73e8;outline-offset:2px}
-.islamic-btn{background:#f0fdf4;color:#065f46;border:1px solid #86efac}
-.islamic-btn:hover{border-color:#4ade80;background:#dcfce7}
-.ronaldo-popup-card,.jumma-popup-card,.notice-popup-card,.reject-popup-card,.winner-popup-card{background:#ffffff;color:#111827;border:1px solid #e5e7eb;border-radius:20px;box-shadow:0 20px 44px rgba(15,23,42,.22)}
-.ronaldo-mini{background:#f8fafc;color:#111827;border:1px solid #cbd5e1;box-shadow:0 4px 12px rgba(15,23,42,.06)}
-.ronaldo-mini:hover{background:#f1f5f9}
-.live-dot{width:8px;height:8px;border-radius:50%;background:#16a34a;box-shadow:0 0 0 0 rgba(22,163,74,.5);animation:live 1.8s infinite}
-@keyframes live{0%{box-shadow:0 0 0 0 rgba(22,163,74,.5)}70%{box-shadow:0 0 0 7px rgba(22,163,74,0)}100%{box-shadow:0 0 0 0 rgba(22,163,74,0)}}
-.rank{border-radius:16px;padding:14px 8px;text-align:center;border:1px solid #e5e7eb;background:#ffffff;min-width:0;box-shadow:0 4px 14px rgba(15,23,42,.04);transition:transform .2s}
-.rank:hover{transform:translateY(-2px)}
-.rank-1{border:1.5px solid #f59e0b;background:linear-gradient(180deg,#fffbeb,#ffffff 75%)}
-.rank-2{border:1.5px solid #cbd5e1;background:linear-gradient(180deg,#f8fafc,#ffffff 75%)}
-.rank-3{border:1.5px solid #fdba74;background:linear-gradient(180deg,#fff7ed,#ffffff 75%)}
-#leaderboardSection{scroll-margin-top:80px;position:relative;overflow:hidden}
-#ronaldoMiniBtn{width:100%;max-width:420px}
-.lb-wrap{background:#ffffff;border:1px solid #e5e7eb;border-radius:20px;box-shadow:0 6px 20px rgba(15,23,42,.05)}
-.teaser{background:#f8fafc;border:1px solid #e5e7eb;border-radius:16px;box-shadow:0 2px 10px rgba(15,23,42,.04)}
-.trophy-anim{animation:trophyBounce 2.2s ease-in-out infinite}
-@keyframes trophyBounce{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(-8deg)}}
-.lb-fab{animation:chatPulse 2.2s infinite}
-@media(max-width:640px){
-body{padding-bottom:110px}
-main{padding:12px!important}
-.nav-item{font-size:8px;min-height:55px}
-.nav-item i{font-size:16px}
-}
-@media(max-width:360px){
-.nav-item{font-size:7px}
-.nav-item i{font-size:14px}
-}
-@media(prefers-reduced-motion:reduce){
-*{animation:none!important;transition:none!important}
-}
+.action-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:14px;background:#ffffff;border:1px solid #e5e7eb;transition:transform .15s,border-color .15s,background-color .15s}
+.action-row:hover{transform:translateY(-1px);border-color:#93c5fd;background:#f8fafc}
 </style>
 </head>
 
 <body>
 
 <header class="sticky top-0 z-30 bg-white border-b border-gray-200">
- <div class="max-w-6xl mx-auto px-3 h-16 flex items-center justify-between">
+ <div class="max-w-4xl mx-auto px-3 h-16 flex items-center justify-between">
   <div class="flex items-center gap-2.5">
-   <span class="w-10 h-10 rounded-xl btn flex items-center justify-center text-xl font-bold">S</span>
-   <span>
-    <b class="text-xl brand-accent">Sabii</b>
-    <small class="block text-[9px] muted">Member dashboard</small>
-   </span>
+   <a href="dashboard.html" class="w-9 h-9 rounded-xl bg-gray-100 hover:bg-gray-200 border border-gray-200 flex items-center justify-center text-gray-700" aria-label="Back to dashboard">
+    <i class="fa-solid fa-arrow-left text-sm"></i>
+   </a>
+   <div>
+    <b class="text-lg brand-accent">Review Work</b>
+    <small class="block text-[10px] muted">Play Store &amp; Chrome Reviews</small>
+   </div>
   </div>
-  <div class="flex items-center gap-2 sm:gap-3">
-   <button type="button" id="howOpen" class="how-btn rounded-full bg-gray-100 hover:bg-gray-200 border border-gray-200 text-gray-700 w-9 h-9" aria-label="Dashboard information">
-    <i class="fa-solid fa-circle-info"></i>
-   </button>
-   <span id="userName" class="text-xs font-bold max-w-[90px] truncate text-gray-800">Loading...</span>
-   <button type="button" id="logout" class="text-red-600 hover:text-red-700" aria-label="Logout">
-    <i class="fa-solid fa-right-from-bracket"></i>
-   </button>
+  <div class="text-right">
+   <span class="block text-[10px] muted">Available Balance</span>
+   <strong id="wallet" class="text-sm font-bold text-gray-900">Rs 0.00</strong>
   </div>
  </div>
 </header>
 
-<main class="max-w-6xl mx-auto p-4 space-y-4">
+<main class="max-w-4xl mx-auto p-4 space-y-4">
 
- <div class="wallet-card p-4 sm:p-5 flex justify-between items-center">
-  <div>
-   <p class="text-xs text-gray-500 font-medium">Available balance</p>
-   <strong id="wallet" class="text-3xl font-bold text-gray-900">Rs 0.00</strong>
-  </div>
-  <span class="w-12 h-12 rounded-2xl bg-blue-50 border border-blue-100 flex items-center justify-center">
-   <i class="fa-solid fa-wallet text-2xl text-blue-600"></i>
+ <!-- Weekly Payment Clear Notice -->
+ <div class="rounded-2xl bg-amber-50 border border-amber-200 p-4 flex items-start gap-3">
+  <span class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0 mt-0.5">
+   <i class="fa-solid fa-calendar-check"></i>
   </span>
+  <div class="space-y-1">
+   <h2 class="text-xs sm:text-sm font-bold text-amber-900">Zaroori Hidayat: Weekly Payment System</h2>
+   <p class="text-xs text-amber-800 leading-relaxed">
+    Review work ki payment <strong>weekly</strong> hoti hai. Aapka review verify aur approve hone ke baad <strong>1 week (7 din) ke andar</strong> aapke account balance mein payment add kar di jayegi. Fake ya delete kiye gaye review par payment nahi milegi.
+   </p>
+  </div>
  </div>
 
- <a href="#leaderboardSection" id="lbTeaser" class="teaser flex items-center gap-3 px-4 py-3">
-  <i class="fa-solid fa-trophy trophy-anim text-xl text-amber-500"></i>
-  <span class="flex-1 min-w-0">
-   <b class="block text-xs text-gray-900">Aaj ka leaderboard</b>
-   <span id="lbTeaserText" class="block text-[11px] muted truncate">Neeche dekhein: top 3 winners, aur cheezein aur bottom menu maujood hain</span>
-  </span>
-  <i class="fa-solid fa-angles-down text-blue-600"></i>
- </a>
-
- <!-- 4 Buttons Upar (Ads, Task, Promotion, Review Work) -->
- <section class="space-y-3">
-  <div class="flex items-center justify-between gap-2">
-   <h2 class="text-sm font-bold text-gray-900">Start earning</h2>
-   <span class="text-[10px] font-bold text-blue-700">Choose a section</span>
+ <!-- 2 Tutorial Video Guides -->
+ <section class="card p-4 space-y-3">
+  <div class="flex items-center justify-between">
+   <div>
+    <h2 class="text-sm font-bold text-gray-900">Kaam Kaise Karna Hai? (Video Guides)</h2>
+    <p class="text-[11px] muted">Kaam shuru karne se pehle dono tareeqon ki video zaroor dekhein</p>
+   </div>
+   <span class="text-[10px] font-bold text-blue-700 bg-blue-50 border border-blue-200 px-2.5 py-1 rounded-full">2 Videos</span>
   </div>
 
-  <div class="grid grid-cols-1 gap-2.5">
-   <button type="button" id="adsSectionBtn" class="action w-full">
-    <span class="flex items-center gap-3 min-w-0">
-     <span class="w-10 h-10 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center text-lg shrink-0">
-      <i class="fa-solid fa-rectangle-ad"></i>
-     </span>
-     <span class="truncate">
-      <span class="block text-xs font-bold text-gray-900">Ads</span>
-      <span class="block text-[10px] muted">Click, Golden, VIP &amp; Islamic Ads</span>
-     </span>
-    </span>
-    <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full shrink-0">Rs 200 Daily</span>
-   </button>
-
-   <!-- Ads Click Karne Par Neeche Aisi Hi Style Mein Sub-Buttons -->
-   <div id="adsSubsection" class="hidden space-y-2 pl-2 sm:pl-4 border-l-2 border-blue-200">
-    <div class="flex items-center justify-between px-1">
-     <span class="text-[11px] font-bold text-gray-700">Ads Sections (New Tab)</span>
-     <button type="button" id="closeAdsSection" class="text-gray-500 hover:text-gray-800 text-xs" aria-label="Close ads">
-      <i class="fa-solid fa-xmark"></i>
-     </button>
-    </div>
-
-    <a href="click-ads.html" target="_blank" rel="noopener noreferrer" class="action w-full">
-     <span class="flex items-center gap-3 min-w-0">
-      <span class="w-9 h-9 rounded-xl bg-sky-50 text-sky-700 flex items-center justify-center text-base shrink-0">
-       <i class="fa-solid fa-hand-pointer"></i>
-      </span>
-      <span class="truncate">
-       <span class="block text-xs font-bold text-gray-900">Click Ads</span>
-       <span class="block text-[10px] muted">Just click &amp; earn</span>
-      </span>
-     </span>
-     <span class="text-[10px] font-bold text-sky-700 bg-sky-50 border border-sky-200 px-2.5 py-1 rounded-full shrink-0">Open Tab</span>
-    </a>
-
-    <a href="golden-ads.html" target="_blank" rel="noopener noreferrer" class="action w-full">
-     <span class="flex items-center gap-3 min-w-0">
-      <span class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-base shrink-0">
-       <i class="fa-solid fa-star"></i>
-      </span>
-      <span class="truncate">
-       <span class="block text-xs font-bold text-gray-900">Golden Ads</span>
-       <span class="block text-[10px] muted">Golden section ads</span>
-      </span>
-     </span>
-     <span class="text-[10px] font-bold text-amber-700 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-full shrink-0">Open Tab</span>
-    </a>
-
-    <a href="vip.html" target="_blank" rel="noopener noreferrer" class="action w-full">
-     <span class="flex items-center gap-3 min-w-0">
-      <span class="w-9 h-9 rounded-xl bg-purple-50 text-purple-700 flex items-center justify-center text-base shrink-0">
-       <i class="fa-solid fa-crown"></i>
-      </span>
-      <span class="truncate">
-       <span class="block text-xs font-bold text-gray-900">VIP Ads</span>
-       <span class="block text-[10px] muted">VIP section ads</span>
-      </span>
-     </span>
-     <span class="text-[10px] font-bold text-purple-700 bg-purple-50 border border-purple-200 px-2.5 py-1 rounded-full shrink-0">Open Tab</span>
-    </a>
-
-    <a href="islamic-ads.html" target="_blank" rel="noopener noreferrer" class="action islamic-btn w-full">
-     <span class="flex items-center gap-3 min-w-0">
-      <span class="w-9 h-9 rounded-xl bg-white/70 text-emerald-800 flex items-center justify-center text-base shrink-0">
-       <i class="fa-solid fa-moon"></i>
-      </span>
-      <span class="truncate">
-       <span class="block text-xs font-bold">Islamic Ads</span>
-       <span class="block text-[10px] opacity-90">Islamic section ads</span>
-      </span>
-     </span>
-     <span class="text-[10px] font-bold bg-white/80 text-emerald-900 px-2.5 py-1 rounded-full shrink-0">Open Tab</span>
-    </a>
-   </div>
-
-   <a href="task.html" target="_blank" rel="noopener noreferrer" class="action w-full">
-    <span class="flex items-center gap-3 min-w-0">
-     <span class="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center text-lg shrink-0">
-      <i class="fa-solid fa-list-check"></i>
-     </span>
-     <span class="truncate">
-      <span class="block text-xs font-bold text-gray-900">Task</span>
-      <span class="block text-[10px] muted">Complete daily simple tasks</span>
-     </span>
-    </span>
-    <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full shrink-0">Rs 100 Daily</span>
-   </a>
-
-   <a href="free-promotion.html" target="_blank" rel="noopener noreferrer" class="action w-full">
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+   <a href="https://drive.google.com/file/d/1Y8N50aMsNzzZj9iO9gjx2_XjkcW23z04/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="action-row">
     <span class="flex items-center gap-3 min-w-0">
      <span class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center text-lg shrink-0">
-      <i class="fa-solid fa-bullhorn"></i>
+      <i class="fa-brands fa-google-play"></i>
      </span>
      <span class="truncate">
-      <span class="block text-xs font-bold text-gray-900">Promotion</span>
-      <span class="block text-[10px] muted">Social promotion free section</span>
+      <span class="block text-xs font-bold text-gray-900">Play Store Review Video</span>
+      <span class="block text-[10px] muted">Play Store review karne ka tareeqa</span>
      </span>
     </span>
-    <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full shrink-0">Social Promotion Free</span>
+    <span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full shrink-0">
+     <i class="fa-solid fa-play mr-1"></i>Watch
+    </span>
    </a>
 
-   <a href="review.html" target="_blank" rel="noopener noreferrer" class="action w-full">
+   <a href="https://drive.google.com/file/d/1dOwY1xj-gQCINCyXZzD5_CpiJWKFmA2p/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="action-row">
     <span class="flex items-center gap-3 min-w-0">
-     <span class="w-10 h-10 rounded-xl bg-purple-50 text-purple-700 flex items-center justify-center text-lg shrink-0">
-      <i class="fa-solid fa-star"></i>
+     <span class="w-10 h-10 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center text-lg shrink-0">
+      <i class="fa-brands fa-chrome"></i>
      </span>
      <span class="truncate">
-      <span class="block text-xs font-bold text-gray-900">Review Work</span>
-      <span class="block text-[10px] muted">Submit daily approved reviews</span>
+      <span class="block text-xs font-bold text-gray-900">Chrome Review Video</span>
+      <span class="block text-[10px] muted">Chrome review karne ka tareeqa</span>
      </span>
     </span>
-    <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full shrink-0">Rs 300 Daily</span>
+    <span class="text-[10px] font-bold text-blue-700 bg-blue-50 border border-blue-200 px-2.5 py-1 rounded-full shrink-0">
+     <i class="fa-solid fa-play mr-1"></i>Watch
+    </span>
    </a>
   </div>
-
-  <p class="text-[11px] muted text-center">Displayed daily amounts are targets, not guaranteed earnings. Approved work and platform rules apply.</p>
  </section>
 
- <!-- Leaderboard Buttons Ke Neeche -->
- <section id="leaderboardSection" class="lb-wrap p-4 space-y-3">
-  <div class="flex items-center justify-between gap-2">
-   <div>
-    <h2 class="text-base font-bold text-gray-900 flex items-center gap-2">
-     <i class="fa-solid fa-trophy trophy-anim text-amber-500"></i> Top earners today
-    </h2>
-    <p class="text-[11px] muted">Aaj ki approved earning ke mutabiq top 3 members</p>
+ <!-- Admin Panel: Create Task + Approve Submissions -->
+ <section id="adminReviewPanel" class="hidden space-y-4">
+  <div class="card p-4 space-y-3 border-blue-200">
+   <div class="flex items-center justify-between">
+    <div>
+     <h2 class="text-sm font-bold text-gray-900">Admin: Naya Review Task Lagayein</h2>
+     <p class="text-[11px] muted">Play Store (Rs 6) ya Chrome (Rs 15) select karein aur details dein</p>
+    </div>
+    <span class="text-[10px] font-bold text-blue-700 bg-blue-50 px-2.5 py-1 rounded-full">Admin Mode</span>
    </div>
-   <span class="flex items-center gap-1.5 text-[11px] font-bold text-emerald-700 shrink-0">
-    <span class="live-dot"></span> Live
-   </span>
+
+   <form id="createReviewTaskForm" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+    <div>
+     <label for="adminReviewType" class="block text-[11px] font-bold text-gray-700 mb-1">Review Type</label>
+     <select id="adminReviewType" class="w-full border border-gray-300 rounded-xl px-3 py-2.5 text-xs bg-white text-gray-900">
+      <option value="playstore">Play Store Review (Rs 6)</option>
+      <option value="chrome">Chrome Review (Rs 15)</option>
+     </select>
+    </div>
+
+    <div>
+     <label for="adminReviewPrice" class="block text-[11px] font-bold text-gray-700 mb-1">Price Per Review (Rs)</label>
+     <input id="adminReviewPrice" type="number" min="1" step="0.5" value="6" required class="w-full border border-gray-300 rounded-xl px-3 py-2.5 text-xs bg-white text-gray-900">
+    </div>
+
+    <div>
+     <label for="adminReviewLink" class="block text-[11px] font-bold text-gray-700 mb-1">App / Website Link</label>
+     <input id="adminReviewLink" type="url" required placeholder="https://play.google.com/store/apps/..." class="w-full border border-gray-300 rounded-xl px-3 py-2.5 text-xs bg-white text-gray-900">
+    </div>
+
+    <div>
+     <label for="adminReviewCount" class="block text-[11px] font-bold text-gray-700 mb-1">Kitne Reviews Chahiye? (Total Limit)</label>
+     <input id="adminReviewCount" type="number" min="1" step="1" required placeholder="e.g. 50" class="w-full border border-gray-300 rounded-xl px-3 py-2.5 text-xs bg-white text-gray-900">
+    </div>
+
+    <div class="sm:col-span-2">
+     <label for="adminReviewDesc" class="block text-[11px] font-bold text-gray-700 mb-1">Description / Instructions</label>
+     <textarea id="adminReviewDesc" rows="2" required placeholder="Kya review likhna hai, 5 star dena hai, kitne din install rakhna hai..." class="w-full border border-gray-300 rounded-xl px-3 py-2 text-xs bg-white text-gray-900"></textarea>
+    </div>
+
+    <button type="submit" id="publishTaskBtn" class="btn rounded-xl py-2.5 px-4 text-xs font-bold sm:col-span-2">
+     <i class="fa-solid fa-plus mr-1"></i> Publish Review Task
+    </button>
+   </form>
   </div>
-  <div id="leaderboard" class="grid grid-cols-3 gap-2.5"></div>
-  <p class="text-[11px] muted text-center">Date: <span id="lbDate">-</span> • Har roz raat 12 baje naye winners shuru hote hain</p>
+
+  <!-- Admin Pending Submissions Queue -->
+  <div class="card p-4 space-y-3">
+   <div class="flex items-center justify-between">
+    <div>
+     <h3 class="text-sm font-bold text-gray-900">Admin: Pending Review Screenshots</h3>
+     <p class="text-[11px] muted">Screenshot check karke Approve karein taake user ko paise milein</p>
+    </div>
+    <span id="pendingCountBadge" class="text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200 px-2.5 py-1 rounded-full">0 Pending</span>
+   </div>
+   <div id="adminPendingList" class="space-y-3"></div>
+  </div>
  </section>
 
- <!-- Sirf Neeche Wala Ronaldo Button -->
- <button type="button" id="ronaldoMiniBtn" class="ronaldo-mini mx-auto my-4 px-5 py-3 rounded-full text-xs font-bold flex items-center justify-center gap-2" aria-label="Open Ronaldo channel offer">
-  <i class="fa-brands fa-youtube text-red-500 text-base"></i><span>Ronaldo Channel • Rs 700 per channel</span>
- </button>
+ <!-- Available Active Review Tasks for Users -->
+ <section class="space-y-3">
+  <div class="flex items-center justify-between">
+   <div>
+    <h2 class="text-sm font-bold text-gray-900">Available Review Tasks</h2>
+    <p class="text-[11px] muted">Play Store: Rs 6 / review • Chrome: Rs 15 / review (Weekly Payment)</p>
+   </div>
+   <span id="activeTasksCount" class="text-[10px] font-bold text-gray-700 bg-gray-100 px-2.5 py-1 rounded-full">0 Active</span>
+  </div>
 
- <!-- Admin Leaderboard + Winner Popup -->
- <section id="leaderboardAdmin" class="hidden card p-4 space-y-3 mb-4">
+  <div id="reviewTasksList" class="space-y-3">
+   <div class="card p-5 text-center text-xs muted">Tasks load ho rahe hain...</div>
+  </div>
+ </section>
+
+ <!-- User's Own Submitted Reviews History -->
+ <section class="card p-4 space-y-3">
   <div>
-   <h3 class="font-bold text-sm text-gray-900">Admin: Add daily leaderboard earning &amp; winner</h3>
-   <p class="text-[11px] muted">Enter user Firebase UID, winner name, prize, and approved amount.</p>
+   <h2 class="text-sm font-bold text-gray-900">My Submitted Reviews</h2>
+   <p class="text-[11px] muted">Approved hone ke baad weekly cycle mein payment add hoti hai</p>
   </div>
-  <form id="leaderboardAdminForm" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-   <input id="adminUserUid" required placeholder="User Firebase UID" class="border border-gray-300 rounded-xl px-3 py-2 text-xs bg-white text-gray-900">
-   <input id="adminUserName" required placeholder="Winner name" class="border border-gray-300 rounded-xl px-3 py-2 text-xs bg-white text-gray-900">
-   <input id="adminWinnerPrize" placeholder="Winner prize (e.g. Rs 500 Bonus)" class="border border-gray-300 rounded-xl px-3 py-2 text-xs bg-white text-gray-900">
-   <input id="adminUserAmount" required type="number" min="0.01" step="0.01" placeholder="Amount (Rs)" class="border border-gray-300 rounded-xl px-3 py-2 text-xs bg-white text-gray-900">
-   <button class="btn rounded-xl px-4 py-2.5 text-xs font-bold sm:col-span-2" type="submit">Add / Update Leaderboard &amp; Show Winner Popup</button>
-  </form>
-  <p class="text-[10px] text-red-600">Firebase Realtime Database Rules must restrict writes to your verified admin UID. Client-side checks alone are not secure.</p>
+  <div id="mySubmissionsList" class="space-y-2.5">
+   <p class="text-xs muted">Abhi tak koi review submit nahi kiya gaya.</p>
+  </div>
  </section>
+
 </main>
 
-<!-- Winner Popup -->
-<div id="winnerPopup" class="hidden fixed inset-0 z-[75] bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
- <div class="winner-popup-card w-full max-w-md p-5 space-y-4 relative">
-  <div class="flex items-start justify-between gap-2 border-b border-gray-200 pb-3">
-   <div class="flex items-center gap-2.5">
-    <span class="w-10 h-10 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center text-lg shrink-0">
-     <i class="fa-solid fa-trophy"></i>
-    </span>
-    <div>
-     <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-2 py-0.5 rounded-full">Leaderboard Winner</span>
-     <h3 class="text-base font-bold text-gray-900 mt-0.5">Mubarak Ho! Naya Winner</h3>
-    </div>
-   </div>
-   <button type="button" id="closeWinnerPopup" class="w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-600 flex items-center justify-center shrink-0" aria-label="Close winner popup">
-    <i class="fa-solid fa-xmark text-sm"></i>
-   </button>
-  </div>
-  <div class="rounded-2xl bg-gray-50 border border-gray-200 p-4 space-y-2 text-xs">
-   <div class="flex items-center justify-between gap-2">
-    <span class="muted font-medium">Winner Name</span>
-    <strong id="winnerPopupName" class="text-sm font-bold text-gray-900">-</strong>
-   </div>
-   <div class="flex items-center justify-between gap-2">
-    <span class="muted font-medium">Winner Prize</span>
-    <span id="winnerPopupPrize" class="font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">-</span>
-   </div>
-   <div class="flex items-center justify-between gap-2">
-    <span class="muted font-medium">Earning Amount</span>
-    <strong id="winnerPopupAmount" class="text-sm font-bold text-blue-700">Rs 0.00</strong>
-   </div>
-  </div>
-  <button type="button" id="ackWinnerPopupBtn" class="w-full py-2.5 px-4 rounded-xl btn text-xs font-bold">
-   Shukriya, Theek Hai
-  </button>
- </div>
-</div>
-
-<div id="accountNoticePopup" class="hidden fixed inset-0 z-[65] bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
- <div class="notice-popup-card w-full max-w-md p-4 sm:p-5 space-y-3.5 relative">
+<!-- Submit Screenshot Modal -->
+<div id="submitReviewModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+ <div class="bg-white border border-gray-200 rounded-2xl shadow-xl w-full max-w-md p-5 space-y-3.5">
   <div class="flex items-start justify-between gap-2 border-b border-gray-200 pb-2.5">
    <div>
-    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[10px] font-bold">
-     <i class="fa-solid fa-circle-exclamation text-amber-600"></i> Zaroori Itela • Ek Baar Ka Paigham
-    </span>
-    <h3 class="text-base font-bold text-gray-900 mt-1.5">Account &amp; Withdraw Update</h3>
+    <span id="modalTaskBadge" class="inline-block text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700">Play Store Review</span>
+    <h3 class="text-base font-bold text-gray-900 mt-1">Review Screenshot Submit Karein</h3>
    </div>
-   <button type="button" id="closeAccountNoticePopup" class="w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-600 flex items-center justify-center shrink-0" aria-label="Close account notice popup">
+   <button type="button" id="closeSubmitModal" class="w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-600 flex items-center justify-center">
     <i class="fa-solid fa-xmark text-sm"></i>
    </button>
   </div>
-  <p class="text-xs sm:text-sm text-gray-700 leading-relaxed bg-gray-50 border border-gray-200 rounded-2xl p-3.5 font-medium">
-   Assalamualaikum all users Accounts me issues ha jeske wajah se money transfer nahi ho rahe Apke withdraw me 24 se ,48 hour lag sakte ha
-  </p>
-  <div class="flex items-center justify-end pt-1">
-   <button type="button" id="ackAccountNoticeBtn" class="w-full py-2.5 px-4 rounded-xl btn text-xs font-bold flex items-center justify-center gap-1.5">
-    <i class="fa-solid fa-check"></i><span>Theek Hai, Samajh Gaya</span>
-   </button>
-  </div>
- </div>
-</div>
 
-<div id="rejectedWithdrawPopup" class="hidden fixed inset-0 z-[70] bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
- <div class="reject-popup-card w-full max-w-md p-4 sm:p-5 space-y-3.5 relative">
-  <div class="flex items-start justify-between gap-2 border-b border-gray-200 pb-2.5">
-   <div>
-    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-red-50 border border-red-200 text-red-700 text-[10px] font-bold">
-     <i class="fa-solid fa-triangle-exclamation text-red-600"></i> Withdraw Rejected Notice
-    </span>
-    <h3 class="text-base font-bold text-gray-900 mt-1.5">Aapka Withdraw Reject Hua Hai</h3>
-   </div>
-   <button type="button" id="closeRejectedWithdrawPopup" class="w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-600 flex items-center justify-center shrink-0" aria-label="Close rejected withdraw popup">
-    <i class="fa-solid fa-xmark text-sm"></i>
-   </button>
-  </div>
-  <div class="space-y-1.5 bg-red-50/60 border border-red-200 rounded-2xl p-3.5 text-xs text-gray-800">
-   <p class="font-bold text-gray-900">Jes use ka withdraw reject how's ha wo dobara lagai</p>
-   <p id="rejectedWithdrawDetail" class="text-[11px] text-gray-600">Aapki pichli withdraw request reject hui thi. Kripya details check karke dobara withdraw lagayein.</p>
-  </div>
-  <div class="flex items-center gap-2 pt-1">
-   <button type="button" id="dismissRejectedWithdrawBtn" class="px-3.5 py-2.5 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-bold">Baad Mein</button>
-   <a href="payment.html" id="reapplyWithdrawBtn" class="flex-1 py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center justify-center gap-1.5">
-    <i class="fa-solid fa-rotate-right"></i><span>Dobara Withdraw Lagayein</span>
+  <div class="rounded-xl bg-gray-50 border border-gray-200 p-3 text-xs space-y-1">
+   <p class="text-gray-700"><strong>Reward:</strong> <span id="modalTaskReward" class="text-emerald-700 font-bold">Rs 6.00</span> (Weekly Payment)</p>
+   <p id="modalTaskDesc" class="text-[11px] text-gray-600"></p>
+   <a id="modalTaskLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-blue-700 font-bold text-[11px] pt-1 underline">
+    <i class="fa-solid fa-up-right-from-square"></i> Pehle Link Open Karke Review Karein
    </a>
   </div>
- </div>
-</div>
 
-<div id="jummaPopup" class="hidden fixed inset-0 z-[60] bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
- <div class="jumma-popup-card w-full max-w-md p-4 sm:p-5 space-y-3.5 relative">
-  <div class="flex items-start justify-between gap-2 border-b border-gray-200 pb-2.5">
+  <form id="submitReviewForm" class="space-y-3">
    <div>
-    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[10px] font-bold">
-     <i class="fa-solid fa-moon text-emerald-700"></i> Jumma Mubarak • Aaj 12 Baje Tak
-    </span>
-    <h3 class="text-sm sm:text-base font-bold text-gray-900 mt-1.5 leading-snug">jes bande ne jumme ke din ye Dua pare oske sare gunah Allah map kar dega</h3>
+    <label for="reviewerAccountName" class="block text-[11px] font-bold text-gray-800 mb-1">Aapka Play Store / Google Account Name</label>
+    <input id="reviewerAccountName" type="text" required placeholder="Jis naam se review kiya hai wo naam likhein" class="w-full border border-gray-300 rounded-xl px-3 py-2.5 text-xs bg-white text-gray-900">
    </div>
-   <button type="button" id="closeJummaPopup" class="w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-600 flex items-center justify-center shrink-0" aria-label="Close Jumma dua popup">
-    <i class="fa-solid fa-xmark text-sm"></i>
-   </button>
-  </div>
-  <p class="text-xs text-gray-700 leading-relaxed bg-gray-50 border border-gray-200 rounded-2xl p-3">
-   Neeche button par click karke Jumma ke din ki Dua ki video watch karein. Link par click karne ke baad yeh popup aapko dobara show nahi hoga aur aaj 12 baje ke baad khud hat jayega.
-  </p>
-  <div class="flex items-center gap-2 pt-1">
-   <button type="button" id="cancelJummaPopup" class="px-3.5 py-2.5 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-bold">Band Karein</button>
-   <a id="jummaVideoLink" href="https://www.instagram.com/reel/DQMstrIAuSX/?knvt=d3Zvdmw1bmxmeDg0" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 px-4 rounded-xl btn text-xs font-bold flex items-center justify-center gap-1.5">
-    <i class="fa-solid fa-play"></i><span>Dua Video Watch Karein</span>
-   </a>
-  </div>
- </div>
-</div>
 
-<div id="ronaldoPopup" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
- <div class="ronaldo-popup-card w-full max-w-md p-4 sm:p-5 space-y-3.5 relative">
-  <div class="flex items-start justify-between gap-2 border-b border-gray-200 pb-2.5">
    <div>
-    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-red-50 border border-red-200 text-red-700 text-[10px] font-bold">
-     <i class="fa-brands fa-youtube text-red-600 text-xs"></i> Create Ronaldo YouTube Channel
-    </span>
-    <h3 class="text-base font-bold text-gray-900 mt-1.5">Ronaldo Channel Offer Details</h3>
+    <label for="reviewScreenshotInput" class="block text-[11px] font-bold text-gray-800 mb-1">Review Ka Screenshot Upload Karein</label>
+    <input id="reviewScreenshotInput" type="file" accept="image/*" required class="w-full border border-gray-300 rounded-xl px-3 py-2 text-xs bg-white text-gray-900">
+    <p class="text-[10px] muted mt-1">Saaf screenshot upload karein jisme aapka review aur naam nazar aye.</p>
    </div>
-   <button type="button" id="closeRonaldoPopup" class="w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-600 flex items-center justify-center shrink-0" aria-label="Close Ronaldo channel popup">
-    <i class="fa-solid fa-xmark text-sm"></i>
-   </button>
-  </div>
-  <div class="space-y-1.5 text-xs text-gray-700 bg-gray-50 border border-gray-200 rounded-2xl p-3">
-   <p><i class="fa-solid fa-check text-emerald-600 mr-1.5"></i> <strong>200+ subscribers</strong> pure karo</p>
-   <p><i class="fa-solid fa-check text-emerald-600 mr-1.5"></i> <strong>15+ real videos</strong> hon</p>
-   <p><i class="fa-solid fa-check text-emerald-600 mr-1.5"></i> <strong>Fresh channel</strong> ho</p>
-   <p><i class="fa-solid fa-coins text-amber-600 mr-1.5"></i> Reward: <strong>Rs 700 per approved channel</strong></p>
-   <p><i class="fa-solid fa-clock text-blue-600 mr-1.5"></i> <strong>24 hour payment clear</strong> (paise admin panel se approval ke baad diye jayenge)</p>
-  </div>
-  <form id="ronaldoChannelForm" class="space-y-2.5">
-   <div>
-    <label for="ronaldoChannelEmail" class="block text-[11px] font-bold text-gray-800 mb-1">Channel Gmail / Email</label>
-    <input type="email" id="ronaldoChannelEmail" required placeholder="Channel Gmail / Email likhein" class="w-full px-3 py-2.5 rounded-xl bg-white text-gray-900 border border-gray-300 text-xs focus:outline-none focus:border-blue-600">
+
+   <div id="screenshotPreviewWrap" class="hidden">
+    <img id="screenshotPreviewImg" alt="Screenshot preview" class="max-h-44 w-full object-contain rounded-xl border border-gray-200 bg-gray-50">
    </div>
-   <div>
-    <label for="ronaldoChannelUrl" class="block text-[11px] font-bold text-gray-800 mb-1">YouTube Channel Link</label>
-    <input type="url" id="ronaldoChannelUrl" required placeholder="https://youtube.com/@yourchannel" class="w-full px-3 py-2.5 rounded-xl bg-white text-gray-900 border border-gray-300 text-xs focus:outline-none focus:border-blue-600">
-   </div>
-   <p class="text-[10px] text-gray-500">Password share na karein. Admin public channel details verify karega.</p>
+
    <div class="flex items-center gap-2 pt-1">
-    <button type="button" id="cancelRonaldoPopup" class="px-3.5 py-2.5 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-bold">Cancel</button>
-    <button type="submit" id="ronaldoSubmitBtn" class="flex-1 py-2.5 px-4 rounded-xl btn text-xs font-bold flex items-center justify-center gap-1.5">
-     <i class="fa-solid fa-paper-plane"></i><span>Submit</span>
+    <button type="button" id="cancelSubmitModal" class="px-3.5 py-2.5 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-bold">Cancel</button>
+    <button type="submit" id="submitReviewBtn" class="flex-1 py-2.5 px-4 rounded-xl btn text-xs font-bold">
+     <i class="fa-solid fa-paper-plane mr-1"></i> Submit Screenshot
     </button>
    </div>
   </form>
  </div>
 </div>
 
-<a href="#leaderboardSection" id="lbFab" class="lb-fab fixed bottom-20 left-4 z-40 px-3.5 py-3 rounded-full bg-white text-gray-900 border border-gray-200 flex items-center gap-2 shadow-lg" aria-label="Open leaderboard">
- <i class="fa-solid fa-trophy text-amber-500"></i><span class="text-[11px] font-bold">Leaderboard</span>
-</a>
-
-<nav class="fixed bottom-0 inset-x-0 z-40 bg-white border-t border-gray-200">
- <div class="max-w-6xl mx-auto grid grid-cols-5 gap-1 p-2 text-center">
-  <a href="payment.html" class="nav-item text-emerald-700"><i class="fa-solid fa-credit-card"></i>Payment</a>
-  <a href="gmail-selling.html" class="nav-item text-sky-700"><i class="fa-solid fa-envelope"></i>Gmail Rs 40</a>
-  <a href="referral.html" class="nav-item text-orange-700"><i class="fa-solid fa-users"></i>Referral</a>
-  <a href="help-centre.html" class="nav-item text-rose-700"><i class="fa-solid fa-headset"></i>Help</a>
-  <a href="task.html" class="nav-item text-blue-700 bg-blue-50"><i class="fa-solid fa-list-check"></i>Tasks Rs 1</a>
+<!-- Full Image Viewer Modal for Admin -->
+<div id="imageViewerModal" class="hidden fixed inset-0 z-[60] bg-black/75 flex items-center justify-center p-4">
+ <div class="bg-white rounded-2xl max-w-lg w-full p-3 space-y-2">
+  <div class="flex items-center justify-between">
+   <span class="text-xs font-bold text-gray-800">Submitted Screenshot</span>
+   <button type="button" id="closeImageViewer" class="w-8 h-8 rounded-full bg-gray-100 text-gray-700 flex items-center justify-center">
+    <i class="fa-solid fa-xmark"></i>
+   </button>
+  </div>
+  <img id="viewerModalImg" alt="Full screenshot" class="w-full max-h-[75vh] object-contain rounded-xl bg-gray-50">
  </div>
-</nav>
+</div>
 
 <div id="toast" class="hidden fixed top-20 right-4 z-[90] bg-gray-900 text-white p-3 rounded-xl text-xs max-w-xs"></div>
 
 <script type="module">
-
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js';
-
-import {
- getAuth,
- onAuthStateChanged,
- signOut
-} from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js';
-
+import {getAuth, onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js';
 import {
  getDatabase,
  ref,
- runTransaction,
- onValue,
- set,
  push,
- query,
- orderByChild,
- limitToLast
+ set,
+ update,
+ remove,
+ onValue,
+ runTransaction
 } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js';
 
 const firebaseConfig={
@@ -479,500 +276,405 @@ const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
 const db=getDatabase(app);
 
+// Apna asal Firebase Admin UID yahan likhein
+const ADMIN_UIDS=['REPLACE_WITH_ADMIN_UID'];
+
 const $=id=>document.getElementById(id);
+const money=n=>'Rs '+Number(n||0).toLocaleString('en-PK',{minimumFractionDigits:2,maximumFractionDigits:2});
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-const money=n=>'Rs '+Number(n||0).toLocaleString('en-PK',{
- minimumFractionDigits:2,
- maximumFractionDigits:2
-});
-
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({
- '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
-}[c]));
-
-function toast(message){
+function toast(msg){
  const el=$('toast');
- el.textContent=message;
+ el.textContent=msg;
  el.classList.remove('hidden');
- clearTimeout(window._toastTimer);
- window._toastTimer=setTimeout(()=>{
-  el.classList.add('hidden');
- },3800);
+ clearTimeout(window._t);
+ window._t=setTimeout(()=>el.classList.add('hidden'),3800);
 }
 
 let currentUser=null;
 let currentUserData={};
+let isAdmin=false;
+let allTasks={};
+let allSubmissions={};
+let selectedTask=null;
 
-// یہاں اپنے اصل Firebase Auth UID لکھیں
-const ADMIN_UIDS=['REPLACE_WITH_ADMIN_UID'];
-
-/* Winner Popup */
-let lastWinnerAnnouncedAt='';
-
-function seenWinnerKey(uid, token){
- return `sabii_seen_winner_${uid||'guest'}_${token}`;
-}
-
-function showWinnerPopup(winner){
- if(!winner || !winner.name) return;
- $('winnerPopupName').textContent=winner.name;
- $('winnerPopupPrize').textContent=winner.prize || 'Special Leaderboard Prize';
- $('winnerPopupAmount').textContent=money(winner.amount || 0);
- $('winnerPopup').classList.remove('hidden');
-}
-
-function hideWinnerPopup(){
- $('winnerPopup').classList.add('hidden');
-}
-
-$('closeWinnerPopup').onclick=hideWinnerPopup;
-$('ackWinnerPopupBtn').onclick=hideWinnerPopup;
-
-/* Account notice popup */
-const ACCOUNT_NOTICE_ID='account_transfer_delay_24_48h_v1';
-
-function noticeStorageKey(uid){
- return `sabii_seen_${ACCOUNT_NOTICE_ID}_${uid}`;
-}
-
-function hasSeenAccountNoticeLocal(uid){
- if(!uid) return true;
- try{
-  return localStorage.getItem(noticeStorageKey(uid))==='1';
- }catch(_){
-  return false;
- }
-}
-
-function markAccountNoticeSeen(uid){
- if(!uid) return;
- try{
-  localStorage.setItem(noticeStorageKey(uid),'1');
- }catch(_){}
- $('accountNoticePopup').classList.add('hidden');
- set(ref(db,`account_notice_seen/${uid}/${ACCOUNT_NOTICE_ID}`),{
-  seen:true,
-  seenAt:new Date().toISOString()
- }).catch(()=>{});
-}
-
-function showAccountNoticeIfNeeded(uid, seenInDb){
- if(!uid) return;
- if(seenInDb || hasSeenAccountNoticeLocal(uid)){
-  if(seenInDb){
-   try{localStorage.setItem(noticeStorageKey(uid),'1');}catch(_){}
-  }
-  $('accountNoticePopup').classList.add('hidden');
-  return;
- }
- $('accountNoticePopup').classList.remove('hidden');
-}
-
-$('closeAccountNoticePopup').onclick=()=>{
- if(currentUser) markAccountNoticeSeen(currentUser.uid);
- else $('accountNoticePopup').classList.add('hidden');
-};
-
-$('ackAccountNoticeBtn').onclick=()=>{
- if(currentUser) markAccountNoticeSeen(currentUser.uid);
- else $('accountNoticePopup').classList.add('hidden');
-};
-
-/* Rejected withdraw popup */
-let latestRejectedWithdrawId='';
-
-function dismissedRejectKey(uid){
- return `sabii_dismissed_reject_${uid}`;
-}
-
-function getDismissedRejectId(uid){
- if(!uid) return '';
- try{
-  return localStorage.getItem(dismissedRejectKey(uid))||'';
- }catch(_){
-  return '';
- }
-}
-
-function evaluateRejectedWithdrawPopup(uid, rawObj){
- if(!uid){
-  $('rejectedWithdrawPopup').classList.add('hidden');
-  return;
- }
- const entries=Object.entries(rawObj||{})
-  .filter(([,v])=>v&&typeof v==='object'&&String(v.status||'').toLowerCase()==='rejected')
-  .map(([id,v])=>({id:v.id||id,_key:id,...v}))
-  .sort((a,b)=>(new Date(b.reviewedAt||b.updatedAt||b.timestamp||b.createdAt||0).getTime())-(new Date(a.reviewedAt||a.updatedAt||a.timestamp||a.createdAt||0).getTime()));
-
- if(entries.length===0){
-  latestRejectedWithdrawId='';
-  $('rejectedWithdrawPopup').classList.add('hidden');
-  return;
- }
-
- const latest=entries[0];
- const rejectSig=`${latest._key}_${latest.reviewedAt||latest.updatedAt||latest.timestamp||''}`;
- latestRejectedWithdrawId=rejectSig;
-
- if(getDismissedRejectId(uid)===rejectSig){
-  $('rejectedWithdrawPopup').classList.add('hidden');
-  return;
- }
-
- const amtText=latest.amount?`Amount: ${money(latest.amount)}. `:'';
- $('rejectedWithdrawDetail').textContent=`${amtText}Jes use ka withdraw reject how's ha wo dobara lagai`;
- $('rejectedWithdrawPopup').classList.remove('hidden');
-}
-
-function dismissRejectedWithdrawPopup(){
- if(currentUser&&latestRejectedWithdrawId){
-  try{
-   localStorage.setItem(dismissedRejectKey(currentUser.uid),latestRejectedWithdrawId);
-  }catch(_){}
- }
- $('rejectedWithdrawPopup').classList.add('hidden');
-}
-
-$('closeRejectedWithdrawPopup').onclick=dismissRejectedWithdrawPopup;
-$('dismissRejectedWithdrawBtn').onclick=dismissRejectedWithdrawPopup;
-$('reapplyWithdrawBtn').addEventListener('click',()=>{
- dismissRejectedWithdrawPopup();
+/* Auto-set default price when Admin changes type (Play Store = 6, Chrome = 15) */
+$('adminReviewType').addEventListener('change',e=>{
+ $('adminReviewPrice').value=e.target.value==='chrome'?'15':'6';
 });
 
-/* Jumma popup */
-const JUMMA_REEL_ID='jumma_dua_DQMstrIAuSX';
-const JUMMA_STORAGE_KEY=`sabii_seen_${JUMMA_REEL_ID}`;
-
-function getPKParts(){
- const fmt=new Intl.DateTimeFormat('en-CA',{
-  timeZone:'Asia/Karachi',
-  year:'numeric',
-  month:'2-digit',
-  day:'2-digit',
-  hour:'2-digit',
-  minute:'2-digit',
-  hour12:false
+/* Compress screenshot image to lightweight base64 for Realtime Database */
+function compressImageToDataUrl(file, maxWidth=900, quality=0.72){
+ return new Promise((resolve,reject)=>{
+  const reader=new FileReader();
+  reader.onerror=()=>reject(new Error('File read nahi ho saki.'));
+  reader.onload=()=>{
+   const img=new Image();
+   img.onerror=()=>reject(new Error('Invalid image file.'));
+   img.onload=()=>{
+    const scale=Math.min(1,maxWidth/img.width);
+    const canvas=document.createElement('canvas');
+    canvas.width=Math.round(img.width*scale);
+    canvas.height=Math.round(img.height*scale);
+    const ctx=canvas.getContext('2d');
+    ctx.drawImage(img,0,0,canvas.width,canvas.height);
+    resolve(canvas.toDataURL('image/jpeg',quality));
+   };
+   img.src=reader.result;
+  };
+  reader.readAsDataURL(file);
  });
- const parts={};
- for(const p of fmt.formatToParts(new Date())){
-  if(p.type!=='literal') parts[p.type]=p.value;
- }
- return {
-  date:`${parts.year}-${parts.month}-${parts.day}`,
-  hour:Number(parts.hour||0),
-  minute:Number(parts.minute||0)
- };
 }
 
-function isJummaActiveToday(){
- const pk=getPKParts();
- return pk.date==='2026-12-04';
-}
-
-function hasSeenJummaToday(){
- const pk=getPKParts();
- try{
-  return localStorage.getItem(JUMMA_STORAGE_KEY)===pk.date;
- }catch(_){
-  return false;
- }
-}
-
-function markJummaSeenToday(){
- const pk=getPKParts();
- try{
-  localStorage.setItem(JUMMA_STORAGE_KEY,pk.date);
- }catch(_){}
- if(currentUser){
-  set(ref(db,`jumma_popup_seen/${currentUser.uid}/${pk.date}`),{
-   reelId:JUMMA_REEL_ID,
-   watchedAt:new Date().toISOString()
-  }).catch(()=>{});
- }
-}
-
-function closeJummaPopup(){
- $('jummaPopup').classList.add('hidden');
-}
-
-function syncJummaPopupVisibility(){
- if(!isJummaActiveToday() || hasSeenJummaToday()){
-  closeJummaPopup();
+/* Preview selected screenshot */
+$('reviewScreenshotInput').addEventListener('change',async e=>{
+ const file=e.target.files?.[0];
+ if(!file){
+  $('screenshotPreviewWrap').classList.add('hidden');
   return;
  }
- $('jummaPopup').classList.remove('hidden');
-}
-
-$('closeJummaPopup').onclick=()=>{
- markJummaSeenToday();
- closeJummaPopup();
-};
-
-$('cancelJummaPopup').onclick=()=>{
- markJummaSeenToday();
- closeJummaPopup();
-};
-
-$('jummaVideoLink').addEventListener('click',()=>{
- markJummaSeenToday();
- setTimeout(closeJummaPopup,150);
+ try{
+  const dataUrl=await compressImageToDataUrl(file,600,0.7);
+  $('screenshotPreviewImg').src=dataUrl;
+  $('screenshotPreviewWrap').classList.remove('hidden');
+ }catch(err){
+  toast(err.message);
+ }
 });
 
-syncJummaPopupVisibility();
-setInterval(syncJummaPopupVisibility,30000);
-
-/* Ronaldo YouTube channel popup */
-function hideRonaldoPopupToMini(){
- $('ronaldoPopup').classList.add('hidden');
- $('ronaldoMiniBtn').classList.remove('hidden');
-}
-
-function showRonaldoPopup(){
- $('ronaldoMiniBtn').classList.add('hidden');
- $('ronaldoPopup').classList.remove('hidden');
-}
-
-$('closeRonaldoPopup').onclick=hideRonaldoPopupToMini;
-$('cancelRonaldoPopup').onclick=hideRonaldoPopupToMini;
-$('ronaldoMiniBtn').onclick=showRonaldoPopup;
-
-$('ronaldoChannelForm').onsubmit=async(e)=>{
+/* Admin: Create new review task */
+$('createReviewTaskForm').onsubmit=async e=>{
  e.preventDefault();
- if(!currentUser){
+ if(!isAdmin){
+  toast('Sirf admin task publish kar sakta hai.');
+  return;
+ }
+ const type=$('adminReviewType').value;
+ const price=Number($('adminReviewPrice').value);
+ const link=$('adminReviewLink').value.trim();
+ const totalNeeded=parseInt($('adminReviewCount').value,10);
+ const description=$('adminReviewDesc').value.trim();
+
+ if(!link||!description||!Number.isFinite(price)||price<=0||!Number.isInteger(totalNeeded)||totalNeeded<=0){
+  toast('Tamam fields sahi tarah bharein.');
+  return;
+ }
+
+ const btn=$('publishTaskBtn');
+ btn.disabled=true;
+ btn.textContent='Publishing...';
+
+ try{
+  const taskRef=push(ref(db,'review_tasks'));
+  await set(taskRef,{
+   id:taskRef.key,
+   type,
+   typeLabel:type==='chrome'?'Chrome Review':'Play Store Review',
+   price,
+   link,
+   totalNeeded,
+   description,
+   active:true,
+   createdAt:new Date().toISOString(),
+   createdBy:currentUser.uid
+  });
+  $('createReviewTaskForm').reset();
+  $('adminReviewType').value='playstore';
+  $('adminReviewPrice').value='6';
+  toast('Naya review task live ho gaya!');
+ }catch(err){
+  toast('Error: '+err.message);
+ }finally{
+  btn.disabled=false;
+  btn.innerHTML='<i class="fa-solid fa-plus mr-1"></i> Publish Review Task';
+ }
+};
+
+/* Render Active Tasks for Users */
+function renderTasks(){
+ const list=Object.values(allTasks||{}).sort((a,b)=>new Date(b.createdAt||0)-new Date(a.createdAt||0));
+ const subs=Object.values(allSubmissions||{});
+ const visibleTasks=isAdmin?list:list.filter(t=>t.active!==false);
+
+ $('activeTasksCount').textContent=`${visibleTasks.length} Active`;
+
+ if(visibleTasks.length===0){
+  $('reviewTasksList').innerHTML='<div class="card p-5 text-center text-xs muted">Abhi koi active review task available nahi hai. Thori der baad check karein.</div>';
+  return;
+ }
+
+ $('reviewTasksList').innerHTML=visibleTasks.map(task=>{
+  const taskSubs=subs.filter(s=>s.taskId===task.id && s.status!=='rejected');
+  const usedCount=taskSubs.length;
+  const totalNeeded=Number(task.totalNeeded||0);
+  const remaining=Math.max(0,totalNeeded-usedCount);
+  const mySub=currentUser?subs.find(s=>s.taskId===task.id && s.uid===currentUser.uid):null;
+  const isChrome=task.type==='chrome';
+
+  const badgeHtml=isChrome
+   ?`<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-[10px] font-bold"><i class="fa-brands fa-chrome"></i> Chrome Review</span>`
+   :`<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10px] font-bold"><i class="fa-brands fa-google-play"></i> Play Store Review</span>`;
+
+  let actionArea='';
+  if(mySub){
+   const st=String(mySub.status||'pending').toLowerCase();
+   const stBadge=st==='approved'
+    ?'bg-emerald-50 text-emerald-700 border-emerald-200'
+    :st==='rejected'
+     ?'bg-red-50 text-red-700 border-red-200'
+     :'bg-amber-50 text-amber-800 border-amber-200';
+   actionArea=`<span class="px-3 py-2 rounded-xl border text-xs font-bold ${stBadge}">Submitted (${esc(mySub.status)})</span>`;
+  }else if(remaining<=0 || task.active===false){
+   actionArea=`<span class="px-3 py-2 rounded-xl bg-gray-100 text-gray-500 text-xs font-bold">Slots Full</span>`;
+  }else{
+   actionArea=`<button type="button" data-open-submit="${esc(task.id)}" class="btn px-4 py-2 rounded-xl text-xs font-bold">Submit Screenshot</button>`;
+  }
+
+  const adminControls=isAdmin?`
+   <div class="flex items-center gap-2 pt-2 border-t border-gray-100">
+    <button type="button" data-toggle-task="${esc(task.id)}" class="px-2.5 py-1 rounded-lg bg-gray-100 hover:bg-gray-200 text-[11px] font-bold text-gray-700">
+     ${task.active===false?'Activate':'Pause'}
+    </button>
+    <button type="button" data-delete-task="${esc(task.id)}" class="px-2.5 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-[11px] font-bold text-red-700">
+     Delete
+    </button>
+   </div>`:'';
+
+  return `
+   <div class="card p-4 space-y-3">
+    <div class="flex items-start justify-between gap-2">
+     <div class="space-y-1">
+      ${badgeHtml}
+      <p class="text-xs text-gray-800 leading-relaxed pt-1">${esc(task.description)}</p>
+     </div>
+     <div class="text-right shrink-0">
+      <strong class="block text-base font-bold text-emerald-700">${money(task.price)}</strong>
+      <span class="text-[10px] muted">per review</span>
+     </div>
+    </div>
+
+    <div class="flex flex-wrap items-center justify-between gap-2 bg-gray-50 border border-gray-200 rounded-xl px-3 py-2 text-[11px]">
+     <span class="text-gray-700">Reviews Needed: <strong>${usedCount} / ${totalNeeded}</strong> (Baqi: <strong>${remaining}</strong>)</span>
+     <span class="text-amber-700 font-bold">Weekly Payment</span>
+    </div>
+
+    <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+     <a href="${esc(task.link)}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-900 text-xs font-bold inline-flex items-center gap-1.5">
+      <i class="fa-solid fa-up-right-from-square text-blue-600"></i><span>1. Open Review Link</span>
+     </a>
+     ${actionArea}
+    </div>
+    ${adminControls}
+   </div>`;
+ }).join('');
+
+ document.querySelectorAll('[data-open-submit]').forEach(btn=>{
+  btn.onclick=()=>{
+   const task=allTasks[btn.getAttribute('data-open-submit')];
+   if(!task) return;
+   selectedTask=task;
+   $('modalTaskBadge').textContent=task.type==='chrome'?'Chrome Review':'Play Store Review';
+   $('modalTaskReward').textContent=money(task.price);
+   $('modalTaskDesc').textContent=task.description;
+   $('modalTaskLink').href=task.link;
+   $('submitReviewForm').reset();
+   $('screenshotPreviewWrap').classList.add('hidden');
+   $('submitReviewModal').classList.remove('hidden');
+  };
+ });
+
+ document.querySelectorAll('[data-toggle-task]').forEach(btn=>{
+  btn.onclick=async()=>{
+   const id=btn.getAttribute('data-toggle-task');
+   const t=allTasks[id];
+   if(!t) return;
+   await update(ref(db,`review_tasks/${id}`),{active:t.active===false});
+   toast('Task status update ho gaya.');
+  };
+ });
+
+ document.querySelectorAll('[data-delete-task]').forEach(btn=>{
+  btn.onclick=async()=>{
+   const id=btn.getAttribute('data-delete-task');
+   if(!confirm('Kya aap ye task delete karna chahte hain?')) return;
+   await remove(ref(db,`review_tasks/${id}`));
+   toast('Task delete ho gaya.');
+  };
+ });
+}
+
+/* Modal close buttons */
+$('closeSubmitModal').onclick=()=>$('submitReviewModal').classList.add('hidden');
+$('cancelSubmitModal').onclick=()=>$('submitReviewModal').classList.add('hidden');
+$('closeImageViewer').onclick=()=>$('imageViewerModal').classList.add('hidden');
+
+/* User: Submit Screenshot */
+$('submitReviewForm').onsubmit=async e=>{
+ e.preventDefault();
+ if(!currentUser||!selectedTask){
   toast('Pehle login karein.');
   return;
  }
- const emailVal=$('ronaldoChannelEmail').value.trim();
- const channelUrl=$('ronaldoChannelUrl').value.trim();
- if(!emailVal||!channelUrl){
-  toast('Email aur channel link dono likhna zaroori hai.');
+ const reviewerName=$('reviewerAccountName').value.trim();
+ const file=$('reviewScreenshotInput').files?.[0];
+ if(!reviewerName||!file){
+  toast('Account name aur screenshot dono zaroori hain.');
   return;
  }
 
- const btn=$('ronaldoSubmitBtn');
+ const btn=$('submitReviewBtn');
  btn.disabled=true;
- btn.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i><span>Submitting...</span>';
+ btn.innerHTML='<i class="fa-solid fa-spinner fa-spin mr-1"></i> Submitting...';
 
  try{
-  const subRef=push(ref(db,'admin/ronaldoChannelSubmissions'));
-  const subId=subRef.key;
-  const payload={
-   id:subId,
+  const screenshotData=await compressImageToDataUrl(file,900,0.72);
+  const subRef=push(ref(db,'review_submissions'));
+  await set(subRef,{
+   id:subRef.key,
+   taskId:selectedTask.id,
+   taskType:selectedTask.type,
+   taskTypeLabel:selectedTask.type==='chrome'?'Chrome Review':'Play Store Review',
+   reward:Number(selectedTask.price||6),
    uid:currentUser.uid,
-   userName:currentUserData.name||currentUserData.username||currentUser.displayName||currentUser.email||'Member',
-   userEmail:currentUser.email||'',
-   channelEmail:emailVal,
-   channelUrl,
-   offerName:'Create Ronaldo YouTube Channel',
-   requirements:'200+ subscribers, 15+ original videos, fresh channel',
-   reward:'700',
-   rewardRange:'Rs 700 per approved channel',
-   status:'Pending',
-   timestamp:new Date().toISOString()
-  };
-  await set(subRef,payload);
-  await set(ref(db,`user_ronaldo_submissions/${currentUser.uid}/${subId}`),payload);
-  $('ronaldoChannelForm').reset();
-  hideRonaldoPopupToMini();
-  toast('Channel link admin ko bhej diya gaya. Approval ke baad Rs 700 reward milega.');
+   userName:currentUserData.name||currentUser.displayName||currentUser.email||'Member',
+   reviewerName,
+   screenshot:screenshotData,
+   status:'pending',
+   submittedAt:new Date().toISOString()
+  });
+  $('submitReviewModal').classList.add('hidden');
+  toast('Screenshot submit ho gaya! Admin verify karega aur weekly payment mein add hoga.');
  }catch(err){
   toast('Submit error: '+err.message);
  }finally{
   btn.disabled=false;
-  btn.innerHTML='<i class="fa-solid fa-paper-plane"></i><span>Submit</span>';
+  btn.innerHTML='<i class="fa-solid fa-paper-plane mr-1"></i> Submit Screenshot';
  }
 };
 
-/* Main earning sections */
-$('adsSectionBtn').onclick=()=> $('adsSubsection').classList.toggle('hidden');
-$('closeAdsSection').onclick=()=> $('adsSubsection').classList.add('hidden');
+/* Render User History & Admin Pending Queue */
+function renderSubmissions(){
+ const subs=Object.values(allSubmissions||{}).sort((a,b)=>new Date(b.submittedAt||0)-new Date(a.submittedAt||0));
 
-/* Leaderboard + Winner Listener */
-const REWARDS={1:0,2:0,3:0};
+ if(currentUser){
+  const mine=subs.filter(s=>s.uid===currentUser.uid);
+  $('mySubmissionsList').innerHTML=mine.length===0
+   ?'<p class="text-xs muted">Abhi tak koi review submit nahi kiya gaya.</p>'
+   :mine.map(s=>{
+    const st=String(s.status||'pending').toLowerCase();
+    const cls=st==='approved'
+     ?'bg-emerald-50 text-emerald-700 border-emerald-200'
+     :st==='rejected'
+      ?'bg-red-50 text-red-700 border-red-200'
+      :'bg-amber-50 text-amber-800 border-amber-200';
+    return `
+     <div class="flex items-center justify-between gap-2 border border-gray-200 rounded-xl p-3 text-xs">
+      <div class="min-w-0">
+       <p class="font-bold text-gray-900 truncate">${esc(s.taskTypeLabel||'Review')} • ${money(s.reward)}</p>
+       <p class="text-[11px] muted truncate">Reviewer: ${esc(s.reviewerName||'-')}</p>
+      </div>
+      <span class="px-2.5 py-1 rounded-full border text-[10px] font-bold uppercase shrink-0 ${cls}">${esc(s.status||'pending')}</span>
+     </div>`;
+   }).join('');
+ }
 
-const RANKS=[
- {cls:'rank-1',label:'1st winner',icon:'fa-trophy',color:'text-amber-500'},
- {cls:'rank-2',label:'2nd winner',icon:'fa-medal',color:'text-slate-500'},
- {cls:'rank-3',label:'3rd winner',icon:'fa-medal',color:'text-orange-500'}
-];
+ if(isAdmin){
+  const pending=subs.filter(s=>String(s.status||'pending').toLowerCase()==='pending');
+  $('pendingCountBadge').textContent=`${pending.length} Pending`;
+  $('adminPendingList').innerHTML=pending.length===0
+   ?'<p class="text-xs muted">Abhi koi pending screenshot nahi hai.</p>'
+   :pending.map(s=>`
+    <div class="border border-gray-200 rounded-xl p-3 space-y-2.5 bg-gray-50/60">
+     <div class="flex items-start justify-between gap-2 text-xs">
+      <div>
+       <p class="font-bold text-gray-900">${esc(s.userName)} <span class="muted font-normal">(Reviewer: ${esc(s.reviewerName)})</span></p>
+       <p class="text-[11px] text-blue-700 font-bold">${esc(s.taskTypeLabel)} • Reward: ${money(s.reward)}</p>
+      </div>
+      <button type="button" data-view-img="${esc(s.id)}" class="px-2.5 py-1 rounded-lg bg-white border border-gray-300 text-[11px] font-bold text-gray-800">
+       <i class="fa-solid fa-image mr-1"></i>View Screenshot
+      </button>
+     </div>
+     <div class="flex items-center gap-2">
+      <button type="button" data-approve-sub="${esc(s.id)}" class="flex-1 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+       <i class="fa-solid fa-check mr-1"></i> Approve &amp; Pay ${money(s.reward)}
+      </button>
+      <button type="button" data-reject-sub="${esc(s.id)}" class="px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold">
+       Reject
+      </button>
+     </div>
+    </div>`).join('');
 
-const pkDay=()=>new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Karachi'});
+  document.querySelectorAll('[data-view-img]').forEach(btn=>{
+   btn.onclick=()=>{
+    const s=allSubmissions[btn.getAttribute('data-view-img')];
+    if(!s||!s.screenshot) return;
+    $('viewerModalImg').src=s.screenshot;
+    $('imageViewerModal').classList.remove('hidden');
+   };
+  });
 
-function renderLeaderboard(list){
- $('lbTeaserText').textContent=list[0]
-  ?`#1 ${list[0].name} • ${money(list[0].amount)} — neeche aur cheezein & leaderboard dekhein`
-  :'Neeche dekhein: top 3 winners, aur cheezein aur bottom menu maujood hain';
- $('leaderboard').innerHTML=RANKS.map((r,i)=>{
-  const u=list[i];
-  const isMe=u&&currentUser&&u.uid===currentUser.uid;
-  const name=u?esc(u.name)+(isMe?' (Aap)':''):'Abhi khali';
-  const initial=u?esc(String(u.name).trim().charAt(0).toUpperCase()||'M'):'?';
-  const reward=REWARDS[i+1]>0
-   ?`<span class="inline-block mt-1.5 px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">Reward ${money(REWARDS[i+1])}</span>`
-   :'';
-  return `
-   <div class="rank ${r.cls}" tabindex="0">
-    <i class="fa-solid ${r.icon} ${r.color} text-lg"></i>
-    <p class="text-[10px] font-bold text-gray-600 mt-0.5">${r.label}</p>
-    <span class="w-10 h-10 rounded-full btn flex items-center justify-center font-bold text-sm mx-auto my-2 ${u?'':'opacity-40'}">${initial}</span>
-    <p class="text-xs font-bold text-gray-900 truncate px-1">${name}</p>
-    <p class="text-[11px] font-bold text-emerald-700 mt-0.5">${u?money(u.amount):'-'}</p>
-    ${reward}
-   </div>`;
- }).join('');
+  document.querySelectorAll('[data-approve-sub]').forEach(btn=>{
+   btn.onclick=async()=>{
+    const id=btn.getAttribute('data-approve-sub');
+    const s=allSubmissions[id];
+    if(!s||s.status==='approved') return;
+    btn.disabled=true;
+    try{
+     await runTransaction(ref(db,`users/${s.uid}/balance`),cur=>Number(cur||0)+Number(s.reward||0));
+     await update(ref(db,`review_submissions/${id}`),{
+      status:'approved',
+      reviewedAt:new Date().toISOString(),
+      reviewedBy:currentUser.uid
+     });
+     toast(`Approved! ${money(s.reward)} user ke balance mein add ho gaye.`);
+    }catch(err){
+     toast('Approve error: '+err.message);
+     btn.disabled=false;
+    }
+   };
+  });
+
+  document.querySelectorAll('[data-reject-sub]').forEach(btn=>{
+   btn.onclick=async()=>{
+    const id=btn.getAttribute('data-reject-sub');
+    await update(ref(db,`review_submissions/${id}`),{
+     status:'rejected',
+     reviewedAt:new Date().toISOString(),
+     reviewedBy:currentUser.uid
+    });
+    toast('Submission reject kar di gayi.');
+   };
+  });
+ }
 }
 
-let lbUnsub=null;
-let winnerUnsub=null;
-let lbDay='';
-
-function watchLeaderboard(){
- const day=pkDay();
- if(day===lbDay) return;
- lbDay=day;
- if(lbUnsub) lbUnsub();
- if(winnerUnsub) winnerUnsub();
- $('lbDate').textContent=day;
- renderLeaderboard([]);
-
- lbUnsub=onValue(
-  query(ref(db,`daily_earnings/${day}`),orderByChild('amount'),limitToLast(3)),
-  snap=>{
-   const list=[];
-   snap.forEach(c=>{
-    const v=c.val()||{};
-    list.push({uid:c.key,name:v.name||'Member',amount:Number(v.amount||0)});
-   });
-   list.sort((a,b)=>b.amount-a.amount);
-   renderLeaderboard(list.filter(x=>x.amount>0));
-  },
-  err=>toast('Leaderboard error: '+err.message)
- );
-
- winnerUnsub=onValue(
-  ref(db,`leaderboard_winner/${day}`),
-  snap=>{
-   if(!snap.exists()) return;
-   const w=snap.val()||{};
-   const token=`${day}_${w.announcedAt||w.name||''}_${w.prize||''}_${w.amount||0}`;
-   if(token===lastWinnerAnnouncedAt) return;
-   lastWinnerAnnouncedAt=token;
-   const uidKey=currentUser?currentUser.uid:'guest';
-   try{
-    if(localStorage.getItem(seenWinnerKey(uidKey,token))==='1') return;
-    localStorage.setItem(seenWinnerKey(uidKey,token),'1');
-   }catch(_){}
-   showWinnerPopup(w);
-  },
-  ()=>{}
- );
-}
-
-$('howOpen').onclick=()=>{
- toast('Welcome to your Sabii dashboard. Use the buttons below to open services.');
-};
-
-new IntersectionObserver(([e])=>$('lbFab').classList.toggle('hidden',e.isIntersecting),{threshold:.25}).observe($('leaderboardSection'));
-renderLeaderboard([]);
-
-$('leaderboardAdminForm').onsubmit=async(e)=>{
- e.preventDefault();
- if(!currentUser || !ADMIN_UIDS.includes(currentUser.uid)){
-  toast('Admin access nahi hai.');
-  return;
- }
- const uid=$('adminUserUid').value.trim();
- const name=$('adminUserName').value.trim();
- const prize=$('adminWinnerPrize').value.trim()||'Special Leaderboard Prize';
- const amount=Number($('adminUserAmount').value);
- if(!uid||!name||!Number.isFinite(amount)||amount<=0){
-  toast('Valid UID, name aur amount likhein.');
-  return;
- }
- try{
-  const day=pkDay();
-  const announcedAt=new Date().toISOString();
-  await runTransaction(ref(db,`users/${uid}/balance`),current=>Number(current||0)+amount);
-  await set(ref(db,`daily_earnings/${day}/${uid}`),{
-   uid,name,prize,amount,updatedAt:announcedAt,source:'admin'
-  });
-  await set(ref(db,`leaderboard_winner/${day}`),{
-   uid,name,prize,amount,announcedAt,source:'admin'
-  });
-  toast('Leaderboard aur winner popup update ho gaya.');
-  $('leaderboardAdminForm').reset();
- }catch(err){
-  toast('Admin update error: '+err.message);
- }
-};
-
+/* Auth & Realtime Listeners */
 onAuthStateChanged(auth,user=>{
  if(!user){
-  $('userName').textContent='Login required';
   location.href='index.html';
   return;
  }
-
  currentUser=user;
- $('userName').textContent=user.displayName||user.email||'Member';
-
- showAccountNoticeIfNeeded(user.uid,false);
- onValue(ref(db,`account_notice_seen/${user.uid}/${ACCOUNT_NOTICE_ID}`),snap=>{
-  showAccountNoticeIfNeeded(user.uid,snap.exists());
- },()=>{
-  showAccountNoticeIfNeeded(user.uid,hasSeenAccountNoticeLocal(user.uid));
- });
-
- let wPrimary={};
- let wSecondary={};
- const syncWithdraws=()=>{
-  evaluateRejectedWithdrawPopup(user.uid,{...wPrimary,...wSecondary});
- };
- onValue(ref(db,`withdrawals/${user.uid}`),snap=>{
-  wPrimary=snap.exists()?(snap.val()||{}):{};
-  syncWithdraws();
- },()=>{});
- onValue(ref(db,`user_withdrawals/${user.uid}`),snap=>{
-  wSecondary=snap.exists()?(snap.val()||{}):{};
-  syncWithdraws();
- },()=>{});
-
- const pk=getPKParts();
- onValue(ref(db,`jumma_popup_seen/${user.uid}/${pk.date}`),snap=>{
-  if(snap.exists()){
-   try{localStorage.setItem(JUMMA_STORAGE_KEY,pk.date);}catch(_){}
-  }
-  syncJummaPopupVisibility();
- });
-
- onValue(ref(db,`users/${user.uid}`),snapshot=>{
-  const data=snapshot.val()||{};
-  currentUserData=data;
-  $('wallet').textContent=money(data.balance||0);
-  if(data.name){
-   $('userName').textContent=data.name;
-  }
- },error=>toast('Wallet error: '+error.message));
-
- watchLeaderboard();
- setInterval(watchLeaderboard,60000);
-});
-
-$('logout').onclick=async()=>{
- try{
-  await signOut(auth);
-  location.href='index.html';
- }catch(error){
-  toast(error.message||'Logout failed');
+ isAdmin=ADMIN_UIDS.includes(user.uid);
+ if(isAdmin){
+  $('adminReviewPanel').classList.remove('hidden');
  }
-};
 
-</script>
+ onValue(ref(db,`users/${user.uid}`),snap=>{
+  currentUserData=snap.val()||{};
+  $('wallet').textContent=money(currentUserData.balance||0);
+ });
 
-<script id="aclib" type="text/javascript" src="//acscdn.com/script/aclib.js"></script>
-<script type="text/javascript">
-aclib.runAutoTag({
- zoneId: 'afrof4bjfb',
+ onValue(ref(db,'review_tasks'),snap=>{
+  allTasks=snap.exists()?(snap.val()||{}):{};
+  renderTasks();
+ },err=>toast('Tasks load error: '+err.message));
+
+ onValue(ref(db,'review_submissions'),snap=>{
+  allSubmissions=snap.exists()?(snap.val()||{}):{};
+  renderTasks();
+  renderSubmissions();
+ },err=>toast('Submissions load error: '+err.message));
 });
 </script>
 
