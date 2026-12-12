@@ -47,7 +47,6 @@ body{margin:0;padding-bottom:110px;font-family:Inter,Arial,sans-serif;background
 #ronaldoMiniBtn{width:100%;max-width:420px}
 .lb-wrap{background:#ffffff;border:1px solid #e5e7eb;border-radius:20px;box-shadow:0 6px 20px rgba(15,23,42,.05)}
 .teaser{background:#f8fafc;border:1px solid #e5e7eb;border-radius:16px;box-shadow:0 2px 10px rgba(15,23,42,.04)}
-.teaser:hover{background:#f1f5f9}
 .trophy-anim{animation:trophyBounce 2.2s ease-in-out infinite}
 @keyframes trophyBounce{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(-8deg)}}
 .lb-fab{animation:chatPulse 2.2s infinite}
@@ -92,7 +91,6 @@ main{padding:12px!important}
 
 <main class="max-w-6xl mx-auto p-4 space-y-4">
 
- <!-- Wallet Card -->
  <div class="wallet-card p-4 sm:p-5 flex justify-between items-center">
   <div>
    <p class="text-xs text-gray-500 font-medium">Available balance</p>
@@ -103,7 +101,16 @@ main{padding:12px!important}
   </span>
  </div>
 
- <!-- Leaderboard Upar Shift Kiya Gaya -->
+ <a href="#leaderboardSection" id="lbTeaser" class="teaser flex items-center gap-3 px-4 py-3">
+  <i class="fa-solid fa-trophy trophy-anim text-xl text-amber-500"></i>
+  <span class="flex-1 min-w-0">
+   <b class="block text-xs text-gray-900">Aaj ka leaderboard</b>
+   <span id="lbTeaserText" class="block text-[11px] muted truncate">Neeche dekhein: top 3 winners, aur cheezein aur bottom menu maujood hain</span>
+  </span>
+  <i class="fa-solid fa-angles-down text-blue-600"></i>
+ </a>
+
+ <!-- Leaderboard Upar -->
  <section id="leaderboardSection" class="lb-wrap p-4 space-y-3">
   <div class="flex items-center justify-between gap-2">
    <div>
@@ -112,32 +119,24 @@ main{padding:12px!important}
     </h2>
     <p class="text-[11px] muted">Aaj ki approved earning ke mutabiq top 3 members</p>
    </div>
-   <div class="flex items-center gap-2 shrink-0">
-    <button type="button" id="openLatestWinnerBtn" class="px-2.5 py-1 rounded-full bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 text-[10px] font-bold flex items-center gap-1">
-     <i class="fa-solid fa-award"></i><span>Winner</span>
-    </button>
-    <span class="flex items-center gap-1.5 text-[11px] font-bold text-emerald-700">
-     <span class="live-dot"></span> Live
-    </span>
-   </div>
+   <span class="flex items-center gap-1.5 text-[11px] font-bold text-emerald-700 shrink-0">
+    <span class="live-dot"></span> Live
+   </span>
   </div>
   <div id="leaderboard" class="grid grid-cols-3 gap-2.5"></div>
   <p class="text-[11px] muted text-center">Date: <span id="lbDate">-</span> • Har roz raat 12 baje naye winners shuru hote hain</p>
  </section>
 
- <!-- 4 Earning Buttons Line-by-Line (Ek Ke Neeche Ek) -->
+ <!-- 4 Earning Buttons Line-by-Line -->
  <section class="space-y-3">
   <div class="flex items-center justify-between gap-2">
    <h2 class="text-sm font-bold text-gray-900">Start earning</h2>
    <span class="text-[10px] font-bold text-blue-700">Choose a section</span>
   </div>
-
   <div class="grid grid-cols-1 gap-2.5">
    <button type="button" id="adsSectionBtn" class="action w-full">
     <span class="flex items-center gap-3 min-w-0">
-     <span class="w-10 h-10 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center text-lg shrink-0">
-      <i class="fa-solid fa-rectangle-ad"></i>
-     </span>
+     <span class="w-10 h-10 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center text-lg shrink-0"><i class="fa-solid fa-rectangle-ad"></i></span>
      <span class="truncate">
       <span class="block text-xs font-bold text-gray-900">Ads</span>
       <span class="block text-[10px] muted">Click, Golden, VIP &amp; Islamic Ads</span>
@@ -145,12 +144,9 @@ main{padding:12px!important}
     </span>
     <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full shrink-0">Rs 200 Daily</span>
    </button>
-
    <a href="task.html" class="action w-full">
     <span class="flex items-center gap-3 min-w-0">
-     <span class="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center text-lg shrink-0">
-      <i class="fa-solid fa-list-check"></i>
-     </span>
+     <span class="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center text-lg shrink-0"><i class="fa-solid fa-list-check"></i></span>
      <span class="truncate">
       <span class="block text-xs font-bold text-gray-900">Task</span>
       <span class="block text-[10px] muted">Complete daily simple tasks</span>
@@ -158,12 +154,9 @@ main{padding:12px!important}
     </span>
     <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full shrink-0">Rs 100 Daily</span>
    </a>
-
    <a href="free-promotion.html" class="action w-full">
     <span class="flex items-center gap-3 min-w-0">
-     <span class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center text-lg shrink-0">
-      <i class="fa-solid fa-bullhorn"></i>
-     </span>
+     <span class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center text-lg shrink-0"><i class="fa-solid fa-bullhorn"></i></span>
      <span class="truncate">
       <span class="block text-xs font-bold text-gray-900">Free Promotion</span>
       <span class="block text-[10px] muted">Social promotion free section</span>
@@ -171,12 +164,9 @@ main{padding:12px!important}
     </span>
     <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full shrink-0">Social Promotion Free</span>
    </a>
-
    <a href="review.html" class="action w-full">
     <span class="flex items-center gap-3 min-w-0">
-     <span class="w-10 h-10 rounded-xl bg-purple-50 text-purple-700 flex items-center justify-center text-lg shrink-0">
-      <i class="fa-solid fa-star"></i>
-     </span>
+     <span class="w-10 h-10 rounded-xl bg-purple-50 text-purple-700 flex items-center justify-center text-lg shrink-0"><i class="fa-solid fa-star"></i></span>
      <span class="truncate">
       <span class="block text-xs font-bold text-gray-900">Review Work</span>
       <span class="block text-[10px] muted">Submit daily approved reviews</span>
@@ -185,13 +175,10 @@ main{padding:12px!important}
     <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full shrink-0">Rs 300 Daily</span>
    </a>
   </div>
-
   <div id="adsSubsection" class="hidden card p-3 space-y-2">
    <div class="flex items-center justify-between">
     <h3 class="font-bold text-sm text-gray-900">Ads Center</h3>
-    <button type="button" id="closeAdsSection" class="text-gray-500 hover:text-gray-800" aria-label="Close ads">
-     <i class="fa-solid fa-xmark"></i>
-    </button>
+    <button type="button" id="closeAdsSection" class="text-gray-500 hover:text-gray-800" aria-label="Close ads"><i class="fa-solid fa-xmark"></i></button>
    </div>
    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
     <a href="click-ads.html" class="action rounded-xl bg-sky-50/70 text-sky-900 border-sky-200">
@@ -212,26 +199,24 @@ main{padding:12px!important}
     </a>
    </div>
   </div>
-
   <p class="text-[11px] muted text-center">Displayed daily amounts are targets, not guaranteed earnings. Approved work and platform rules apply.</p>
  </section>
 
  <!-- Sirf Neeche Wala Ronaldo Button -->
- <button type="button" id="ronaldoMiniBtn" class="ronaldo-mini mx-auto my-3 px-5 py-3 rounded-full text-xs font-bold flex items-center justify-center gap-2" aria-label="Open Ronaldo channel offer">
-  <i class="fa-brands fa-youtube text-red-500 text-base"></i>
-  <span>Ronaldo Channel • Rs 700 per channel</span>
+ <button type="button" id="ronaldoMiniBtn" class="ronaldo-mini mx-auto my-4 px-5 py-3 rounded-full text-xs font-bold flex items-center justify-center gap-2" aria-label="Open Ronaldo channel offer">
+  <i class="fa-brands fa-youtube text-red-500 text-base"></i><span>Ronaldo Channel • Rs 700 per channel</span>
  </button>
 
- <!-- Admin Leaderboard + Winner Popup Trigger -->
+ <!-- Admin Leaderboard + Winner Popup -->
  <section id="leaderboardAdmin" class="hidden card p-4 space-y-3 mb-4">
   <div>
-   <h3 class="font-bold text-sm text-gray-900">Admin: Add daily leaderboard earning &amp; announce winner</h3>
-   <p class="text-[11px] muted">Enter user UID, winner name, prize, and approved amount.</p>
+   <h3 class="font-bold text-sm text-gray-900">Admin: Add daily leaderboard earning &amp; winner</h3>
+   <p class="text-[11px] muted">Enter user Firebase UID, winner name, prize, and approved amount.</p>
   </div>
   <form id="leaderboardAdminForm" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
    <input id="adminUserUid" required placeholder="User Firebase UID" class="border border-gray-300 rounded-xl px-3 py-2 text-xs bg-white text-gray-900">
-   <input id="adminUserName" required placeholder="Winner / User name" class="border border-gray-300 rounded-xl px-3 py-2 text-xs bg-white text-gray-900">
-   <input id="adminWinnerPrize" placeholder="Winner Prize (e.g. Rs 500 Bonus / Gold Badge)" class="border border-gray-300 rounded-xl px-3 py-2 text-xs bg-white text-gray-900">
+   <input id="adminUserName" required placeholder="Winner name" class="border border-gray-300 rounded-xl px-3 py-2 text-xs bg-white text-gray-900">
+   <input id="adminWinnerPrize" placeholder="Winner prize (e.g. Rs 500 Bonus)" class="border border-gray-300 rounded-xl px-3 py-2 text-xs bg-white text-gray-900">
    <input id="adminUserAmount" required type="number" min="0.01" step="0.01" placeholder="Amount (Rs)" class="border border-gray-300 rounded-xl px-3 py-2 text-xs bg-white text-gray-900">
    <button class="btn rounded-xl px-4 py-2.5 text-xs font-bold sm:col-span-2" type="submit">Add / Update Leaderboard &amp; Show Winner Popup</button>
   </form>
@@ -239,8 +224,8 @@ main{padding:12px!important}
  </section>
 </main>
 
-<!-- Admin Winner Announcement Popup -->
-<div id="winnerAnnouncementPopup" class="hidden fixed inset-0 z-[75] bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+<!-- Winner Popup -->
+<div id="winnerPopup" class="hidden fixed inset-0 z-[75] bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
  <div class="winner-popup-card w-full max-w-md p-5 space-y-4 relative">
   <div class="flex items-start justify-between gap-2 border-b border-gray-200 pb-3">
    <div class="flex items-center gap-2.5">
@@ -256,8 +241,7 @@ main{padding:12px!important}
     <i class="fa-solid fa-xmark text-sm"></i>
    </button>
   </div>
-
-  <div class="rounded-2xl bg-gray-50 border border-gray-200 p-4 space-y-2.5 text-xs">
+  <div class="rounded-2xl bg-gray-50 border border-gray-200 p-4 space-y-2 text-xs">
    <div class="flex items-center justify-between gap-2">
     <span class="muted font-medium">Winner Name</span>
     <strong id="winnerPopupName" class="text-sm font-bold text-gray-900">-</strong>
@@ -267,18 +251,16 @@ main{padding:12px!important}
     <span id="winnerPopupPrize" class="font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">-</span>
    </div>
    <div class="flex items-center justify-between gap-2">
-    <span class="muted font-medium">Leaderboard Amount</span>
+    <span class="muted font-medium">Earning Amount</span>
     <strong id="winnerPopupAmount" class="text-sm font-bold text-blue-700">Rs 0.00</strong>
    </div>
   </div>
-
   <button type="button" id="ackWinnerPopupBtn" class="w-full py-2.5 px-4 rounded-xl btn text-xs font-bold">
    Shukriya, Theek Hai
   </button>
  </div>
 </div>
 
-<!-- Account Notice Popup -->
 <div id="accountNoticePopup" class="hidden fixed inset-0 z-[65] bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
  <div class="notice-popup-card w-full max-w-md p-4 sm:p-5 space-y-3.5 relative">
   <div class="flex items-start justify-between gap-2 border-b border-gray-200 pb-2.5">
@@ -303,7 +285,6 @@ main{padding:12px!important}
  </div>
 </div>
 
-<!-- Rejected Withdraw Popup -->
 <div id="rejectedWithdrawPopup" class="hidden fixed inset-0 z-[70] bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
  <div class="reject-popup-card w-full max-w-md p-4 sm:p-5 space-y-3.5 relative">
   <div class="flex items-start justify-between gap-2 border-b border-gray-200 pb-2.5">
@@ -330,7 +311,6 @@ main{padding:12px!important}
  </div>
 </div>
 
-<!-- Jumma Popup -->
 <div id="jummaPopup" class="hidden fixed inset-0 z-[60] bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
  <div class="jumma-popup-card w-full max-w-md p-4 sm:p-5 space-y-3.5 relative">
   <div class="flex items-start justify-between gap-2 border-b border-gray-200 pb-2.5">
@@ -356,7 +336,6 @@ main{padding:12px!important}
  </div>
 </div>
 
-<!-- Ronaldo Channel Popup -->
 <div id="ronaldoPopup" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
  <div class="ronaldo-popup-card w-full max-w-md p-4 sm:p-5 space-y-3.5 relative">
   <div class="flex items-start justify-between gap-2 border-b border-gray-200 pb-2.5">
@@ -389,93 +368,561 @@ main{padding:12px!important}
    <p class="text-[10px] text-gray-500">Password share na karein. Admin public channel details verify karega.</p>
    <div class="flex items-center gap-2 pt-1">
     <button type="button" id="cancelRonaldoPopup" class="px-3.5 py-2.5 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-bold">Cancel</button>
-    <button type="submit" class="flex-1 py-2.5 px-4 rounded-xl btn text-xs font-bold">Submit Channel</button>
+    <button type="submit" id="ronaldoSubmitBtn" class="flex-1 py-2.5 px-4 rounded-xl btn text-xs font-bold flex items-center justify-center gap-1.5">
+     <i class="fa-solid fa-paper-plane"></i><span>Submit</span>
+    </button>
    </div>
   </form>
  </div>
 </div>
 
-<script>
-(function () {
-  const WINNER_STORAGE_KEY = 'sabii_latest_leaderboard_winner';
-  const winnerPopup = document.getElementById('winnerAnnouncementPopup');
-  const winnerNameEl = document.getElementById('winnerPopupName');
-  const winnerPrizeEl = document.getElementById('winnerPopupPrize');
-  const winnerAmountEl = document.getElementById('winnerPopupAmount');
-  const adminForm = document.getElementById('leaderboardAdminForm');
-  const openLatestWinnerBtn = document.getElementById('openLatestWinnerBtn');
+<a href="#leaderboardSection" id="lbFab" class="lb-fab fixed bottom-20 left-4 z-40 px-3.5 py-3 rounded-full bg-white text-gray-900 border border-gray-200 flex items-center gap-2 shadow-lg" aria-label="Open leaderboard">
+ <i class="fa-solid fa-trophy text-amber-500"></i><span class="text-[11px] font-bold">Leaderboard</span>
+</a>
 
-  function showWinnerPopup(winner) {
-    if (!winner || !winner.name) return;
-    winnerNameEl.textContent = winner.name;
-    winnerPrizeEl.textContent = winner.prize || 'Special Leaderboard Reward';
-    winnerAmountEl.textContent = 'Rs ' + Number(winner.amount || 0).toFixed(2);
-    winnerPopup.classList.remove('hidden');
+<nav class="fixed bottom-0 inset-x-0 z-40 bg-white border-t border-gray-200">
+ <div class="max-w-6xl mx-auto grid grid-cols-5 gap-1 p-2 text-center">
+  <a href="payment.html" class="nav-item text-emerald-700"><i class="fa-solid fa-credit-card"></i>Payment</a>
+  <a href="gmail-selling.html" class="nav-item text-sky-700"><i class="fa-solid fa-envelope"></i>Gmail Rs 40</a>
+  <a href="referral.html" class="nav-item text-orange-700"><i class="fa-solid fa-users"></i>Referral</a>
+  <a href="help-centre.html" class="nav-item text-rose-700"><i class="fa-solid fa-headset"></i>Help</a>
+  <a href="task.html" class="nav-item text-blue-700 bg-blue-50"><i class="fa-solid fa-list-check"></i>Tasks Rs 1</a>
+ </div>
+</nav>
+
+<div id="toast" class="hidden fixed top-20 right-4 z-[90] bg-gray-900 text-white p-3 rounded-xl text-xs max-w-xs"></div>
+
+<script type="module">
+
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js';
+
+import {
+ getAuth,
+ onAuthStateChanged,
+ signOut
+} from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js';
+
+import {
+ getDatabase,
+ ref,
+ runTransaction,
+ onValue,
+ set,
+ push,
+ query,
+ orderByChild,
+ limitToLast
+} from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js';
+
+const firebaseConfig={
+ apiKey:'AIzaSyC0ufsDkglGIXuU8Tj3wg4-yexoI6oxBm4',
+ authDomain:'sabi-3ea84.firebaseapp.com',
+ databaseURL:'https://sabi-3ea84-default-rtdb.firebaseio.com',
+ projectId:'sabi-3ea84',
+ storageBucket:'sabi-3ea84.firebasestorage.app',
+ messagingSenderId:'124632688151',
+ appId:'1:124632688151:web:b4804b0cc7f301d30d9e52'
+};
+
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getDatabase(app);
+
+const $=id=>document.getElementById(id);
+
+const money=n=>'Rs '+Number(n||0).toLocaleString('en-PK',{
+ minimumFractionDigits:2,
+ maximumFractionDigits:2
+});
+
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({
+ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+}[c]));
+
+function toast(message){
+ const el=$('toast');
+ el.textContent=message;
+ el.classList.remove('hidden');
+ clearTimeout(window._toastTimer);
+ window._toastTimer=setTimeout(()=>{
+  el.classList.add('hidden');
+ },3800);
+}
+
+let currentUser=null;
+let currentUserData={};
+
+// یہاں اپنے اصل Firebase Auth UID لکھیں
+const ADMIN_UIDS=['REPLACE_WITH_ADMIN_UID'];
+
+/* Winner Popup */
+let lastWinnerAnnouncedAt='';
+
+function seenWinnerKey(uid, token){
+ return `sabii_seen_winner_${uid||'guest'}_${token}`;
+}
+
+function showWinnerPopup(winner){
+ if(!winner || !winner.name) return;
+ $('winnerPopupName').textContent=winner.name;
+ $('winnerPopupPrize').textContent=winner.prize || 'Special Leaderboard Prize';
+ $('winnerPopupAmount').textContent=money(winner.amount || 0);
+ $('winnerPopup').classList.remove('hidden');
+}
+
+function hideWinnerPopup(){
+ $('winnerPopup').classList.add('hidden');
+}
+
+$('closeWinnerPopup').onclick=hideWinnerPopup;
+$('ackWinnerPopupBtn').onclick=hideWinnerPopup;
+
+/* Account notice popup */
+const ACCOUNT_NOTICE_ID='account_transfer_delay_24_48h_v1';
+
+function noticeStorageKey(uid){
+ return `sabii_seen_${ACCOUNT_NOTICE_ID}_${uid}`;
+}
+
+function hasSeenAccountNoticeLocal(uid){
+ if(!uid) return true;
+ try{
+  return localStorage.getItem(noticeStorageKey(uid))==='1';
+ }catch(_){
+  return false;
+ }
+}
+
+function markAccountNoticeSeen(uid){
+ if(!uid) return;
+ try{
+  localStorage.setItem(noticeStorageKey(uid),'1');
+ }catch(_){}
+ $('accountNoticePopup').classList.add('hidden');
+ set(ref(db,`account_notice_seen/${uid}/${ACCOUNT_NOTICE_ID}`),{
+  seen:true,
+  seenAt:new Date().toISOString()
+ }).catch(()=>{});
+}
+
+function showAccountNoticeIfNeeded(uid, seenInDb){
+ if(!uid) return;
+ if(seenInDb || hasSeenAccountNoticeLocal(uid)){
+  if(seenInDb){
+   try{localStorage.setItem(noticeStorageKey(uid),'1');}catch(_){}
   }
+  $('accountNoticePopup').classList.add('hidden');
+  return;
+ }
+ $('accountNoticePopup').classList.remove('hidden');
+}
 
-  function hideWinnerPopup() {
-    winnerPopup.classList.add('hidden');
+$('closeAccountNoticePopup').onclick=()=>{
+ if(currentUser) markAccountNoticeSeen(currentUser.uid);
+ else $('accountNoticePopup').classList.add('hidden');
+};
+
+$('ackAccountNoticeBtn').onclick=()=>{
+ if(currentUser) markAccountNoticeSeen(currentUser.uid);
+ else $('accountNoticePopup').classList.add('hidden');
+};
+
+/* Rejected withdraw popup */
+let latestRejectedWithdrawId='';
+
+function dismissedRejectKey(uid){
+ return `sabii_dismissed_reject_${uid}`;
+}
+
+function getDismissedRejectId(uid){
+ if(!uid) return '';
+ try{
+  return localStorage.getItem(dismissedRejectKey(uid))||'';
+ }catch(_){
+  return '';
+ }
+}
+
+function evaluateRejectedWithdrawPopup(uid, rawObj){
+ if(!uid){
+  $('rejectedWithdrawPopup').classList.add('hidden');
+  return;
+ }
+ const entries=Object.entries(rawObj||{})
+  .filter(([,v])=>v&&typeof v==='object'&&String(v.status||'').toLowerCase()==='rejected')
+  .map(([id,v])=>({id:v.id||id,_key:id,...v}))
+  .sort((a,b)=>(new Date(b.reviewedAt||b.updatedAt||b.timestamp||b.createdAt||0).getTime())-(new Date(a.reviewedAt||a.updatedAt||a.timestamp||a.createdAt||0).getTime()));
+
+ if(entries.length===0){
+  latestRejectedWithdrawId='';
+  $('rejectedWithdrawPopup').classList.add('hidden');
+  return;
+ }
+
+ const latest=entries[0];
+ const rejectSig=`${latest._key}_${latest.reviewedAt||latest.updatedAt||latest.timestamp||''}`;
+ latestRejectedWithdrawId=rejectSig;
+
+ if(getDismissedRejectId(uid)===rejectSig){
+  $('rejectedWithdrawPopup').classList.add('hidden');
+  return;
+ }
+
+ const amtText=latest.amount?`Amount: ${money(latest.amount)}. `:'';
+ $('rejectedWithdrawDetail').textContent=`${amtText}Jes use ka withdraw reject how's ha wo dobara lagai`;
+ $('rejectedWithdrawPopup').classList.remove('hidden');
+}
+
+function dismissRejectedWithdrawPopup(){
+ if(currentUser&&latestRejectedWithdrawId){
+  try{
+   localStorage.setItem(dismissedRejectKey(currentUser.uid),latestRejectedWithdrawId);
+  }catch(_){}
+ }
+ $('rejectedWithdrawPopup').classList.add('hidden');
+}
+
+$('closeRejectedWithdrawPopup').onclick=dismissRejectedWithdrawPopup;
+$('dismissRejectedWithdrawBtn').onclick=dismissRejectedWithdrawPopup;
+$('reapplyWithdrawBtn').addEventListener('click',()=>{
+ dismissRejectedWithdrawPopup();
+});
+
+/* Jumma popup */
+const JUMMA_REEL_ID='jumma_dua_DQMstrIAuSX';
+const JUMMA_STORAGE_KEY=`sabii_seen_${JUMMA_REEL_ID}`;
+
+function getPKParts(){
+ const fmt=new Intl.DateTimeFormat('en-CA',{
+  timeZone:'Asia/Karachi',
+  year:'numeric',
+  month:'2-digit',
+  day:'2-digit',
+  hour:'2-digit',
+  minute:'2-digit',
+  hour12:false
+ });
+ const parts={};
+ for(const p of fmt.formatToParts(new Date())){
+  if(p.type!=='literal') parts[p.type]=p.value;
+ }
+ return {
+  date:`${parts.year}-${parts.month}-${parts.day}`,
+  hour:Number(parts.hour||0),
+  minute:Number(parts.minute||0)
+ };
+}
+
+function isJummaActiveToday(){
+ const pk=getPKParts();
+ return pk.date==='2026-12-04';
+}
+
+function hasSeenJummaToday(){
+ const pk=getPKParts();
+ try{
+  return localStorage.getItem(JUMMA_STORAGE_KEY)===pk.date;
+ }catch(_){
+  return false;
+ }
+}
+
+function markJummaSeenToday(){
+ const pk=getPKParts();
+ try{
+  localStorage.setItem(JUMMA_STORAGE_KEY,pk.date);
+ }catch(_){}
+ if(currentUser){
+  set(ref(db,`jumma_popup_seen/${currentUser.uid}/${pk.date}`),{
+   reelId:JUMMA_REEL_ID,
+   watchedAt:new Date().toISOString()
+  }).catch(()=>{});
+ }
+}
+
+function closeJummaPopup(){
+ $('jummaPopup').classList.add('hidden');
+}
+
+function syncJummaPopupVisibility(){
+ if(!isJummaActiveToday() || hasSeenJummaToday()){
+  closeJummaPopup();
+  return;
+ }
+ $('jummaPopup').classList.remove('hidden');
+}
+
+$('closeJummaPopup').onclick=()=>{
+ markJummaSeenToday();
+ closeJummaPopup();
+};
+
+$('cancelJummaPopup').onclick=()=>{
+ markJummaSeenToday();
+ closeJummaPopup();
+};
+
+$('jummaVideoLink').addEventListener('click',()=>{
+ markJummaSeenToday();
+ setTimeout(closeJummaPopup,150);
+});
+
+syncJummaPopupVisibility();
+setInterval(syncJummaPopupVisibility,30000);
+
+/* Ronaldo YouTube channel popup */
+function hideRonaldoPopupToMini(){
+ $('ronaldoPopup').classList.add('hidden');
+ $('ronaldoMiniBtn').classList.remove('hidden');
+}
+
+function showRonaldoPopup(){
+ $('ronaldoMiniBtn').classList.add('hidden');
+ $('ronaldoPopup').classList.remove('hidden');
+}
+
+$('closeRonaldoPopup').onclick=hideRonaldoPopupToMini;
+$('cancelRonaldoPopup').onclick=hideRonaldoPopupToMini;
+$('ronaldoMiniBtn').onclick=showRonaldoPopup;
+
+$('ronaldoChannelForm').onsubmit=async(e)=>{
+ e.preventDefault();
+ if(!currentUser){
+  toast('Pehle login karein.');
+  return;
+ }
+ const emailVal=$('ronaldoChannelEmail').value.trim();
+ const channelUrl=$('ronaldoChannelUrl').value.trim();
+ if(!emailVal||!channelUrl){
+  toast('Email aur channel link dono likhna zaroori hai.');
+  return;
+ }
+
+ const btn=$('ronaldoSubmitBtn');
+ btn.disabled=true;
+ btn.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i><span>Submitting...</span>';
+
+ try{
+  const subRef=push(ref(db,'admin/ronaldoChannelSubmissions'));
+  const subId=subRef.key;
+  const payload={
+   id:subId,
+   uid:currentUser.uid,
+   userName:currentUserData.name||currentUserData.username||currentUser.displayName||currentUser.email||'Member',
+   userEmail:currentUser.email||'',
+   channelEmail:emailVal,
+   channelUrl,
+   offerName:'Create Ronaldo YouTube Channel',
+   requirements:'200+ subscribers, 15+ original videos, fresh channel',
+   reward:'700',
+   rewardRange:'Rs 700 per approved channel',
+   status:'Pending',
+   timestamp:new Date().toISOString()
+  };
+  await set(subRef,payload);
+  await set(ref(db,`user_ronaldo_submissions/${currentUser.uid}/${subId}`),payload);
+  $('ronaldoChannelForm').reset();
+  hideRonaldoPopupToMini();
+  toast('Channel link admin ko bhej diya gaya. Approval ke baad Rs 700 reward milega.');
+ }catch(err){
+  toast('Submit error: '+err.message);
+ }finally{
+  btn.disabled=false;
+  btn.innerHTML='<i class="fa-solid fa-paper-plane"></i><span>Submit</span>';
+ }
+};
+
+/* Main earning sections */
+$('adsSectionBtn').onclick=()=> $('adsSubsection').classList.toggle('hidden');
+$('closeAdsSection').onclick=()=> $('adsSubsection').classList.add('hidden');
+
+/* Leaderboard + Winner Listener */
+const REWARDS={1:0,2:0,3:0};
+
+const RANKS=[
+ {cls:'rank-1',label:'1st winner',icon:'fa-trophy',color:'text-amber-500'},
+ {cls:'rank-2',label:'2nd winner',icon:'fa-medal',color:'text-slate-500'},
+ {cls:'rank-3',label:'3rd winner',icon:'fa-medal',color:'text-orange-500'}
+];
+
+const pkDay=()=>new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Karachi'});
+
+function renderLeaderboard(list){
+ $('lbTeaserText').textContent=list[0]
+  ?`#1 ${list[0].name} • ${money(list[0].amount)} — neeche aur cheezein & leaderboard dekhein`
+  :'Neeche dekhein: top 3 winners, aur cheezein aur bottom menu maujood hain';
+ $('leaderboard').innerHTML=RANKS.map((r,i)=>{
+  const u=list[i];
+  const isMe=u&&currentUser&&u.uid===currentUser.uid;
+  const name=u?esc(u.name)+(isMe?' (Aap)':''):'Abhi khali';
+  const initial=u?esc(String(u.name).trim().charAt(0).toUpperCase()||'M'):'?';
+  const reward=REWARDS[i+1]>0
+   ?`<span class="inline-block mt-1.5 px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">Reward ${money(REWARDS[i+1])}</span>`
+   :'';
+  return `
+   <div class="rank ${r.cls}" tabindex="0">
+    <i class="fa-solid ${r.icon} ${r.color} text-lg"></i>
+    <p class="text-[10px] font-bold text-gray-600 mt-0.5">${r.label}</p>
+    <span class="w-10 h-10 rounded-full btn flex items-center justify-center font-bold text-sm mx-auto my-2 ${u?'':'opacity-40'}">${initial}</span>
+    <p class="text-xs font-bold text-gray-900 truncate px-1">${name}</p>
+    <p class="text-[11px] font-bold text-emerald-700 mt-0.5">${u?money(u.amount):'-'}</p>
+    ${reward}
+   </div>`;
+ }).join('');
+}
+
+let lbUnsub=null;
+let winnerUnsub=null;
+let lbDay='';
+
+function watchLeaderboard(){
+ const day=pkDay();
+ if(day===lbDay) return;
+ lbDay=day;
+ if(lbUnsub) lbUnsub();
+ if(winnerUnsub) winnerUnsub();
+ $('lbDate').textContent=day;
+ renderLeaderboard([]);
+
+ lbUnsub=onValue(
+  query(ref(db,`daily_earnings/${day}`),orderByChild('amount'),limitToLast(3)),
+  snap=>{
+   const list=[];
+   snap.forEach(c=>{
+    const v=c.val()||{};
+    list.push({uid:c.key,name:v.name||'Member',amount:Number(v.amount||0)});
+   });
+   list.sort((a,b)=>b.amount-a.amount);
+   renderLeaderboard(list.filter(x=>x.amount>0));
+  },
+  err=>toast('Leaderboard error: '+err.message)
+ );
+
+ winnerUnsub=onValue(
+  ref(db,`leaderboard_winner/${day}`),
+  snap=>{
+   if(!snap.exists()) return;
+   const w=snap.val()||{};
+   const token=`${day}_${w.announcedAt||w.name||''}_${w.prize||''}_${w.amount||0}`;
+   if(token===lastWinnerAnnouncedAt) return;
+   lastWinnerAnnouncedAt=token;
+   const uidKey=currentUser?currentUser.uid:'guest';
+   try{
+    if(localStorage.getItem(seenWinnerKey(uidKey,token))==='1') return;
+    localStorage.setItem(seenWinnerKey(uidKey,token),'1');
+   }catch(_){}
+   showWinnerPopup(w);
+  },
+  ()=>{}
+ );
+}
+
+$('howOpen').onclick=()=>{
+ toast('Welcome to your Sabii dashboard. Use the buttons below to open services.');
+};
+
+new IntersectionObserver(([e])=>$('lbFab').classList.toggle('hidden',e.isIntersecting),{threshold:.25}).observe($('leaderboardSection'));
+renderLeaderboard([]);
+
+$('leaderboardAdminForm').onsubmit=async(e)=>{
+ e.preventDefault();
+ if(!currentUser || !ADMIN_UIDS.includes(currentUser.uid)){
+  toast('Admin access nahi hai.');
+  return;
+ }
+ const uid=$('adminUserUid').value.trim();
+ const name=$('adminUserName').value.trim();
+ const prize=$('adminWinnerPrize').value.trim()||'Special Leaderboard Prize';
+ const amount=Number($('adminUserAmount').value);
+ if(!uid||!name||!Number.isFinite(amount)||amount<=0){
+  toast('Valid UID, name aur amount likhein.');
+  return;
+ }
+ try{
+  const day=pkDay();
+  const announcedAt=new Date().toISOString();
+  await runTransaction(ref(db,`users/${uid}/balance`),current=>Number(current||0)+amount);
+  await set(ref(db,`daily_earnings/${day}/${uid}`),{
+   uid,name,prize,amount,updatedAt:announcedAt,source:'admin'
+  });
+  await set(ref(db,`leaderboard_winner/${day}`),{
+   uid,name,prize,amount,announcedAt,source:'admin'
+  });
+  toast('Leaderboard aur winner popup update ho gaya.');
+  $('leaderboardAdminForm').reset();
+ }catch(err){
+  toast('Admin update error: '+err.message);
+ }
+};
+
+onAuthStateChanged(auth,user=>{
+ if(!user){
+  $('userName').textContent='Login required';
+  location.href='index.html';
+  return;
+ }
+
+ currentUser=user;
+ $('userName').textContent=user.displayName||user.email||'Member';
+
+ showAccountNoticeIfNeeded(user.uid,false);
+ onValue(ref(db,`account_notice_seen/${user.uid}/${ACCOUNT_NOTICE_ID}`),snap=>{
+  showAccountNoticeIfNeeded(user.uid,snap.exists());
+ },()=>{
+  showAccountNoticeIfNeeded(user.uid,hasSeenAccountNoticeLocal(user.uid));
+ });
+
+ let wPrimary={};
+ let wSecondary={};
+ const syncWithdraws=()=>{
+  evaluateRejectedWithdrawPopup(user.uid,{...wPrimary,...wSecondary});
+ };
+ onValue(ref(db,`withdrawals/${user.uid}`),snap=>{
+  wPrimary=snap.exists()?(snap.val()||{}):{};
+  syncWithdraws();
+ },()=>{});
+ onValue(ref(db,`user_withdrawals/${user.uid}`),snap=>{
+  wSecondary=snap.exists()?(snap.val()||{}):{};
+  syncWithdraws();
+ },()=>{});
+
+ const pk=getPKParts();
+ onValue(ref(db,`jumma_popup_seen/${user.uid}/${pk.date}`),snap=>{
+  if(snap.exists()){
+   try{localStorage.setItem(JUMMA_STORAGE_KEY,pk.date);}catch(_){}
   }
+  syncJummaPopupVisibility();
+ });
 
-  document.getElementById('closeWinnerPopup')?.addEventListener('click', hideWinnerPopup);
-  document.getElementById('ackWinnerPopupBtn')?.addEventListener('click', hideWinnerPopup);
-
-  openLatestWinnerBtn?.addEventListener('click', () => {
-    try {
-      const saved = JSON.parse(localStorage.getItem(WINNER_STORAGE_KEY) || 'null');
-      if (saved) {
-        showWinnerPopup(saved);
-      } else {
-        showWinnerPopup({
-          name: 'Aaj Ka Top Winner',
-          prize: 'Daily Leaderboard Reward',
-          amount: 0
-        });
-      }
-    } catch (_) {}
-  });
-
-  window.addEventListener('sabii:winnerAnnounced', (e) => {
-    if (e.detail) showWinnerPopup(e.detail);
-  });
-
-  window.addEventListener('storage', (e) => {
-    if (e.key === WINNER_STORAGE_KEY && e.newValue) {
-      try {
-        showWinnerPopup(JSON.parse(e.newValue));
-      } catch (_) {}
-    }
-  });
-
-  if (adminForm) {
-    adminForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const winner = {
-        uid: document.getElementById('adminUserUid')?.value.trim() || '',
-        name: document.getElementById('adminUserName')?.value.trim() || 'Winner',
-        prize: document.getElementById('adminWinnerPrize')?.value.trim() || 'Daily Leaderboard Prize',
-        amount: parseFloat(document.getElementById('adminUserAmount')?.value || '0') || 0,
-        updatedAt: Date.now()
-      };
-      try {
-        localStorage.setItem(WINNER_STORAGE_KEY, JSON.stringify(winner));
-      } catch (_) {}
-      window.dispatchEvent(new CustomEvent('sabii:winnerAnnounced', { detail: winner }));
-      showWinnerPopup(winner);
-    });
+ onValue(ref(db,`users/${user.uid}`),snapshot=>{
+  const data=snapshot.val()||{};
+  currentUserData=data;
+  $('wallet').textContent=money(data.balance||0);
+  if(data.name){
+   $('userName').textContent=data.name;
   }
+ },error=>toast('Wallet error: '+error.message));
 
-  const adsBtn = document.getElementById('adsSectionBtn');
-  const adsSub = document.getElementById('adsSubsection');
-  const closeAds = document.getElementById('closeAdsSection');
-  adsBtn?.addEventListener('click', () => adsSub?.classList.toggle('hidden'));
-  closeAds?.addEventListener('click', () => adsSub?.classList.add('hidden'));
+ watchLeaderboard();
+ setInterval(watchLeaderboard,60000);
+});
 
-  const ronaldoPopup = document.getElementById('ronaldoPopup');
-  document.getElementById('ronaldoMiniBtn')?.addEventListener('click', () => ronaldoPopup?.classList.remove('hidden'));
-  document.getElementById('closeRonaldoPopup')?.addEventListener('click', () => ronaldoPopup?.classList.add('hidden'));
-  document.getElementById('cancelRonaldoPopup')?.addEventListener('click', () => ronaldoPopup?.classList.add('hidden'));
-})();
+$('logout').onclick=async()=>{
+ try{
+  await signOut(auth);
+  location.href='index.html';
+ }catch(error){
+  toast(error.message||'Logout failed');
+ }
+};
+
+</script>
+
+<script id="aclib" type="text/javascript" src="//acscdn.com/script/aclib.js"></script>
+<script type="text/javascript">
+aclib.runAutoTag({
+ zoneId: 'afrof4bjfb',
+});
 </script>
 
 </body>
