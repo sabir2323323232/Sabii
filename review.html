@@ -43,7 +43,6 @@ body{margin:0;padding-bottom:95px;font-family:Inter,Arial,sans-serif;background:
 
 <main class="max-w-4xl mx-auto p-4 space-y-4">
 
- <!-- Weekly Payment Clear Notice -->
  <div class="rounded-2xl bg-amber-50 border border-amber-200 p-4 flex items-start gap-3">
   <span class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0 mt-0.5">
    <i class="fa-solid fa-calendar-check"></i>
@@ -56,7 +55,6 @@ body{margin:0;padding-bottom:95px;font-family:Inter,Arial,sans-serif;background:
   </div>
  </div>
 
- <!-- 2 Tutorial Video Guides -->
  <section class="card p-4 space-y-3">
   <div class="flex items-center justify-between">
    <div>
@@ -99,7 +97,6 @@ body{margin:0;padding-bottom:95px;font-family:Inter,Arial,sans-serif;background:
   </div>
  </section>
 
- <!-- Admin Panel: Create Task + Approve Submissions -->
  <section id="adminReviewPanel" class="hidden space-y-4">
   <div class="card p-4 space-y-3 border-blue-200">
    <div class="flex items-center justify-between">
@@ -145,7 +142,6 @@ body{margin:0;padding-bottom:95px;font-family:Inter,Arial,sans-serif;background:
    </form>
   </div>
 
-  <!-- Admin Pending Submissions Queue -->
   <div class="card p-4 space-y-3">
    <div class="flex items-center justify-between">
     <div>
@@ -158,7 +154,6 @@ body{margin:0;padding-bottom:95px;font-family:Inter,Arial,sans-serif;background:
   </div>
  </section>
 
- <!-- Available Active Review Tasks for Users -->
  <section class="space-y-3">
   <div class="flex items-center justify-between">
    <div>
@@ -173,7 +168,6 @@ body{margin:0;padding-bottom:95px;font-family:Inter,Arial,sans-serif;background:
   </div>
  </section>
 
- <!-- User's Own Submitted Reviews History -->
  <section class="card p-4 space-y-3">
   <div>
    <h2 class="text-sm font-bold text-gray-900">My Submitted Reviews</h2>
@@ -186,7 +180,6 @@ body{margin:0;padding-bottom:95px;font-family:Inter,Arial,sans-serif;background:
 
 </main>
 
-<!-- Submit Screenshot Modal -->
 <div id="submitReviewModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
  <div class="bg-white border border-gray-200 rounded-2xl shadow-xl w-full max-w-md p-5 space-y-3.5">
   <div class="flex items-start justify-between gap-2 border-b border-gray-200 pb-2.5">
@@ -233,7 +226,6 @@ body{margin:0;padding-bottom:95px;font-family:Inter,Arial,sans-serif;background:
  </div>
 </div>
 
-<!-- Full Image Viewer Modal for Admin -->
 <div id="imageViewerModal" class="hidden fixed inset-0 z-[60] bg-black/75 flex items-center justify-center p-4">
  <div class="bg-white rounded-2xl max-w-lg w-full p-3 space-y-2">
   <div class="flex items-center justify-between">
@@ -276,7 +268,6 @@ const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
 const db=getDatabase(app);
 
-// Apna asal Firebase Admin UID yahan likhein
 const ADMIN_UIDS=['REPLACE_WITH_ADMIN_UID'];
 
 const $=id=>document.getElementById(id);
@@ -288,7 +279,7 @@ function toast(msg){
  el.textContent=msg;
  el.classList.remove('hidden');
  clearTimeout(window._t);
- window._t=setTimeout(()=>el.classList.add('hidden'),3800);
+ window._t=setTimeout(()=>el.classList.add('hidden'),4000);
 }
 
 let currentUser=null;
@@ -297,13 +288,25 @@ let isAdmin=false;
 let allTasks={};
 let allSubmissions={};
 let selectedTask=null;
+let tasksLoadedOnce=false;
 
-/* Auto-set default price when Admin changes type (Play Store = 6, Chrome = 15) */
+function setTasksErrorState(msg){
+ tasksLoadedOnce=true;
+ $('activeTasksCount').textContent='Error';
+ $('reviewTasksList').innerHTML=`<div class="card p-5 text-center text-xs text-red-700 bg-red-50/50 border-red-200">${esc(msg)}</div>`;
+}
+
+// Agar 6 second tak Firebase se koi response na aaye to atka na rahe
+const loadGuardTimer=setTimeout(()=>{
+ if(!tasksLoadedOnce){
+  setTasksErrorState('Database response nahi mila. Internet ya Firebase Realtime Database rules check karein.');
+ }
+},6000);
+
 $('adminReviewType').addEventListener('change',e=>{
  $('adminReviewPrice').value=e.target.value==='chrome'?'15':'6';
 });
 
-/* Read file as DataURL with safe fallback */
 function readFileAsDataUrlFallback(file){
  return new Promise((resolve,reject)=>{
   const reader=new FileReader();
@@ -319,20 +322,16 @@ function readFileAsDataUrlFallback(file){
  });
 }
 
-/* Compress screenshot image to lightweight base64 for Realtime Database */
 async function compressImageToDataUrl(file, maxWidth=900, quality=0.72){
  if(!file){
   throw new Error('Koi file select nahi ki gayi.');
  }
-
  if(file.size>0 && file.size<=350*1024 && /^image\//i.test(file.type||'')){
   return await readFileAsDataUrlFallback(file);
  }
-
  const objectUrl=(typeof URL!=='undefined' && URL.createObjectURL)
   ? URL.createObjectURL(file)
   : null;
-
  try{
   const img=await new Promise((resolve,reject)=>{
    const image=new Image();
@@ -346,13 +345,11 @@ async function compressImageToDataUrl(file, maxWidth=900, quality=0.72){
     }).catch(reject);
    }
   });
-
   const width=img.naturalWidth||img.width||0;
   const height=img.naturalHeight||img.height||0;
   if(!width || !height){
    return await readFileAsDataUrlFallback(file);
   }
-
   const scale=Math.min(1,maxWidth/width);
   const canvas=document.createElement('canvas');
   canvas.width=Math.max(1,Math.round(width*scale));
@@ -372,7 +369,6 @@ async function compressImageToDataUrl(file, maxWidth=900, quality=0.72){
  }
 }
 
-/* Preview selected screenshot */
 $('reviewScreenshotInput').addEventListener('change',async e=>{
  const file=e.target.files?.[0];
  if(!file){
@@ -388,7 +384,6 @@ $('reviewScreenshotInput').addEventListener('change',async e=>{
  }
 });
 
-/* Admin: Create new review task */
 $('createReviewTaskForm').onsubmit=async e=>{
  e.preventDefault();
  if(!isAdmin){
@@ -436,8 +431,10 @@ $('createReviewTaskForm').onsubmit=async e=>{
  }
 };
 
-/* Render Active Tasks for Users */
 function renderTasks(){
+ tasksLoadedOnce=true;
+ clearTimeout(loadGuardTimer);
+
  const list=Object.values(allTasks||{}).sort((a,b)=>new Date(b.createdAt||0)-new Date(a.createdAt||0));
  const subs=Object.values(allSubmissions||{});
  const visibleTasks=isAdmin?list:list.filter(t=>t.active!==false);
@@ -445,7 +442,7 @@ function renderTasks(){
  $('activeTasksCount').textContent=`${visibleTasks.length} Active`;
 
  if(visibleTasks.length===0){
-  $('reviewTasksList').innerHTML='<div class="card p-5 text-center text-xs muted">Abhi koi active review task available nahi hai. Thori der baad check karein.</div>';
+  $('reviewTasksList').innerHTML='<div class="card p-5 text-center text-xs muted">Abhi koi active review task available nahi hai.</div>';
   return;
  }
 
@@ -549,12 +546,10 @@ function renderTasks(){
  });
 }
 
-/* Modal close buttons */
 $('closeSubmitModal').onclick=()=>$('submitReviewModal').classList.add('hidden');
 $('cancelSubmitModal').onclick=()=>$('submitReviewModal').classList.add('hidden');
 $('closeImageViewer').onclick=()=>$('imageViewerModal').classList.add('hidden');
 
-/* User: Submit Screenshot */
 $('submitReviewForm').onsubmit=async e=>{
  e.preventDefault();
  if(!currentUser||!selectedTask){
@@ -589,7 +584,7 @@ $('submitReviewForm').onsubmit=async e=>{
    submittedAt:new Date().toISOString()
   });
   $('submitReviewModal').classList.add('hidden');
-  toast('Screenshot submit ho gaya! Admin verify karega aur weekly payment mein add hoga.');
+  toast('Screenshot submit ho gaya!');
  }catch(err){
   toast('Submit error: '+err.message);
  }finally{
@@ -598,7 +593,6 @@ $('submitReviewForm').onsubmit=async e=>{
  }
 };
 
-/* Render User History & Admin Pending Queue */
 function renderSubmissions(){
  const subs=Object.values(allSubmissions||{}).sort((a,b)=>new Date(b.submittedAt||0)-new Date(a.submittedAt||0));
 
@@ -694,9 +688,31 @@ function renderSubmissions(){
  }
 }
 
-/* Auth & Realtime Listeners */
+function attachDataListeners(user){
+ onValue(ref(db,`users/${user.uid}`),snap=>{
+  currentUserData=snap.val()||{};
+  $('wallet').textContent=money(currentUserData.balance||0);
+ },()=>{});
+
+ onValue(ref(db,'review_tasks'),snap=>{
+  allTasks=snap.exists()?(snap.val()||{}):{};
+  renderTasks();
+ },err=>{
+  setTasksErrorState('review_tasks read error: '+err.message);
+ });
+
+ onValue(ref(db,'review_submissions'),snap=>{
+  allSubmissions=snap.exists()?(snap.val()||{}):{};
+  renderTasks();
+  renderSubmissions();
+ },err=>{
+  toast('Submissions error: '+err.message);
+ });
+}
+
 onAuthStateChanged(auth,user=>{
  if(!user){
+  clearTimeout(loadGuardTimer);
   location.href='index.html';
   return;
  }
@@ -705,22 +721,7 @@ onAuthStateChanged(auth,user=>{
  if(isAdmin){
   $('adminReviewPanel').classList.remove('hidden');
  }
-
- onValue(ref(db,`users/${user.uid}`),snap=>{
-  currentUserData=snap.val()||{};
-  $('wallet').textContent=money(currentUserData.balance||0);
- });
-
- onValue(ref(db,'review_tasks'),snap=>{
-  allTasks=snap.exists()?(snap.val()||{}):{};
-  renderTasks();
- },err=>toast('Tasks load error: '+err.message));
-
- onValue(ref(db,'review_submissions'),snap=>{
-  allSubmissions=snap.exists()?(snap.val()||{}):{};
-  renderTasks();
-  renderSubmissions();
- },err=>toast('Submissions load error: '+err.message));
+ attachDataListeners(user);
 });
 </script>
 
