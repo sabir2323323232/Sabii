@@ -60,8 +60,8 @@ body{margin:0;padding-bottom:95px;font-family:Arial,sans-serif;background:#faf7f
    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-[10px] font-bold">
     <i class="fa-solid fa-star text-yellow-300"></i> Golden Ads Zone
    </span>
-   <h1 class="text-base sm:text-lg font-bold text-amber-100 mt-1">100 Golden Ads — Har Ad Par Rs 0.40</h1>
-   <p class="text-[11px] text-amber-200/85">Har ad par <strong>20 seconds</strong> lazmi rukain; wapas aate hi <strong>Rs 0.40</strong> aapke balance mein add ho jayenge.</p>
+   <h1 class="text-base sm:text-lg font-bold text-amber-100 mt-1">100 Golden Ads — Har Ad Par Rs 0.07</h1>
+   <p class="text-[11px] text-amber-200/85">Har ad par <strong>20 seconds</strong> lazmi rukain; wapas aate hi <strong>Rs 0.07</strong> aapke balance mein add ho jayenge.</p>
   </div>
   <span class="w-12 h-12 rounded-2xl bg-amber-400/15 border border-amber-300/30 flex items-center justify-center shrink-0">
    <i class="fa-solid fa-star text-2xl text-yellow-300"></i>
@@ -72,7 +72,7 @@ body{margin:0;padding-bottom:95px;font-family:Arial,sans-serif;background:#faf7f
  <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
   <div class="card p-3 text-center">
    <span class="block text-[10px] muted">Per Golden Ad</span>
-   <strong class="text-sm font-bold gold">Rs 0.40</strong>
+   <strong class="text-sm font-bold gold">Rs 0.07</strong>
   </div>
   <div class="card p-3 text-center">
    <span class="block text-[10px] muted">Total Golden Buttons</span>
@@ -102,7 +102,7 @@ body{margin:0;padding-bottom:95px;font-family:Arial,sans-serif;background:#faf7f
 
   <div id="instructionBanner" class="p-3 rounded-xl bg-amber-50/90 border border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
    <p id="instructionText" class="text-xs text-stone-800">
-    Neeche 100 Golden Ad buttons mein se koi bhi button dabayein. Ad open hone ke baad 20 seconds rukain, wapas aate hi Rs 0.40 mil jayenge.
+    Neeche 100 Golden Ad buttons mein se koi bhi button dabayein. Ad open hone ke baad 20 seconds rukain, wapas aate hi Rs 0.07 mil jayenge.
    </p>
    <button type="button" id="claimActiveBtn" disabled class="py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:bg-stone-300 disabled:text-stone-600 text-white text-xs font-bold shrink-0 flex items-center justify-center gap-1.5">
     <i class="fa-solid fa-circle-check"></i>
@@ -179,7 +179,7 @@ const auth = getAuth(app);
 const db = getDatabase(app);
 
 // Golden Ads Settings
-const AD_REWARD = 0.40;              // Har Golden Ad par Rs 0.40
+const AD_REWARD = 0.07;              // Har Golden Ad par Rs 0.07
 const REQUIRED_SECONDS = 20;         // Minimum 20 seconds lazmi
 const LOCK_MS = 24 * 60 * 60 * 1000; // 24 hours lock
 const SESSION_KEY = 'sabii_golden_ad_session_v1';
@@ -350,7 +350,7 @@ function render100Buttons() {
   const spent = isCurrent ? (Date.now() - Number(activeSession.openedAtMs)) / 1000 : 0;
   const isReady = isCurrent && spent >= REQUIRED_SECONDS;
   let cls = 'ad-btn';
-  let statusLine = '+Rs 0.40';
+  let statusLine = '+Rs 0.07';
 
   if (ad.locked) {
    cls += ' locked-ad';
@@ -407,7 +407,7 @@ async function claimSessionReward(sessionToClaim) {
 
  isClaiming = true;
  $('claimActiveBtn').disabled = true;
- $('claimActiveBtnText').textContent = 'Adding Rs 0.40...';
+ $('claimActiveBtnText').textContent = 'Adding Rs 0.07...';
 
  try {
   const nowMs = Date.now();
@@ -451,12 +451,12 @@ async function claimSessionReward(sessionToClaim) {
   $('claimActiveBtn').disabled = true;
   $('claimActiveBtnText').textContent = 'Auto Reward (20s)';
   $('timerChip').textContent = 'Timer: 20s / 20s Done';
-  setBannerState(`Mubarak! Golden Ad #${ad.adNumber} ke Rs 0.40 aapke balance mein add ho gaye aur yeh ad 24h lock ho gaya.`);
-  toast(`Golden Ad #${ad.adNumber} ke Rs 0.40 mil gaye!`);
+  setBannerState(`Mubarak! Golden Ad #${ad.adNumber} ke Rs 0.07 aapke balance mein add ho gaye aur yeh ad 24h lock ho gaya.`);
+  toast(`Golden Ad #${ad.adNumber} ke Rs 0.07 mil gaye!`);
   render100Buttons();
  } catch (err) {
   $('claimActiveBtn').disabled = false;
-  $('claimActiveBtnText').textContent = `Claim Rs 0.40 (Gold #${ad.adNumber})`;
+  $('claimActiveBtnText').textContent = `Claim Rs 0.07 (Gold #${ad.adNumber})`;
   toast('Reward error: ' + err.message);
  } finally {
   isClaiming = false;
@@ -473,7 +473,7 @@ function startTimerLoop() {
 
   if (spent >= REQUIRED_SECONDS) {
    $('claimActiveBtn').disabled = false;
-   $('claimActiveBtnText').textContent = `Claim Rs 0.40 (Gold #${activeSession.adNumber})`;
+   $('claimActiveBtnText').textContent = `Claim Rs 0.07 (Gold #${activeSession.adNumber})`;
    if (document.visibilityState === 'visible' && document.hasFocus()) {
     claimSessionReward(activeSession);
    }
@@ -557,7 +557,7 @@ function onClickAdButton(adId) {
  $('claimActiveBtn').disabled = true;
  $('claimActiveBtnText').textContent = '20s Rukain...';
  $('timerChip').textContent = `Timer: 0s / ${REQUIRED_SECONDS}s`;
- setBannerState(`Golden Ad #${ad.adNumber} open ho raha hai! Kam az kam 20 seconds ruken; wapas aate hi Rs 0.40 khud add ho jayenge.`);
+ setBannerState(`Golden Ad #${ad.adNumber} open ho raha hai! Kam az kam 20 seconds ruken; wapas aate hi Rs 0.07 khud add ho jayenge.`);
  render100Buttons();
  startTimerLoop();
 
