@@ -1,1054 +1,548 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="clckd" content="d986237bbff9e8f4f76e4c8c6404a900" />
-<title>Sabii Dashboard</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-<style>
-.hidden{display:none!important}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;padding-bottom:110px;font-family:Inter,Arial,sans-serif;background:#ffffff;color:#1f2937;overflow-x:hidden}
-.brand-accent{color:#1d4ed8}
-.card{background:#ffffff;border:1px solid #e5e7eb;border-radius:16px;box-shadow:0 2px 10px rgba(15,23,42,.04)}
-.btn{background:#1a73e8;color:#ffffff}
-.btn:hover{background:#1558b0}
-.muted{color:#6b7280}
-.top-pending-banner{background:linear-gradient(135deg,#eff6ff 0%,#f0fdf4 100%);border:1px solid #bfdbfe;border-radius:16px;box-shadow:0 4px 14px rgba(15,23,42,.05)}
-.nav-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:0;border-radius:12px;font-size:9px;font-weight:bold;padding:9px 2px;animation:float 3s ease-in-out infinite}
-.nav-item i{font-size:17px}
-.nav-item:nth-child(2){animation-delay:.2s}
-.nav-item:nth-child(3){animation-delay:.4s}
-.nav-item:nth-child(4){animation-delay:.6s}
-.nav-item:nth-child(5){animation-delay:.8s}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
-.how-btn{animation:pulse 2s infinite}
-@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(26,115,232,.25)}50%{box-shadow:0 0 0 8px rgba(26,115,232,0)}}
-@keyframes chatPulse{0%,100%{transform:translateY(0);box-shadow:0 6px 16px rgba(15,23,42,.12)}50%{transform:translateY(-3px);box-shadow:0 10px 20px rgba(15,23,42,.18)}}
-.wallet-card{background:#ffffff;color:#111827;border:1px solid #e5e7eb;border-radius:20px;box-shadow:0 6px 20px rgba(15,23,42,.06)}
-.action{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:14px;text-align:left;transition:transform .15s,border-color .15s,background-color .15s;background:#ffffff;border:1px solid #e5e7eb}
-.action:hover{transform:translateY(-1px);border-color:#93c5fd;background:#f8fafc}
-.action:focus-visible,.rank:focus-visible{outline:2px solid #1a73e8;outline-offset:2px}
-.islamic-btn{background:#f0fdf4;color:#065f46;border:1px solid #86efac}
-.islamic-btn:hover{border-color:#4ade80;background:#dcfce7}
-.ronaldo-popup-card,.jumma-popup-card,.notice-popup-card,.reject-popup-card,.winner-popup-card{background:#ffffff;color:#111827;border:1px solid #e5e7eb;border-radius:20px;box-shadow:0 20px 44px rgba(15,23,42,.22)}
-.ronaldo-mini{background:#f8fafc;color:#111827;border:1px solid #cbd5e1;box-shadow:0 4px 12px rgba(15,23,42,.06)}
-.ronaldo-mini:hover{background:#f1f5f9}
-.live-dot{width:8px;height:8px;border-radius:50%;background:#16a34a;box-shadow:0 0 0 0 rgba(22,163,74,.5);animation:live 1.8s infinite}
-@keyframes live{0%{box-shadow:0 0 0 0 rgba(22,163,74,.5)}70%{box-shadow:0 0 0 7px rgba(22,163,74,0)}100%{box-shadow:0 0 0 0 rgba(22,163,74,0)}}
-.rank{border-radius:16px;padding:14px 8px;text-align:center;border:1px solid #e5e7eb;background:#ffffff;min-width:0;box-shadow:0 4px 14px rgba(15,23,42,.04);transition:transform .2s}
-.rank:hover{transform:translateY(-2px)}
-.rank-1{border:1.5px solid #f59e0b;background:linear-gradient(180deg,#fffbeb,#ffffff 75%)}
-.rank-2{border:1.5px solid #cbd5e1;background:linear-gradient(180deg,#f8fafc,#ffffff 75%)}
-.rank-3{border:1.5px solid #fdba74;background:linear-gradient(180deg,#fff7ed,#ffffff 75%)}
-#leaderboardSection{scroll-margin-top:80px;position:relative;overflow:hidden}
-#ronaldoMiniBtn{width:100%;max-width:420px}
-.lb-wrap{background:#ffffff;border:1px solid #e5e7eb;border-radius:20px;box-shadow:0 6px 20px rgba(15,23,42,.05)}
-.teaser{background:#f8fafc;border:1px solid #e5e7eb;border-radius:16px;box-shadow:0 2px 10px rgba(15,23,42,.04)}
-.trophy-anim{animation:trophyBounce 2.2s ease-in-out infinite}
-@keyframes trophyBounce{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(-8deg)}}
-.lb-fab{animation:chatPulse 2.2s infinite}
-@media(max-width:640px){
-body{padding-bottom:110px}
-main{padding:12px!important}
-.nav-item{font-size:8px;min-height:55px}
-.nav-item i{font-size:16px}
-}
-@media(max-width:360px){
-.nav-item{font-size:7px}
-.nav-item i{font-size:14px}
-}
-@media(prefers-reduced-motion:reduce){
-*{animation:none!important;transition:none!important}
-}
-</style>
-</head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pak Earning - Official Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding-bottom: 95px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 50%, #f0fdf4 100%);
+      color: #0f172a;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Glass & Animated Cards */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      border-radius: 22px;
+      box-shadow: 0 10px 30px -5px rgba(15, 23, 42, 0.06);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .glass-card:hover {
+      box-shadow: 0 16px 36px -5px rgba(15, 23, 42, 0.1);
+    }
+
+    /* Center Balance Card Animation */
+    .balance-hero {
+      background: linear-gradient(135deg, #065f46 0%, #047857 50%, #10b981 100%);
+      color: #ffffff;
+      border-radius: 26px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 18px 35px -8px rgba(16, 185, 129, 0.4);
+      animation: fadeSlideDown 0.6s ease-out;
+    }
+    .balance-hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255,255,255,0.14) 0%, transparent 60%);
+      animation: rotateGlow 10s linear infinite;
+      pointer-events: none;
+    }
+
+    /* High Paying Button Special Glow */
+    .high-paying-btn {
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      color: #ffffff;
+      border: none;
+      box-shadow: 0 8px 20px -4px rgba(245, 158, 11, 0.45);
+      animation: pulseGold 2.2s infinite;
+    }
+    .high-paying-btn:hover {
+      transform: translateY(-3px) scale(1.02);
+    }
+
+    /* Standard Horizontal Action Buttons */
+    .action-pill {
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .action-pill:hover {
+      transform: translateY(-3px);
+    }
+
+    /* Sub-menu Slide Animation */
+    .slide-down {
+      animation: slideDown 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Bottom Nav Floating Animation */
+    .bottom-nav-item {
+      transition: all 0.2s ease;
+    }
+    .bottom-nav-item:hover {
+      transform: translateY(-4px);
+    }
+
+    @keyframes fadeSlideDown {
+      from { opacity: 0; transform: translateY(-16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes pulseGold {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.5); }
+      50% { box-shadow: 0 0 0 8px rgba(245, 158, 11, 0); }
+    }
+    @keyframes rotateGlow {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+</head>
 <body>
 
-<header class="sticky top-0 z-30 bg-white border-b border-gray-200">
- <div class="max-w-6xl mx-auto px-3 h-16 flex items-center justify-between">
-  <div class="flex items-center gap-2.5">
-   <span class="w-10 h-10 rounded-xl btn flex items-center justify-center text-xl font-bold">S</span>
-   <span>
-    <b class="text-xl brand-accent">Sabii</b>
-    <small class="block text-[9px] muted">Member dashboard</small>
-   </span>
-  </div>
-  <div class="flex items-center gap-2 sm:gap-3">
-   <button type="button" id="howOpen" class="how-btn rounded-full bg-gray-100 hover:bg-gray-200 border border-gray-200 text-gray-700 w-9 h-9" aria-label="Dashboard information">
-    <i class="fa-solid fa-circle-info"></i>
-   </button>
-   <span id="userName" class="text-xs font-bold max-w-[90px] truncate text-gray-800">Loading...</span>
-   <button type="button" id="logout" class="text-red-600 hover:text-red-700" aria-label="Logout">
-    <i class="fa-solid fa-right-from-bracket"></i>
-   </button>
-  </div>
- </div>
-</header>
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2.5 max-w-xs w-full pointer-events-none"></div>
 
-<main class="max-w-6xl mx-auto p-4 space-y-4">
+  <!-- Top Header (Pak Earning) -->
+  <header class="sticky top-0 z-30 bg-white/85 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-600 to-teal-500 text-white flex items-center justify-center text-lg font-extrabold shadow-md">
+          PE
+        </div>
+        <div>
+          <h1 class="text-lg font-extrabold tracking-tight text-slate-900 leading-none">Pak Earning</h1>
+          <span class="text-[10px] font-semibold text-emerald-600 uppercase tracking-wider">Verified Earning Portal</span>
+        </div>
+      </div>
 
- <!-- Top Dismissible Note Banner (Sirf Cancel Karne Par Gayab Hoga) -->
- <div id="topPendingNote" class="top-pending-banner px-3.5 py-3 flex items-start justify-between gap-3">
-  <div class="text-xs sm:text-sm text-gray-900 leading-snug space-y-1 min-w-0">
-   <p class="font-bold text-blue-950">📢 Dear user, jiska withdraw pending hai wo bilkul fikar na kare! ✨</p>
-   <p class="font-semibold text-emerald-900">⏳ 3–4 day me clear ho jayega, bari-bari sabka clear hoga. 🙏</p>
-  </div>
-  <button type="button" id="closeTopPendingNote" class="w-7 h-7 rounded-full bg-white/90 hover:bg-white border border-blue-200 text-gray-600 hover:text-gray-900 flex items-center justify-center shrink-0 transition" aria-label="Cancel note">
-   <i class="fa-solid fa-xmark text-xs"></i>
-  </button>
- </div>
-
- <div class="wallet-card p-4 sm:p-5 flex justify-between items-center">
-  <div>
-   <p class="text-xs text-gray-500 font-medium">Available balance</p>
-   <strong id="wallet" class="text-3xl font-bold text-gray-900">Rs 0.00</strong>
-  </div>
-  <span class="w-12 h-12 rounded-2xl bg-blue-50 border border-blue-100 flex items-center justify-center">
-   <i class="fa-solid fa-wallet text-2xl text-blue-600"></i>
-  </span>
- </div>
-
- <a href="#leaderboardSection" id="lbTeaser" class="teaser flex items-center gap-3 px-4 py-3">
-  <i class="fa-solid fa-trophy trophy-anim text-xl text-amber-500"></i>
-  <span class="flex-1 min-w-0">
-   <b class="block text-xs text-gray-900">Aaj ka leaderboard</b>
-   <span id="lbTeaserText" class="block text-[11px] muted truncate">Neeche dekhein: top 3 winners, aur cheezein aur bottom menu maujood hain</span>
-  </span>
-  <i class="fa-solid fa-angles-down text-blue-600"></i>
- </a>
-
- <!-- 4 Buttons Upar (Ads, Task, Promotion, Review Work) -->
- <section class="space-y-3">
-  <div class="flex items-center justify-between gap-2">
-   <h2 class="text-sm font-bold text-gray-900">Start earning</h2>
-   <span class="text-[10px] font-bold text-blue-700">Choose a section</span>
-  </div>
-
-  <div class="grid grid-cols-1 gap-2.5">
-   <button type="button" id="adsSectionBtn" class="action w-full">
-    <span class="flex items-center gap-3 min-w-0">
-     <span class="w-10 h-10 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center text-lg shrink-0">
-      <i class="fa-solid fa-rectangle-ad"></i>
-     </span>
-     <span class="truncate">
-      <span class="block text-xs font-bold text-gray-900">Ads</span>
-      <span class="block text-[10px] muted">Click, Golden, VIP &amp; Islamic Ads</span>
-     </span>
-    </span>
-    <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full shrink-0">Rs 200 Daily</span>
-   </button>
-
-   <!-- Ads Click Karne Par Neeche Aisi Hi Style Mein Sub-Buttons -->
-   <div id="adsSubsection" class="hidden space-y-2 pl-2 sm:pl-4 border-l-2 border-blue-200">
-    <div class="flex items-center justify-between px-1">
-     <span class="text-[11px] font-bold text-gray-700">Ads Sections (New Tab)</span>
-     <button type="button" id="closeAdsSection" class="text-gray-500 hover:text-gray-800 text-xs" aria-label="Close ads">
-      <i class="fa-solid fa-xmark"></i>
-     </button>
+      <div class="flex items-center gap-3">
+        <span id="userName" class="text-xs font-bold text-slate-700 bg-slate-100 px-3 py-1.5 rounded-full max-w-[110px] truncate">Loading...</span>
+        <button type="button" id="logoutBtn" title="Logout" class="w-9 h-9 rounded-full bg-red-50 hover:bg-red-100 text-red-600 flex items-center justify-center transition">
+          <i class="fa-solid fa-right-from-bracket text-sm"></i>
+        </button>
+      </div>
     </div>
+  </header>
 
-    <a href="click-ads.html" target="_blank" rel="noopener noreferrer" class="action w-full">
-     <span class="flex items-center gap-3 min-w-0">
-      <span class="w-9 h-9 rounded-xl bg-sky-50 text-sky-700 flex items-center justify-center text-base shrink-0">
-       <i class="fa-solid fa-hand-pointer"></i>
-      </span>
-      <span class="truncate">
-       <span class="block text-xs font-bold text-gray-900">Click Ads</span>
-       <span class="block text-[10px] muted">Just click &amp; earn</span>
-      </span>
-     </span>
-     <span class="text-[10px] font-bold text-sky-700 bg-sky-50 border border-sky-200 px-2.5 py-1 rounded-full shrink-0">Open Tab</span>
-    </a>
+  <!-- Main Content -->
+  <main class="max-w-5xl mx-auto px-4 py-6 space-y-6">
 
-    <a href="golden-ads.html" target="_blank" rel="noopener noreferrer" class="action w-full">
-     <span class="flex items-center gap-3 min-w-0">
-      <span class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-base shrink-0">
-       <i class="fa-solid fa-star"></i>
-      </span>
-      <span class="truncate">
-       <span class="block text-xs font-bold text-gray-900">Golden Ads</span>
-       <span class="block text-[10px] muted">Golden section ads</span>
-      </span>
-     </span>
-     <span class="text-[10px] font-bold text-amber-700 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-full shrink-0">Open Tab</span>
-    </a>
+    <!-- 1. CENTER BALANCE CARD -->
+    <section class="flex justify-center">
+      <div class="balance-hero w-full max-w-md p-6 text-center space-y-2">
+        <div class="inline-flex items-center gap-1.5 bg-white/15 backdrop-blur-xs px-3 py-1 rounded-full text-[11px] font-semibold tracking-wide">
+          <span class="w-2 h-2 rounded-full bg-emerald-300 animate-ping"></span> Live Wallet Balance
+        </div>
+        <div>
+          <p class="text-xs text-emerald-100 font-medium">Available Balance</p>
+          <h2 id="walletBalance" class="text-4xl sm:text-5xl font-extrabold tracking-tight mt-1">Rs 0.00</h2>
+        </div>
+        <p class="text-[11px] text-emerald-100/90 pt-1">Instant updates • Approved earnings</p>
+      </div>
+    </section>
 
-    <a href="vip.html" target="_blank" rel="noopener noreferrer" class="action w-full">
-     <span class="flex items-center gap-3 min-w-0">
-      <span class="w-9 h-9 rounded-xl bg-purple-50 text-purple-700 flex items-center justify-center text-base shrink-0">
-       <i class="fa-solid fa-crown"></i>
-      </span>
-      <span class="truncate">
-       <span class="block text-xs font-bold text-gray-900">VIP Ads</span>
-       <span class="block text-[10px] muted">VIP section ads</span>
-      </span>
-     </span>
-     <span class="text-[10px] font-bold text-purple-700 bg-purple-50 border border-purple-200 px-2.5 py-1 rounded-full shrink-0">Open Tab</span>
-    </a>
+    <!-- 2. THREE HORIZONTAL BUTTONS (Click Ads | Review Work | Download Ads High Paying) -->
+    <section class="space-y-3">
+      <div class="grid grid-cols-3 gap-2.5 sm:gap-4">
+        
+        <!-- Button 1: Click Ads -->
+        <button type="button" id="toggleClickAdsBtn" class="action-pill glass-card p-3.5 sm:p-4 flex flex-col items-center justify-center text-center gap-2 cursor-pointer border-2 border-transparent hover:border-blue-400">
+          <div class="w-11 h-11 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl shadow-xs">
+            <i class="fa-solid fa-hand-pointer"></i>
+          </div>
+          <div>
+            <span class="block text-xs sm:text-sm font-extrabold text-slate-800">Click Ads</span>
+            <span class="block text-[10px] text-slate-500 font-medium">4 Categories</span>
+          </div>
+        </button>
 
-    <a href="islamic-ads.html" target="_blank" rel="noopener noreferrer" class="action islamic-btn w-full">
-     <span class="flex items-center gap-3 min-w-0">
-      <span class="w-9 h-9 rounded-xl bg-white/70 text-emerald-800 flex items-center justify-center text-base shrink-0">
-       <i class="fa-solid fa-moon"></i>
-      </span>
-      <span class="truncate">
-       <span class="block text-xs font-bold">Islamic Ads</span>
-       <span class="block text-[10px] opacity-90">Islamic section ads</span>
-      </span>
-     </span>
-     <span class="text-[10px] font-bold bg-white/80 text-emerald-900 px-2.5 py-1 rounded-full shrink-0">Open Tab</span>
-    </a>
-   </div>
+        <!-- Button 2: Review Work -->
+        <a href="review.html" class="action-pill glass-card p-3.5 sm:p-4 flex flex-col items-center justify-center text-center gap-2 border-2 border-transparent hover:border-purple-400">
+          <div class="w-11 h-11 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center text-xl shadow-xs">
+            <i class="fa-solid fa-star-half-stroke"></i>
+          </div>
+          <div>
+            <span class="block text-xs sm:text-sm font-extrabold text-slate-800">Review Work</span>
+            <span class="block text-[10px] text-slate-500 font-medium">Daily Reviews</span>
+          </div>
+        </a>
 
-   <a href="task.html" target="_blank" rel="noopener noreferrer" class="action w-full">
-    <span class="flex items-center gap-3 min-w-0">
-     <span class="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center text-lg shrink-0">
-      <i class="fa-solid fa-list-check"></i>
-     </span>
-     <span class="truncate">
-      <span class="block text-xs font-bold text-gray-900">Task</span>
-      <span class="block text-[10px] muted">Complete daily simple tasks</span>
-     </span>
-    </span>
-    <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full shrink-0">Rs 100 Daily</span>
-   </a>
+        <!-- Button 3: Download Ads (High Paying - Alag & Highlighted) -->
+        <a href="download.html" class="action-pill high-paying-btn rounded-[22px] p-3.5 sm:p-4 flex flex-col items-center justify-center text-center gap-2 relative overflow-hidden">
+          <span class="absolute top-1.5 right-1.5 bg-white text-amber-700 text-[8px] font-extrabold px-1.5 py-0.5 rounded-full uppercase">High Pay</span>
+          <div class="w-11 h-11 rounded-2xl bg-white/20 text-white flex items-center justify-center text-xl backdrop-blur-xs">
+            <i class="fa-solid fa-cloud-arrow-down"></i>
+          </div>
+          <div>
+            <span class="block text-xs sm:text-sm font-extrabold text-white">Download Ads</span>
+            <span class="block text-[10px] text-amber-100 font-semibold">High Paying 🔥</span>
+          </div>
+        </a>
 
-   <a href="free-promotion.html" target="_blank" rel="noopener noreferrer" class="action w-full">
-    <span class="flex items-center gap-3 min-w-0">
-     <span class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center text-lg shrink-0">
-      <i class="fa-solid fa-bullhorn"></i>
-     </span>
-     <span class="truncate">
-      <span class="block text-xs font-bold text-gray-900">Promotion</span>
-      <span class="block text-[10px] muted">Social promotion free section</span>
-     </span>
-    </span>
-    <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full shrink-0">Social Promotion Free</span>
-   </a>
+      </div>
 
-   <a href="review.html" target="_blank" rel="noopener noreferrer" class="action w-full">
-    <span class="flex items-center gap-3 min-w-0">
-     <span class="w-10 h-10 rounded-xl bg-purple-50 text-purple-700 flex items-center justify-center text-lg shrink-0">
-      <i class="fa-solid fa-star"></i>
-     </span>
-     <span class="truncate">
-      <span class="block text-xs font-bold text-gray-900">Review Work</span>
-      <span class="block text-[10px] muted">Submit daily approved reviews</span>
-     </span>
-    </span>
-    <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full shrink-0">Rs 300 Daily</span>
-   </a>
-  </div>
+      <!-- VERTICAL 4 SUB-BUTTONS (Jab Click Ads par click ho tab khulega) -->
+      <div id="clickAdsVerticalMenu" class="hidden slide-down glass-card p-4 space-y-2.5 border-l-4 border-l-blue-600 bg-white">
+        <div class="flex items-center justify-between pb-1">
+          <span class="text-xs font-extrabold text-blue-900 uppercase tracking-wider flex items-center gap-1.5">
+            <i class="fa-solid fa-layer-group text-blue-600"></i> Select Ad Category
+          </span>
+          <button type="button" id="closeClickAdsMenu" class="w-7 h-7 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center text-xs">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
 
-  <p class="text-[11px] muted text-center">Displayed daily amounts are targets, not guaranteed earnings. Approved work and platform rules apply.</p>
- </section>
+        <div class="grid grid-cols-1 gap-2.5">
+          <!-- 1. Click Ads -->
+          <a href="click-ads.html" class="flex items-center justify-between p-3 rounded-xl bg-sky-50/70 hover:bg-sky-100/80 border border-sky-200 transition">
+            <div class="flex items-center gap-3">
+              <span class="w-9 h-9 rounded-lg bg-sky-600 text-white flex items-center justify-center text-sm"><i class="fa-solid fa-arrow-pointer"></i></span>
+              <div>
+                <h4 class="text-xs font-bold text-slate-900">Click Ads</h4>
+                <p class="text-[10px] text-slate-500">Simple clicks & instant rewards</p>
+              </div>
+            </div>
+            <i class="fa-solid fa-chevron-right text-sky-600 text-xs"></i>
+          </a>
 
- <!-- Leaderboard Buttons Ke Neeche -->
- <section id="leaderboardSection" class="lb-wrap p-4 space-y-3">
-  <div class="flex items-center justify-between gap-2">
-   <div>
-    <h2 class="text-base font-bold text-gray-900 flex items-center gap-2">
-     <i class="fa-solid fa-trophy trophy-anim text-amber-500"></i> Top earners today
-    </h2>
-    <p class="text-[11px] muted">Aaj ki approved earning ke mutabiq top 3 members</p>
-   </div>
-   <span class="flex items-center gap-1.5 text-[11px] font-bold text-emerald-700 shrink-0">
-    <span class="live-dot"></span> Live
-   </span>
-  </div>
-  <div id="leaderboard" class="grid grid-cols-3 gap-2.5"></div>
-  <p class="text-[11px] muted text-center">Date: <span id="lbDate">-</span> • Har roz raat 12 baje naye winners shuru hote hain</p>
- </section>
+          <!-- 2. Golden Ads -->
+          <a href="golden-ads.html" class="flex items-center justify-between p-3 rounded-xl bg-amber-50/70 hover:bg-amber-100/80 border border-amber-200 transition">
+            <div class="flex items-center gap-3">
+              <span class="w-9 h-9 rounded-lg bg-amber-500 text-white flex items-center justify-center text-sm"><i class="fa-solid fa-star"></i></span>
+              <div>
+                <h4 class="text-xs font-bold text-slate-900">Golden Ads</h4>
+                <p class="text-[10px] text-slate-500">Premium golden tier ads</p>
+              </div>
+            </div>
+            <i class="fa-solid fa-chevron-right text-amber-600 text-xs"></i>
+          </a>
 
- <!-- Sirf Neeche Wala Ronaldo Button -->
- <button type="button" id="ronaldoMiniBtn" class="ronaldo-mini mx-auto my-4 px-5 py-3 rounded-full text-xs font-bold flex items-center justify-center gap-2" aria-label="Open Ronaldo channel offer">
-  <i class="fa-brands fa-youtube text-red-500 text-base"></i><span>Ronaldo Channel • Rs 700 per channel</span>
- </button>
+          <!-- 3. VIP Ads -->
+          <a href="vip.html" class="flex items-center justify-between p-3 rounded-xl bg-purple-50/70 hover:bg-purple-100/80 border border-purple-200 transition">
+            <div class="flex items-center gap-3">
+              <span class="w-9 h-9 rounded-lg bg-purple-600 text-white flex items-center justify-center text-sm"><i class="fa-solid fa-crown"></i></span>
+              <div>
+                <h4 class="text-xs font-bold text-slate-900">VIP Ads</h4>
+                <p class="text-[10px] text-slate-500">High rate VIP member ads</p>
+              </div>
+            </div>
+            <i class="fa-solid fa-chevron-right text-purple-600 text-xs"></i>
+          </a>
 
- <!-- Admin Leaderboard + Winner Popup -->
- <section id="leaderboardAdmin" class="hidden card p-4 space-y-3 mb-4">
-  <div>
-   <h3 class="font-bold text-sm text-gray-900">Admin: Add daily leaderboard earning &amp; winner</h3>
-   <p class="text-[11px] muted">Enter user Firebase UID, winner name, prize, and approved amount.</p>
-  </div>
-  <form id="leaderboardAdminForm" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-   <input id="adminUserUid" required placeholder="User Firebase UID" class="border border-gray-300 rounded-xl px-3 py-2 text-xs bg-white text-gray-900">
-   <input id="adminUserName" required placeholder="Winner name" class="border border-gray-300 rounded-xl px-3 py-2 text-xs bg-white text-gray-900">
-   <input id="adminWinnerPrize" placeholder="Winner prize (e.g. Rs 500 Bonus)" class="border border-gray-300 rounded-xl px-3 py-2 text-xs bg-white text-gray-900">
-   <input id="adminUserAmount" required type="number" min="0.01" step="0.01" placeholder="Amount (Rs)" class="border border-gray-300 rounded-xl px-3 py-2 text-xs bg-white text-gray-900">
-   <button class="btn rounded-xl px-4 py-2.5 text-xs font-bold sm:col-span-2" type="submit">Add / Update Leaderboard &amp; Show Winner Popup</button>
-  </form>
-  <p class="text-[10px] text-red-600">Firebase Realtime Database Rules must restrict writes to your verified admin UID. Client-side checks alone are not secure.</p>
- </section>
-</main>
+          <!-- 4. Islamic Ads -->
+          <a href="islamic-ads.html" class="flex items-center justify-between p-3 rounded-xl bg-emerald-50/70 hover:bg-emerald-100/80 border border-emerald-200 transition">
+            <div class="flex items-center gap-3">
+              <span class="w-9 h-9 rounded-lg bg-emerald-600 text-white flex items-center justify-center text-sm"><i class="fa-solid fa-moon"></i></span>
+              <div>
+                <h4 class="text-xs font-bold text-slate-900">Islamic Ads</h4>
+                <p class="text-[10px] text-slate-500">Halal & clean Islamic content ads</p>
+              </div>
+            </div>
+            <i class="fa-solid fa-chevron-right text-emerald-600 text-xs"></i>
+          </a>
+        </div>
+      </div>
+    </section>
 
-<!-- Winner Popup -->
-<div id="winnerPopup" class="hidden fixed inset-0 z-[75] bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
- <div class="winner-popup-card w-full max-w-md p-5 space-y-4 relative">
-  <div class="flex items-start justify-between gap-2 border-b border-gray-200 pb-3">
-   <div class="flex items-center gap-2.5">
-    <span class="w-10 h-10 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center text-lg shrink-0">
-     <i class="fa-solid fa-trophy"></i>
-    </span>
-    <div>
-     <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-2 py-0.5 rounded-full">Leaderboard Winner</span>
-     <h3 class="text-base font-bold text-gray-900 mt-0.5">Mubarak Ho! Naya Winner</h3>
+    <!-- 3. GRID: POST & EARN MONEY (LEFT) + REFERRAL SYSTEM (RIGHT) -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+      <!-- Left Column (7 cols): Post & Earn Money Big Task -->
+      <div class="lg:col-span-7 glass-card p-5 space-y-4 border-t-4 border-t-blue-600">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider bg-blue-50 text-blue-700 px-2.5 py-1 rounded-full mb-1">
+              Big Task • Rs 10 Per Post
+            </span>
+            <h3 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+              <i class="fa-brands fa-facebook text-blue-600 text-xl"></i> Post and Earn Money
+            </h3>
+          </div>
+          <span class="text-xs font-extrabold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-xl shrink-0">
+            +Rs 10 / Post
+          </span>
+        </div>
+
+        <!-- Big Task Details -->
+        <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 space-y-2 text-xs text-slate-700 leading-relaxed">
+          <p class="font-bold text-slate-900">📋 Kaam Karne Ka Tareeqa (Big Task Details):</p>
+          <ul class="list-disc list-inside space-y-1.5">
+            <li>Facebook par <b>"Online Earning in Pakistan"</b> ke <b>6 mukhtalif (different) groups</b> join karein.</li>
+            <li>Har group mein <b>Pak Earning</b> website ke bare mein alag-alag achi post lagayein.</li>
+            <li>Post ke andar apna <b>Referral Link</b> lazmi dein taake jo user aaye aapke link se join kare.</li>
+            <li>Har post ka <b>Screenshot</b> neeche upload karke submit karein. Admin check karne ke baad har kamyab post par <b>Rs 10</b> aapke balance mein add ho jayenge!</li>
+          </ul>
+        </div>
+
+        <!-- Screenshot Upload Form -->
+        <form id="postTaskForm" class="space-y-3 pt-1">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Facebook Group Name / Post Link</label>
+            <input type="text" id="fbGroupName" required placeholder="Misal: Online Earning in Pakistan Group 1" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs focus:outline-none focus:border-blue-500">
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Upload Post Screenshot (Admin Verification ke liye)</label>
+            <input type="file" id="postScreenshot" accept="image/*" required class="w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 border border-dashed border-slate-300 rounded-xl p-2 bg-white">
+          </div>
+
+          <button type="submit" id="submitPostBtn" class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs uppercase tracking-wider shadow-md transition flex items-center justify-center gap-2">
+            <i class="fa-solid fa-paper-plane"></i> Submit Post Screenshot (Earn Rs 10)
+          </button>
+        </form>
+      </div>
+
+      <!-- Right Column (5 cols): Referral Side Card -->
+      <div class="lg:col-span-5 glass-card p-5 space-y-4 border-t-4 border-t-emerald-600 flex flex-col justify-between">
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
+              <i class="fa-solid fa-users text-emerald-600"></i> Invite & Earn
+            </h3>
+            <span class="text-xs font-extrabold bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full">
+              Rs 100 / Referral
+            </span>
+          </div>
+
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Apna referral link doston aur Facebook groups mein share karein. Har valid referral par <b class="text-emerald-700">Rs 100</b> bonus hasil karein!
+          </p>
+
+          <!-- User Referral Link Box -->
+          <div class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-3.5 space-y-2">
+            <label class="block text-[10px] font-extrabold uppercase tracking-wider text-emerald-800">Your Personal Referral Link</label>
+            <div class="flex items-center gap-2">
+              <input type="text" id="userRefLink" readonly value="Loading link..." class="w-full bg-white border border-emerald-200 rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 focus:outline-none">
+              <button type="button" id="copyRefBtn" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shrink-0 transition shadow-xs">
+                <i class="fa-solid fa-copy"></i> Copy
+              </button>
+            </div>
+          </div>
+
+          <!-- Referral Stats (Threshold logic active in backend) -->
+          <div class="grid grid-cols-2 gap-3 pt-1">
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center">
+              <span class="block text-[10px] font-bold text-slate-400 uppercase">Total Invites</span>
+              <strong id="totalInvitesCount" class="text-xl font-extrabold text-slate-900">0</strong>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center">
+              <span class="block text-[10px] font-bold text-slate-400 uppercase">Released Bonus</span>
+              <strong id="releasedRefBonus" class="text-xl font-extrabold text-emerald-600">Rs 0</strong>
+            </div>
+          </div>
+        </div>
+
+        <a href="referral.html" class="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs text-center uppercase tracking-wider transition block">
+          Open Full Referral Team <i class="fa-solid fa-arrow-right ml-1"></i>
+        </a>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- 4. BOTTOM HORIZONTAL MENU BAR (Payment | Promotion | Social Account | Helpline) -->
+  <nav class="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-8px_25px_rgba(15,23,42,0.06)] py-2 px-3">
+    <div class="max-w-3xl mx-auto grid grid-cols-4 gap-2">
+      
+      <a href="payment.html" class="bottom-nav-item flex flex-col items-center justify-center py-2 px-1 rounded-xl bg-emerald-50/80 hover:bg-emerald-100 text-emerald-800 border border-emerald-200/80">
+        <i class="fa-solid fa-wallet text-base text-emerald-600 mb-1"></i>
+        <span class="text-[10px] sm:text-xs font-extrabold">Payment</span>
+      </a>
+
+      <a href="free-promotion.html" class="bottom-nav-item flex flex-col items-center justify-center py-2 px-1 rounded-xl bg-blue-50/80 hover:bg-blue-100 text-blue-800 border border-blue-200/80">
+        <i class="fa-solid fa-bullhorn text-base text-blue-600 mb-1"></i>
+        <span class="text-[10px] sm:text-xs font-extrabold">Promotion</span>
+      </a>
+
+      <a href="social-account.html" class="bottom-nav-item flex flex-col items-center justify-center py-2 px-1 rounded-xl bg-purple-50/80 hover:bg-purple-100 text-purple-800 border border-purple-200/80">
+        <i class="fa-solid fa-share-nodes text-base text-purple-600 mb-1"></i>
+        <span class="text-[10px] sm:text-xs font-extrabold">Social Account</span>
+      </a>
+
+      <a href="help-centre.html" class="bottom-nav-item flex flex-col items-center justify-center py-2 px-1 rounded-xl bg-rose-50/80 hover:bg-rose-100 text-rose-800 border border-rose-200/80">
+        <i class="fa-solid fa-headset text-base text-rose-600 mb-1"></i>
+        <span class="text-[10px] sm:text-xs font-extrabold">Helpline</span>
+      </a>
+
     </div>
-   </div>
-   <button type="button" id="closeWinnerPopup" class="w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-600 flex items-center justify-center shrink-0" aria-label="Close winner popup">
-    <i class="fa-solid fa-xmark text-sm"></i>
-   </button>
-  </div>
-  <div class="rounded-2xl bg-gray-50 border border-gray-200 p-4 space-y-2 text-xs">
-   <div class="flex items-center justify-between gap-2">
-    <span class="muted font-medium">Winner Name</span>
-    <strong id="winnerPopupName" class="text-sm font-bold text-gray-900">-</strong>
-   </div>
-   <div class="flex items-center justify-between gap-2">
-    <span class="muted font-medium">Winner Prize</span>
-    <span id="winnerPopupPrize" class="font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">-</span>
-   </div>
-   <div class="flex items-center justify-between gap-2">
-    <span class="muted font-medium">Earning Amount</span>
-    <strong id="winnerPopupAmount" class="text-sm font-bold text-blue-700">Rs 0.00</strong>
-   </div>
-  </div>
-  <button type="button" id="ackWinnerPopupBtn" class="w-full py-2.5 px-4 rounded-xl btn text-xs font-bold">
-   Shukriya, Theek Hai
-  </button>
- </div>
-</div>
-
-<div id="accountNoticePopup" class="hidden fixed inset-0 z-[65] bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
- <div class="notice-popup-card w-full max-w-md p-4 sm:p-5 space-y-3.5 relative">
-  <div class="flex items-start justify-between gap-2 border-b border-gray-200 pb-2.5">
-   <div>
-    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[10px] font-bold">
-     <i class="fa-solid fa-circle-exclamation text-amber-600"></i> Zaroori Itela • Ek Baar Ka Paigham
-    </span>
-    <h3 class="text-base font-bold text-gray-900 mt-1.5">Account &amp; Withdraw Update</h3>
-   </div>
-   <button type="button" id="closeAccountNoticePopup" class="w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-600 flex items-center justify-center shrink-0" aria-label="Close account notice popup">
-    <i class="fa-solid fa-xmark text-sm"></i>
-   </button>
-  </div>
-  <p class="text-xs sm:text-sm text-gray-700 leading-relaxed bg-gray-50 border border-gray-200 rounded-2xl p-3.5 font-medium">
-   Assalamualaikum all users Accounts me issues ha jeske wajah se money transfer nahi ho rahe Apke withdraw me 24 se ,48 hour lag sakte ha
-  </p>
-  <div class="flex items-center justify-end pt-1">
-   <button type="button" id="ackAccountNoticeBtn" class="w-full py-2.5 px-4 rounded-xl btn text-xs font-bold flex items-center justify-center gap-1.5">
-    <i class="fa-solid fa-check"></i><span>Theek Hai, Samajh Gaya</span>
-   </button>
-  </div>
- </div>
-</div>
-
-<div id="rejectedWithdrawPopup" class="hidden fixed inset-0 z-[70] bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
- <div class="reject-popup-card w-full max-w-md p-4 sm:p-5 space-y-3.5 relative">
-  <div class="flex items-start justify-between gap-2 border-b border-gray-200 pb-2.5">
-   <div>
-    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-red-50 border border-red-200 text-red-700 text-[10px] font-bold">
-     <i class="fa-solid fa-triangle-exclamation text-red-600"></i> Withdraw Rejected Notice
-    </span>
-    <h3 class="text-base font-bold text-gray-900 mt-1.5">Aapka Withdraw Reject Hua Hai</h3>
-   </div>
-   <button type="button" id="closeRejectedWithdrawPopup" class="w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-600 flex items-center justify-center shrink-0" aria-label="Close rejected withdraw popup">
-    <i class="fa-solid fa-xmark text-sm"></i>
-   </button>
-  </div>
-  <div class="space-y-1.5 bg-red-50/60 border border-red-200 rounded-2xl p-3.5 text-xs text-gray-800">
-   <p class="font-bold text-gray-900">Jes use ka withdraw reject how's ha wo dobara lagai</p>
-   <p id="rejectedWithdrawDetail" class="text-[11px] text-gray-600">Aapki pichli withdraw request reject hui thi. Kripya details check karke dobara withdraw lagayein.</p>
-  </div>
-  <div class="flex items-center gap-2 pt-1">
-   <button type="button" id="dismissRejectedWithdrawBtn" class="px-3.5 py-2.5 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-bold">Baad Mein</button>
-   <a href="payment.html" id="reapplyWithdrawBtn" class="flex-1 py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center justify-center gap-1.5">
-    <i class="fa-solid fa-rotate-right"></i><span>Dobara Withdraw Lagayein</span>
-   </a>
-  </div>
- </div>
-</div>
-
-<div id="jummaPopup" class="hidden fixed inset-0 z-[60] bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
- <div class="jumma-popup-card w-full max-w-md p-4 sm:p-5 space-y-3.5 relative">
-  <div class="flex items-start justify-between gap-2 border-b border-gray-200 pb-2.5">
-   <div>
-    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[10px] font-bold">
-     <i class="fa-solid fa-moon text-emerald-700"></i> Jumma Mubarak • Aaj 12 Baje Tak
-    </span>
-    <h3 class="text-sm sm:text-base font-bold text-gray-900 mt-1.5 leading-snug">jes bande ne jumme ke din ye Dua pare oske sare gunah Allah map kar dega</h3>
-   </div>
-   <button type="button" id="closeJummaPopup" class="w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-600 flex items-center justify-center shrink-0" aria-label="Close Jumma dua popup">
-    <i class="fa-solid fa-xmark text-sm"></i>
-   </button>
-  </div>
-  <p class="text-xs text-gray-700 leading-relaxed bg-gray-50 border border-gray-200 rounded-2xl p-3">
-   Neeche button par click karke Jumma ke din ki Dua ki video watch karein. Link par click karne ke baad yeh popup aapko dobara show nahi hoga aur aaj 12 baje ke baad khud hat jayega.
-  </p>
-  <div class="flex items-center gap-2 pt-1">
-   <button type="button" id="cancelJummaPopup" class="px-3.5 py-2.5 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-bold">Band Karein</button>
-   <a id="jummaVideoLink" href="https://www.instagram.com/reel/DQMstrIAuSX/?knvt=d3Zvdmw1bmxmeDg0" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 px-4 rounded-xl btn text-xs font-bold flex items-center justify-center gap-1.5">
-    <i class="fa-solid fa-play"></i><span>Dua Video Watch Karein</span>
-   </a>
-  </div>
- </div>
-</div>
-
-<div id="ronaldoPopup" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
- <div class="ronaldo-popup-card w-full max-w-md p-4 sm:p-5 space-y-3.5 relative">
-  <div class="flex items-start justify-between gap-2 border-b border-gray-200 pb-2.5">
-   <div>
-    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-red-50 border border-red-200 text-red-700 text-[10px] font-bold">
-     <i class="fa-brands fa-youtube text-red-600 text-xs"></i> Create Ronaldo YouTube Channel
-    </span>
-    <h3 class="text-base font-bold text-gray-900 mt-1.5">Ronaldo Channel Offer Details</h3>
-   </div>
-   <button type="button" id="closeRonaldoPopup" class="w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-600 flex items-center justify-center shrink-0" aria-label="Close Ronaldo channel popup">
-    <i class="fa-solid fa-xmark text-sm"></i>
-   </button>
-  </div>
-  <div class="space-y-1.5 text-xs text-gray-700 bg-gray-50 border border-gray-200 rounded-2xl p-3">
-   <p><i class="fa-solid fa-check text-emerald-600 mr-1.5"></i> <strong>200+ subscribers</strong> pure karo</p>
-   <p><i class="fa-solid fa-check text-emerald-600 mr-1.5"></i> <strong>15+ real videos</strong> hon</p>
-   <p><i class="fa-solid fa-check text-emerald-600 mr-1.5"></i> <strong>Fresh channel</strong> ho</p>
-   <p><i class="fa-solid fa-coins text-amber-600 mr-1.5"></i> Reward: <strong>Rs 700 per approved channel</strong></p>
-   <p><i class="fa-solid fa-clock text-blue-600 mr-1.5"></i> <strong>24 hour payment clear</strong> (paise admin panel se approval ke baad diye jayenge)</p>
-  </div>
-  <form id="ronaldoChannelForm" class="space-y-2.5">
-   <div>
-    <label for="ronaldoChannelEmail" class="block text-[11px] font-bold text-gray-800 mb-1">Channel Gmail / Email</label>
-    <input type="email" id="ronaldoChannelEmail" required placeholder="Channel Gmail / Email likhein" class="w-full px-3 py-2.5 rounded-xl bg-white text-gray-900 border border-gray-300 text-xs focus:outline-none focus:border-blue-600">
-   </div>
-   <div>
-    <label for="ronaldoChannelUrl" class="block text-[11px] font-bold text-gray-800 mb-1">YouTube Channel Link</label>
-    <input type="url" id="ronaldoChannelUrl" required placeholder="https://youtube.com/@yourchannel" class="w-full px-3 py-2.5 rounded-xl bg-white text-gray-900 border border-gray-300 text-xs focus:outline-none focus:border-blue-600">
-   </div>
-   <p class="text-[10px] text-gray-500">Password share na karein. Admin public channel details verify karega.</p>
-   <div class="flex items-center gap-2 pt-1">
-    <button type="button" id="cancelRonaldoPopup" class="px-3.5 py-2.5 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-bold">Cancel</button>
-    <button type="submit" id="ronaldoSubmitBtn" class="flex-1 py-2.5 px-4 rounded-xl btn text-xs font-bold flex items-center justify-center gap-1.5">
-     <i class="fa-solid fa-paper-plane"></i><span>Submit</span>
-    </button>
-   </div>
-  </form>
- </div>
-</div>
-
-<a href="#leaderboardSection" id="lbFab" class="lb-fab fixed bottom-20 left-4 z-40 px-3.5 py-3 rounded-full bg-white text-gray-900 border border-gray-200 flex items-center gap-2 shadow-lg" aria-label="Open leaderboard">
- <i class="fa-solid fa-trophy text-amber-500"></i><span class="text-[11px] font-bold">Leaderboard</span>
-</a>
-
-<nav class="fixed bottom-0 inset-x-0 z-40 bg-white border-t border-gray-200">
- <div class="max-w-6xl mx-auto grid grid-cols-5 gap-1 p-2 text-center">
-  <a href="payment.html" class="nav-item text-emerald-700"><i class="fa-solid fa-credit-card"></i>Payment</a>
-  <a href="gmail-selling.html" class="nav-item text-sky-700"><i class="fa-solid fa-envelope"></i>Gmail Rs 40</a>
-  <a href="referral.html" class="nav-item text-orange-700"><i class="fa-solid fa-users"></i>Referral</a>
-  <a href="help-centre.html" class="nav-item text-rose-700"><i class="fa-solid fa-headset"></i>Help</a>
-  <a href="task.html" class="nav-item text-blue-700 bg-blue-50"><i class="fa-solid fa-list-check"></i>Tasks Rs 1</a>
- </div>
-</nav>
-
-<div id="toast" class="hidden fixed top-20 right-4 z-[90] bg-gray-900 text-white p-3 rounded-xl text-xs max-w-xs"></div>
-
-<script type="module">
-
-import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js';
-
-import {
- getAuth,
- onAuthStateChanged,
- signOut
-} from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js';
-
-import {
- getDatabase,
- ref,
- runTransaction,
- onValue,
- set,
- push,
- query,
- orderByChild,
- limitToLast
-} from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js';
-
-const firebaseConfig={
- apiKey:'AIzaSyC0ufsDkglGIXuU8Tj3wg4-yexoI6oxBm4',
- authDomain:'sabi-3ea84.firebaseapp.com',
- databaseURL:'https://sabi-3ea84-default-rtdb.firebaseio.com',
- projectId:'sabi-3ea84',
- storageBucket:'sabi-3ea84.firebasestorage.app',
- messagingSenderId:'124632688151',
- appId:'1:124632688151:web:b4804b0cc7f301d30d9e52'
-};
-
-const app=initializeApp(firebaseConfig);
-const auth=getAuth(app);
-const db=getDatabase(app);
-
-const $=id=>document.getElementById(id);
-
-const money=n=>'Rs '+Number(n||0).toLocaleString('en-PK',{
- minimumFractionDigits:2,
- maximumFractionDigits:2
-});
-
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({
- '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
-}[c]));
-
-function toast(message){
- const el=$('toast');
- el.textContent=message;
- el.classList.remove('hidden');
- clearTimeout(window._toastTimer);
- window._toastTimer=setTimeout(()=>{
-  el.classList.add('hidden');
- },3800);
-}
-
-/* Top Pending Note Banner (Sirf Cancel Karne Par Gayab Hoga) */
-const PENDING_NOTE_ID='pending_withdraw_3_4_days_v1';
-const PENDING_NOTE_KEY=`sabii_dismissed_note_${PENDING_NOTE_ID}`;
-
-function syncTopPendingNote(){
- let dismissed=false;
- try{
-  dismissed=localStorage.getItem(PENDING_NOTE_KEY)==='1';
- }catch(_){}
- $('topPendingNote').classList.toggle('hidden',dismissed);
-}
-
-$('closeTopPendingNote').onclick=()=>{
- try{
-  localStorage.setItem(PENDING_NOTE_KEY,'1');
- }catch(_){}
- $('topPendingNote').classList.add('hidden');
-};
-
-syncTopPendingNote();
-
-let currentUser=null;
-let currentUserData={};
-
-// یہاں اپنے اصل Firebase Auth UID لکھیں
-const ADMIN_UIDS=['REPLACE_WITH_ADMIN_UID'];
-
-/* Winner Popup */
-let lastWinnerAnnouncedAt='';
-
-function seenWinnerKey(uid, token){
- return `sabii_seen_winner_${uid||'guest'}_${token}`;
-}
-
-function showWinnerPopup(winner){
- if(!winner || !winner.name) return;
- $('winnerPopupName').textContent=winner.name;
- $('winnerPopupPrize').textContent=winner.prize || 'Special Leaderboard Prize';
- $('winnerPopupAmount').textContent=money(winner.amount ?? winner.price ?? 0);
- $('winnerPopup').classList.remove('hidden');
-}
-
-function hideWinnerPopup(){
- $('winnerPopup').classList.add('hidden');
-}
-
-$('closeWinnerPopup').onclick=hideWinnerPopup;
-$('ackWinnerPopupBtn').onclick=hideWinnerPopup;
-
-/* Account notice popup */
-const ACCOUNT_NOTICE_ID='account_transfer_delay_24_48h_v1';
-
-function noticeStorageKey(uid){
- return `sabii_seen_${ACCOUNT_NOTICE_ID}_${uid}`;
-}
-
-function hasSeenAccountNoticeLocal(uid){
- if(!uid) return true;
- try{
-  return localStorage.getItem(noticeStorageKey(uid))==='1';
- }catch(_){
-  return false;
- }
-}
-
-function markAccountNoticeSeen(uid){
- if(!uid) return;
- try{
-  localStorage.setItem(noticeStorageKey(uid),'1');
- }catch(_){}
- $('accountNoticePopup').classList.add('hidden');
- set(ref(db,`account_notice_seen/${uid}/${ACCOUNT_NOTICE_ID}`),{
-  seen:true,
-  seenAt:new Date().toISOString()
- }).catch(()=>{});
-}
-
-function showAccountNoticeIfNeeded(uid, seenInDb){
- if(!uid) return;
- if(seenInDb || hasSeenAccountNoticeLocal(uid)){
-  if(seenInDb){
-   try{localStorage.setItem(noticeStorageKey(uid),'1');}catch(_){}
-  }
-  $('accountNoticePopup').classList.add('hidden');
-  return;
- }
- $('accountNoticePopup').classList.remove('hidden');
-}
-
-$('closeAccountNoticePopup').onclick=()=>{
- if(currentUser) markAccountNoticeSeen(currentUser.uid);
- else $('accountNoticePopup').classList.add('hidden');
-};
-
-$('ackAccountNoticeBtn').onclick=()=>{
- if(currentUser) markAccountNoticeSeen(currentUser.uid);
- else $('accountNoticePopup').classList.add('hidden');
-};
-
-/* Rejected withdraw popup */
-let latestRejectedWithdrawId='';
-
-function dismissedRejectKey(uid){
- return `sabii_dismissed_reject_${uid}`;
-}
-
-function getDismissedRejectId(uid){
- if(!uid) return '';
- try{
-  return localStorage.getItem(dismissedRejectKey(uid))||'';
- }catch(_){
-  return '';
- }
-}
-
-function evaluateRejectedWithdrawPopup(uid, rawObj){
- if(!uid){
-  $('rejectedWithdrawPopup').classList.add('hidden');
-  return;
- }
- const entries=Object.entries(rawObj||{})
-  .filter(([,v])=>v&&typeof v==='object'&&String(v.status||'').toLowerCase()==='rejected')
-  .map(([id,v])=>({id:v.id||id,_key:id,...v}))
-  .sort((a,b)=>(new Date(b.reviewedAt||b.updatedAt||b.timestamp||b.createdAt||0).getTime())-(new Date(a.reviewedAt||a.updatedAt||a.timestamp||a.createdAt||0).getTime()));
-
- if(entries.length===0){
-  latestRejectedWithdrawId='';
-  $('rejectedWithdrawPopup').classList.add('hidden');
-  return;
- }
-
- const latest=entries[0];
- const rejectSig=`${latest._key}_${latest.reviewedAt||latest.updatedAt||latest.timestamp||''}`;
- latestRejectedWithdrawId=rejectSig;
-
- if(getDismissedRejectId(uid)===rejectSig){
-  $('rejectedWithdrawPopup').classList.add('hidden');
-  return;
- }
-
- const amtText=latest.amount?`Amount: ${money(latest.amount)}. `:'';
- $('rejectedWithdrawDetail').textContent=`${amtText}Jes use ka withdraw reject how's ha wo dobara lagai`;
- $('rejectedWithdrawPopup').classList.remove('hidden');
-}
-
-function dismissRejectedWithdrawPopup(){
- if(currentUser&&latestRejectedWithdrawId){
-  try{
-   localStorage.setItem(dismissedRejectKey(currentUser.uid),latestRejectedWithdrawId);
-  }catch(_){}
- }
- $('rejectedWithdrawPopup').classList.add('hidden');
-}
-
-$('closeRejectedWithdrawPopup').onclick=dismissRejectedWithdrawPopup;
-$('dismissRejectedWithdrawBtn').onclick=dismissRejectedWithdrawPopup;
-$('reapplyWithdrawBtn').addEventListener('click',()=>{
- dismissRejectedWithdrawPopup();
-});
-
-/* Jumma popup */
-const JUMMA_REEL_ID='jumma_dua_DQMstrIAuSX';
-const JUMMA_STORAGE_KEY=`sabii_seen_${JUMMA_REEL_ID}`;
-
-function getPKParts(){
- const fmt=new Intl.DateTimeFormat('en-CA',{
-  timeZone:'Asia/Karachi',
-  year:'numeric',
-  month:'2-digit',
-  day:'2-digit',
-  hour:'2-digit',
-  minute:'2-digit',
-  hour12:false
- });
- const parts={};
- for(const p of fmt.formatToParts(new Date())){
-  if(p.type!=='literal') parts[p.type]=p.value;
- }
- return {
-  date:`${parts.year}-${parts.month}-${parts.day}`,
-  hour:Number(parts.hour||0),
-  minute:Number(parts.minute||0)
- };
-}
-
-function isJummaActiveToday(){
- const pk=getPKParts();
- return pk.date==='2026-12-04';
-}
-
-function hasSeenJummaToday(){
- const pk=getPKParts();
- try{
-  return localStorage.getItem(JUMMA_STORAGE_KEY)===pk.date;
- }catch(_){
-  return false;
- }
-}
-
-function markJummaSeenToday(){
- const pk=getPKParts();
- try{
-  localStorage.setItem(JUMMA_STORAGE_KEY,pk.date);
- }catch(_){}
- if(currentUser){
-  set(ref(db,`jumma_popup_seen/${currentUser.uid}/${pk.date}`),{
-   reelId:JUMMA_REEL_ID,
-   watchedAt:new Date().toISOString()
-  }).catch(()=>{});
- }
-}
-
-function closeJummaPopup(){
- $('jummaPopup').classList.add('hidden');
-}
-
-function syncJummaPopupVisibility(){
- if(!isJummaActiveToday() || hasSeenJummaToday()){
-  closeJummaPopup();
-  return;
- }
- $('jummaPopup').classList.remove('hidden');
-}
-
-$('closeJummaPopup').onclick=()=>{
- markJummaSeenToday();
- closeJummaPopup();
-};
-
-$('cancelJummaPopup').onclick=()=>{
- markJummaSeenToday();
- closeJummaPopup();
-};
-
-$('jummaVideoLink').addEventListener('click',()=>{
- markJummaSeenToday();
- setTimeout(closeJummaPopup,150);
-});
-
-syncJummaPopupVisibility();
-setInterval(syncJummaPopupVisibility,30000);
-
-/* Ronaldo YouTube channel popup */
-function hideRonaldoPopupToMini(){
- $('ronaldoPopup').classList.add('hidden');
- $('ronaldoMiniBtn').classList.remove('hidden');
-}
-
-function showRonaldoPopup(){
- $('ronaldoMiniBtn').classList.add('hidden');
- $('ronaldoPopup').classList.remove('hidden');
-}
-
-$('closeRonaldoPopup').onclick=hideRonaldoPopupToMini;
-$('cancelRonaldoPopup').onclick=hideRonaldoPopupToMini;
-$('ronaldoMiniBtn').onclick=showRonaldoPopup;
-
-$('ronaldoChannelForm').onsubmit=async(e)=>{
- e.preventDefault();
- if(!currentUser){
-  toast('Pehle login karein.');
-  return;
- }
- const emailVal=$('ronaldoChannelEmail').value.trim();
- const channelUrl=$('ronaldoChannelUrl').value.trim();
- if(!emailVal||!channelUrl){
-  toast('Email aur channel link dono likhna zaroori hai.');
-  return;
- }
-
- const btn=$('ronaldoSubmitBtn');
- btn.disabled=true;
- btn.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i><span>Submitting...</span>';
-
- try{
-  const subRef=push(ref(db,'admin/ronaldoChannelSubmissions'));
-  const subId=subRef.key;
-  const payload={
-   id:subId,
-   uid:currentUser.uid,
-   userName:currentUserData.name||currentUserData.username||currentUser.displayName||currentUser.email||'Member',
-   userEmail:currentUser.email||'',
-   channelEmail:emailVal,
-   channelUrl,
-   offerName:'Create Ronaldo YouTube Channel',
-   requirements:'200+ subscribers, 15+ original videos, fresh channel',
-   reward:'700',
-   rewardRange:'Rs 700 per approved channel',
-   status:'Pending',
-   timestamp:new Date().toISOString()
-  };
-  await set(subRef,payload);
-  await set(ref(db,`user_ronaldo_submissions/${currentUser.uid}/${subId}`),payload);
-  $('ronaldoChannelForm').reset();
-  hideRonaldoPopupToMini();
-  toast('Channel link admin ko bhej diya gaya. Approval ke baad Rs 700 reward milega.');
- }catch(err){
-  toast('Submit error: '+err.message);
- }finally{
-  btn.disabled=false;
-  btn.innerHTML='<i class="fa-solid fa-paper-plane"></i><span>Submit</span>';
- }
-};
-
-/* Main earning sections */
-$('adsSectionBtn').onclick=()=> $('adsSubsection').classList.toggle('hidden');
-$('closeAdsSection').onclick=()=> $('adsSubsection').classList.add('hidden');
-
-/* Leaderboard + Winner Listener */
-const REWARDS={1:0,2:0,3:0};
-
-const RANKS=[
- {cls:'rank-1',label:'1st winner',icon:'fa-trophy',color:'text-amber-500'},
- {cls:'rank-2',label:'2nd winner',icon:'fa-medal',color:'text-slate-500'},
- {cls:'rank-3',label:'3rd winner',icon:'fa-medal',color:'text-orange-500'}
-];
-
-const pkDay=()=>new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Karachi'});
-
-function renderLeaderboard(list){
- $('lbTeaserText').textContent=list[0]
-  ?`#1 ${list[0].name} • ${money(list[0].shownPrice ?? list[0].amount)} — neeche aur cheezein & leaderboard dekhein`
-  :'Neeche dekhein: top 3 winners, aur cheezein aur bottom menu maujood hain';
- $('leaderboard').innerHTML=RANKS.map((r,i)=>{
-  const u=list[i];
-  const isMe=u&&currentUser&&u.uid===currentUser.uid;
-  const name=u?esc(u.name)+(isMe?' (Aap)':''):'Abhi khali';
-  const initial=u?esc(String(u.name).trim().charAt(0).toUpperCase()||'M'):'?';
-  const displayAmt=u?Number(u.shownPrice !== undefined ? u.shownPrice : u.amount):0;
-  const reward=REWARDS[i+1]>0
-   ?`<span class="inline-block mt-1.5 px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">Reward ${money(REWARDS[i+1])}</span>`
-   :'';
-  return `
-   <div class="rank ${r.cls}" tabindex="0">
-    <i class="fa-solid ${r.icon} ${r.color} text-lg"></i>
-    <p class="text-[10px] font-bold text-gray-600 mt-0.5">${r.label}</p>
-    <span class="w-10 h-10 rounded-full btn flex items-center justify-center font-bold text-sm mx-auto my-2 ${u?'':'opacity-40'}">${initial}</span>
-    <p class="text-xs font-bold text-gray-900 truncate px-1">${name}</p>
-    <p class="text-[11px] font-bold text-emerald-700 mt-0.5">${u?money(displayAmt):'-'}</p>
-    ${reward}
-   </div>`;
- }).join('');
-}
-
-let lbUnsub=null;
-let winnerUnsub=null;
-let lbDay='';
-let latestDailyList=[];
-let latestWinnerTop3=[];
-
-function refreshLeaderboardDisplay(){
- if(latestWinnerTop3.length>0){
-  renderLeaderboard(latestWinnerTop3);
-  return;
- }
- renderLeaderboard(latestDailyList);
-}
-
-function watchLeaderboard(){
- const day=pkDay();
- if(day===lbDay) return;
- lbDay=day;
- if(lbUnsub) lbUnsub();
- if(winnerUnsub) winnerUnsub();
- latestDailyList=[];
- latestWinnerTop3=[];
- $('lbDate').textContent=day;
- renderLeaderboard([]);
-
- lbUnsub=onValue(
-  query(ref(db,`daily_earnings/${day}`),orderByChild('amount'),limitToLast(6)),
-  snap=>{
-   const list=[];
-   snap.forEach(c=>{
-    const v=c.val()||{};
-    const amt=Number(v.amount||0);
-    const shownPrice=v.displayPrice!==undefined?Number(v.displayPrice):amt;
-    list.push({
-     uid:c.key,
-     name:v.name||'Member',
-     amount:amt,
-     shownPrice
+  </nav>
+
+  <!-- Firebase Realtime Integration & Logic -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+    import { getDatabase, ref, onValue, push, set, update } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyC0ufsDkglGIXuU8Tj3wg4-yexoI6oxBm4",
+      authDomain: "sabi-3ea84.firebaseapp.com",
+      projectId: "sabi-3ea84",
+      storageBucket: "sabi-3ea84.firebasestorage.app",
+      messagingSenderId: "124632688151",
+      appId: "1:124632688151:web:b4804b0cc7f301d30d9e52",
+      measurementId: "G-837LHT24Y3"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getDatabase(app);
+
+    let currentUser = null;
+    let currentUserData = null;
+
+    // Toast Notification Helper
+    function showToast(msg, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const style = type === 'success'
+        ? 'bg-slate-900 text-white border-emerald-500'
+        : 'bg-red-600 text-white border-red-800';
+      el.className = `p-3.5 rounded-xl border-l-4 ${style} shadow-xl text-xs font-bold pointer-events-auto transition-all duration-300`;
+      el.innerText = msg;
+      container.appendChild(el);
+      setTimeout(() => el.remove(), 4000);
+    }
+
+    // Toggle Click Ads Vertical Sub-menu
+    const toggleClickAdsBtn = document.getElementById('toggleClickAdsBtn');
+    const clickAdsVerticalMenu = document.getElementById('clickAdsVerticalMenu');
+    const closeClickAdsMenu = document.getElementById('closeClickAdsMenu');
+
+    toggleClickAdsBtn.addEventListener('click', () => {
+      clickAdsVerticalMenu.classList.toggle('hidden');
     });
-   });
-   list.sort((a,b)=>b.amount-a.amount);
-   latestDailyList=list.filter(x=>x.amount>0 || x.shownPrice>0).slice(0,3);
-   refreshLeaderboardDisplay();
-  },
-  err=>toast('Leaderboard error: '+err.message)
- );
+    closeClickAdsMenu.addEventListener('click', () => {
+      clickAdsVerticalMenu.classList.add('hidden');
+    });
 
- winnerUnsub=onValue(
-  ref(db,`leaderboard_winner/${day}`),
-  snap=>{
-   if(!snap.exists()){
-    latestWinnerTop3=[];
-    refreshLeaderboardDisplay();
-    return;
-   }
-   const w=snap.val()||{};
-   if(Array.isArray(w.top3) && w.top3.length>0){
-    latestWinnerTop3=w.top3
-     .filter(item=>item && String(item.name||'').trim().length>0)
-     .slice(0,3)
-     .map((item,idx)=>({
-      uid:`winner_rank_${idx+1}`,
-      name:String(item.name).trim(),
-      amount:Number(item.price ?? item.amount ?? 0),
-      shownPrice:Number(item.price ?? item.amount ?? 0)
-     }));
-   }else{
-    latestWinnerTop3=[];
-   }
-   refreshLeaderboardDisplay();
+    // Copy Referral Link
+    document.getElementById('copyRefBtn').addEventListener('click', () => {
+      const refInput = document.getElementById('userRefLink');
+      refInput.select();
+      refInput.setSelectionRange(0, 99999);
+      navigator.clipboard.writeText(refInput.value);
+      showToast("Referral link copy ho gaya! Ab groups mein share karein.");
+    });
 
-   const announceStamp=w.announcedAt||w.updatedAt||'';
-   const token=`${day}_${announceStamp}_${w.name||''}_${w.prize||''}_${w.amount ?? w.price ?? 0}`;
-   if(token===lastWinnerAnnouncedAt) return;
-   lastWinnerAnnouncedAt=token;
-   const uidKey=currentUser?currentUser.uid:'guest';
-   try{
-    if(localStorage.getItem(seenWinnerKey(uidKey,token))==='1') return;
-    localStorage.setItem(seenWinnerKey(uidKey,token),'1');
-   }catch(_){}
-   showWinnerPopup(w);
-  },
-  ()=>{}
- );
-}
+    // Logout Handler
+    document.getElementById('logoutBtn').addEventListener('click', async () => {
+      await signOut(auth);
+      window.location.href = "index.html";
+    });
 
-$('howOpen').onclick=()=>{
- toast('Welcome to your Sabii dashboard. Use the buttons below to open services.');
-};
+    // Submit Facebook Post Screenshot Task to Admin (Firebase)
+    document.getElementById('postTaskForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!currentUser) return;
 
-new IntersectionObserver(([e])=>$('lbFab').classList.toggle('hidden',e.isIntersecting),{threshold:.25}).observe($('leaderboardSection'));
-renderLeaderboard([]);
+      const btn = document.getElementById('submitPostBtn');
+      const groupName = document.getElementById('fbGroupName').value.trim();
+      const fileInput = document.getElementById('postScreenshot');
 
-$('leaderboardAdminForm').onsubmit=async(e)=>{
- e.preventDefault();
- if(!currentUser || !ADMIN_UIDS.includes(currentUser.uid)){
-  toast('Admin access nahi hai.');
-  return;
- }
- const uid=$('adminUserUid').value.trim();
- const name=$('adminUserName').value.trim();
- const prize=$('adminWinnerPrize').value.trim()||'Special Leaderboard Prize';
- const amount=Number($('adminUserAmount').value);
- if(!uid||!name||!Number.isFinite(amount)||amount<=0){
-  toast('Valid UID, name aur amount likhein.');
-  return;
- }
- try{
-  const day=pkDay();
-  const announcedAt=new Date().toISOString();
-  await runTransaction(ref(db,`users/${uid}/balance`),current=>Number(current||0)+amount);
-  await set(ref(db,`daily_earnings/${day}/${uid}`),{
-   uid,name,prize,amount,displayPrice:amount,updatedAt:announcedAt,source:'admin'
-  });
-  await set(ref(db,`leaderboard_winner/${day}`),{
-   uid,name,prize,amount,price:amount,announcedAt,source:'admin'
-  });
-  toast('Leaderboard aur winner popup update ho gaya.');
-  $('leaderboardAdminForm').reset();
- }catch(err){
-  toast('Admin update error: '+err.message);
- }
-};
+      if (!fileInput.files || fileInput.files.length === 0) {
+        showToast("Barah-e-karam post ka screenshot select karein!", "error");
+        return;
+      }
 
-onAuthStateChanged(auth,user=>{
- if(!user){
-  $('userName').textContent='Login required';
-  location.href='index.html';
-  return;
- }
+      btn.disabled = true;
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Submitting to Admin...`;
 
- currentUser=user;
- $('userName').textContent=user.displayName||user.email||'Member';
+      const file = fileInput.files[0];
+      const reader = new FileReader();
 
- showAccountNoticeIfNeeded(user.uid,false);
- onValue(ref(db,`account_notice_seen/${user.uid}/${ACCOUNT_NOTICE_ID}`),snap=>{
-  showAccountNoticeIfNeeded(user.uid,snap.exists());
- },()=>{
-  showAccountNoticeIfNeeded(user.uid,hasSeenAccountNoticeLocal(user.uid));
- });
+      reader.onload = async function(event) {
+        try {
+          const base64Image = event.target.result;
+          const submissionsRef = ref(db, 'admin_post_submissions');
+          const newSubRef = push(submissionsRef);
 
- let wPrimary={};
- let wSecondary={};
- const syncWithdraws=()=>{
-  evaluateRejectedWithdrawPopup(user.uid,{...wPrimary,...wSecondary});
- };
- onValue(ref(db,`withdrawals/${user.uid}`),snap=>{
-  wPrimary=snap.exists()?(snap.val()||{}):{};
-  syncWithdraws();
- },()=>{});
- onValue(ref(db,`user_withdrawals/${user.uid}`),snap=>{
-  wSecondary=snap.exists()?(snap.val()||{}):{};
-  syncWithdraws();
- },()=>{});
+          await set(newSubRef, {
+            uid: currentUser.uid,
+            userName: currentUserData?.name || "User",
+            userEmail: currentUser.email,
+            groupInfo: groupName,
+            screenshotBase64: base64Image,
+            rewardAmount: 10,
+            status: "pending",
+            submittedAt: new Date().toISOString()
+          });
 
- const pk=getPKParts();
- onValue(ref(db,`jumma_popup_seen/${user.uid}/${pk.date}`),snap=>{
-  if(snap.exists()){
-   try{localStorage.setItem(JUMMA_STORAGE_KEY,pk.date);}catch(_){}
-  }
-  syncJummaPopupVisibility();
- });
+          showToast("Post screenshot admin ko bhej diya gaya hai! Approval par Rs 10 milenge.");
+          document.getElementById('postTaskForm').reset();
+        } catch (err) {
+          console.error(err);
+          showToast("Upload karne mein masla aaya, dobara koshish karein.", "error");
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = `<i class="fa-solid fa-paper-plane"></i> Submit Post Screenshot (Earn Rs 10)`;
+        }
+      };
 
- onValue(ref(db,`users/${user.uid}`),snapshot=>{
-  const data=snapshot.val()||{};
-  currentUserData=data;
-  $('wallet').textContent=money(data.balance||0);
-  if(data.name){
-   $('userName').textContent=data.name;
-  }
- },error=>toast('Wallet error: '+error.message));
+      reader.readAsDataURL(file);
+    });
 
- watchLeaderboard();
- setInterval(watchLeaderboard,60000);
-});
+    // Auth & Realtime Balance + Referral Threshold Sync
+    onAuthStateChanged(auth, (user) => {
+      if (!user) {
+        window.location.href = "index.html";
+        return;
+      }
 
-$('logout').onclick=async()=>{
- try{
-  await signOut(auth);
-  location.href='index.html';
- }catch(error){
-  toast(error.message||'Logout failed');
- }
-};
+      currentUser = user;
+      const userRef = ref(db, 'users/' + user.uid);
 
-</script>
+      onValue(userRef, async (snapshot) => {
+        if (!snapshot.exists()) return;
+        const data = snapshot.val();
+        currentUserData = data;
 
-<script id="aclib" type="text/javascript" src="//acscdn.com/script/aclib.js"></script>
-<script type="text/javascript">
-aclib.runAutoTag({
- zoneId: 'afrof4bjfb',
-});
-</script>
+        document.getElementById('userName').innerText = data.name || "Member";
 
+        // Generate user referral link dynamically
+        const baseUrl = window.location.origin;
+        const refCode = data.referralCode || data.username || user.uid;
+        document.getElementById('userRefLink').value = `${baseUrl}/index.html?ref=${refCode}`;
+
+        // Referral Logic: Rs 100 per valid referral.
+        // Jab total invite earning Rs 1000 (10 referrals) jama ho toh sirf Rs 100 release hoga, baaki pending rahega.
+        const totalInvites = data.totalReferrals || 0;
+        const totalEarnedFromInvites = totalInvites * 100;
+        const alreadyReleased = data.releasedReferralBonus || 0;
+
+        // Calculate how many 1000-rupee milestones reached (each 1000 unlocks 100 Rs)
+        const milestonesReached = Math.floor(totalEarnedFromInvites / 1000);
+        const eligibleReleaseTotal = milestonesReached * 100;
+
+        let currentWalletBalance = parseFloat(data.balance || 0);
+
+        if (eligibleReleaseTotal > alreadyReleased) {
+          const newUnlockAmount = eligibleReleaseTotal - alreadyReleased;
+          currentWalletBalance += newUnlockAmount;
+
+          await update(userRef, {
+            balance: currentWalletBalance,
+            releasedReferralBonus: eligibleReleaseTotal,
+            pendingReferralHold: totalEarnedFromInvites - eligibleReleaseTotal
+          });
+        }
+
+        document.getElementById('walletBalance').innerText = `Rs ${currentWalletBalance.toFixed(2)}`;
+        document.getElementById('totalInvitesCount').innerText = totalInvites;
+        document.getElementById('releasedRefBonus').innerText = `Rs ${eligibleReleaseTotal}`;
+      });
+    });
+  </script>
 </body>
 </html>
