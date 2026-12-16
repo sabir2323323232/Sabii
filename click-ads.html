@@ -57,7 +57,7 @@ body{margin:0;padding-bottom:95px;font-family:Arial,sans-serif;background:#faf7f
  <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
   <div class="card p-3 text-center">
    <span class="block text-[10px] muted">Per Ad Reward</span>
-   <strong class="text-sm font-bold gold">Rs 0.30</strong>
+   <strong class="text-sm font-bold gold">Rs 0.05</strong>
   </div>
   <div class="card p-3 text-center">
    <span class="block text-[10px] muted">Total Ad Buttons</span>
@@ -77,8 +77,8 @@ body{margin:0;padding-bottom:95px;font-family:Arial,sans-serif;background:#faf7f
  <section class="card p-4 space-y-3">
   <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
    <div>
-    <h1 class="text-sm sm:text-base font-bold text-stone-800">100 Ads Buttons — Har Ad Par Rs 0.30</h1>
-    <p class="text-[11px] muted">Kisi bhi ad button par click karein, <strong>5 seconds</strong> lazmi rukain, wapas aate hi <strong>Rs 0.30</strong> khud ba khud add ho jayenge. 5s se kam mein wapas aaye toh Rs 0 milenge. Har ad <strong>24 hours</strong> lock hoga.</p>
+    <h1 class="text-sm sm:text-base font-bold text-stone-800">100 Ads Buttons — Har Ad Par Rs 0.05</h1>
+    <p class="text-[11px] muted">Kisi bhi ad button par click karein, <strong>5 seconds</strong> lazmi rukain, wapas aate hi <strong>Rs 0.05</strong> khud ba khud add ho jayenge. 5s se kam mein wapas aaye toh Rs 0 milenge. Har ad <strong>24 hours</strong> lock hoga.</p>
    </div>
    <span id="timerChip" class="px-3 py-1 rounded-full bg-amber-100 text-amber-950 text-xs font-bold shrink-0 self-start sm:self-center">
     Timer: 0s / 5s
@@ -161,7 +161,7 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getDatabase(app);
 
-const AD_REWARD = 0.30;
+const AD_REWARD = 0.05;
 const REQUIRED_SECONDS = 5;
 const LOCK_MS = 24 * 60 * 60 * 1000;
 const SESSION_KEY = 'sabii_click_ad_session_v2';
@@ -330,7 +330,7 @@ function render100Buttons() {
   const spent = isCurrent ? (Date.now() - Number(activeSession.openedAtMs)) / 1000 : 0;
   const isReady = isCurrent && spent >= REQUIRED_SECONDS;
   let cls = 'ad-btn';
-  let statusLine = '+Rs 0.30';
+  let statusLine = '+Rs 0.05';
 
   if (ad.locked) {
    cls += ' locked-ad';
@@ -387,7 +387,7 @@ async function claimSessionReward(sessionToClaim) {
 
  isClaiming = true;
  $('claimActiveBtn').disabled = true;
- $('claimActiveBtnText').textContent = 'Adding Rs 0.30...';
+ $('claimActiveBtnText').textContent = 'Adding Rs 0.05...';
 
  try {
   const nowMs = Date.now();
@@ -432,12 +432,12 @@ async function claimSessionReward(sessionToClaim) {
   $('claimActiveBtn').disabled = true;
   $('claimActiveBtnText').textContent = 'Auto Reward (5s)';
   $('timerChip').textContent = 'Timer: 5s / 5s Done';
-  setBannerState(`Mubarak! Ad #${ad.adNumber} ke Rs 0.30 aapke balance mein add ho gaye aur yeh ad 24h lock ho gaya.`);
-  toast(`Ad #${ad.adNumber} ke Rs 0.30 mil gaye!`);
+  setBannerState(`Mubarak! Ad #${ad.adNumber} ke Rs 0.05 aapke balance mein add ho gaye aur yeh ad 24h lock ho gaya.`);
+  toast(`Ad #${ad.adNumber} ke Rs 0.05 mil gaye!`);
   render100Buttons();
  } catch (err) {
   $('claimActiveBtn').disabled = false;
-  $('claimActiveBtnText').textContent = `Claim Rs 0.30 (Ad #${ad.adNumber})`;
+  $('claimActiveBtnText').textContent = `Claim Rs 0.05 (Ad #${ad.adNumber})`;
   toast('Reward error: ' + err.message);
  } finally {
   isClaiming = false;
@@ -454,7 +454,7 @@ function startTimerLoop() {
 
   if (spent >= REQUIRED_SECONDS) {
    $('claimActiveBtn').disabled = false;
-   $('claimActiveBtnText').textContent = `Claim Rs 0.30 (Ad #${activeSession.adNumber})`;
+   $('claimActiveBtnText').textContent = `Claim Rs 0.05 (Ad #${activeSession.adNumber})`;
    // Agar user wapas is page par maujood hai toh foran auto-credit kar dein
    if (document.visibilityState === 'visible' && document.hasFocus()) {
     claimSessionReward(activeSession);
@@ -540,7 +540,7 @@ function onClickAdButton(adId) {
  $('claimActiveBtn').disabled = true;
  $('claimActiveBtnText').textContent = '5s Rukain...';
  $('timerChip').textContent = `Timer: 0s / ${REQUIRED_SECONDS}s`;
- setBannerState(`Ad #${ad.adNumber} open ho raha hai! Kam az kam 5 seconds ruken; wapas aate hi Rs 0.30 khud add ho jayenge.`);
+ setBannerState(`Ad #${ad.adNumber} open ho raha hai! Kam az kam 5 seconds ruken; wapas aate hi Rs 0.05 khud add ho jayenge.`);
  render100Buttons();
  startTimerLoop();
 
