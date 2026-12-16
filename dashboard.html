@@ -443,71 +443,91 @@
       window.location.href = "index.html";
     });
 
-    function readFileAsDataUrl(file) {
+    function blobToDataUrl(blob) {
       return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onerror = () => reject(new Error('File read nahi ho saki.'));
-        reader.onload = ev => {
-          if (typeof ev.target?.result === 'string' && ev.target.result.length > 0) {
-            resolve(ev.target.result);
-          } else {
-            reject(new Error('Empty image file.'));
-          }
-        };
-        reader.readAsDataURL(file);
+        try {
+          const reader = new FileReader();
+          reader.onload = () => {
+            if (typeof reader.result === 'string' && reader.result.length > 10) {
+              resolve(reader.result);
+            } else {
+              reject(new Error('Empty reader result'));
+            }
+          };
+          reader.onerror = () => reject(reader.error || new Error('FileReader error'));
+          reader.readAsDataURL(blob);
+        } catch (e) {
+          reject(e);
+        }
       });
     }
 
-    function compressSrcToJpeg(src, maxWidth = 800, quality = 0.7) {
-      return new Promise((resolve, reject) => {
-        const img = new Image();
-        img.onload = () => {
-          try {
-            const w = img.naturalWidth || img.width || 0;
-            const h = img.naturalHeight || img.height || 0;
-            if (!w || !h) {
-              reject(new Error('Image dimensions invalid.'));
-              return;
-            }
-            const scale = Math.min(1, maxWidth / w);
-            const canvas = document.createElement('canvas');
-            canvas.width = Math.max(1, Math.round(w * scale));
-            canvas.height = Math.max(1, Math.round(h * scale));
-            const ctx = canvas.getContext('2d');
-            if (!ctx) {
-              reject(new Error('Canvas unavailable.'));
-              return;
-            }
-            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            resolve(canvas.toDataURL('image/jpeg', quality));
-          } catch (err) {
-            reject(err);
-          }
-        };
-        img.onerror = () => reject(new Error('Image decode error.'));
-        img.src = src;
-      });
-    }
-
-    async function prepareScreenshotImage(file) {
-      const rawDataUrl = await readFileAsDataUrl(file);
-      let objectUrl = '';
+    async function getScreenshotPayload(file) {
+      let objUrl = '';
       if (typeof URL !== 'undefined' && URL.createObjectURL) {
         try {
-          objectUrl = URL.createObjectURL(file);
-          return await compressSrcToJpeg(objectUrl, 800, 0.7);
+          objUrl = URL.createObjectURL(file);
         } catch (_) {
-          // Fallback to data URL compression
-        } finally {
-          if (objectUrl) {
-            try { URL.revokeObjectURL(objectUrl); } catch (_) {}
-          }
+          objUrl = '';
         }
       }
+
+      if (objUrl) {
+        try {
+          const compressed = await new Promise((resolve, reject) => {
+            const img = new Image();
+            const timer = setTimeout(() => reject(new Error('Image load timeout')), 8000);
+            img.onload = () => {
+              clearTimeout(timer);
+              try {
+                const w = img.naturalWidth || img.width || 0;
+                const h = img.naturalHeight || img.height || 0;
+                if (!w || !h) return reject(new Error('Zero dimensions'));
+                const scale = Math.min(1, 800 / w);
+                const canvas = document.createElement('canvas');
+                canvas.width = Math.max(1, Math.round(w * scale));
+                canvas.height = Math.max(1, Math.round(h * scale));
+                const ctx = canvas.getContext('2d');
+                if (!ctx) return reject(new Error('No 2d context'));
+                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                resolve(canvas.toDataURL('image/jpeg', 0.72));
+              } catch (err) {
+                reject(err);
+              }
+            };
+            img.onerror = () => {
+              clearTimeout(timer);
+              reject(new Error('img onerror'));
+            };
+            img.src = objUrl;
+          });
+          URL.revokeObjectURL(objUrl);
+          return compressed;
+        } catch (_) {
+          // Canvas path failed, try blob -> dataUrl or direct fetch
+        }
+      }
+
       try {
-        return await compressSrcToJpeg(rawDataUrl, 800, 0.7);
+        const res = await blobToDataUrl(file);
+        if (objUrl) {
+          try { URL.revokeObjectURL(objUrl); } catch (_) {}
+        }
+        return res;
       } catch (_) {
-        return rawDataUrl;
+        if (objUrl) {
+          try {
+            const resp = await fetch(objUrl);
+            const fetchedBlob = await resp.blob();
+            const res = await blobToDataUrl(fetchedBlob);
+            try { URL.revokeObjectURL(objUrl); } catch (_) {}
+            return res;
+          } catch (e2) {
+            try { URL.revokeObjectURL(objUrl); } catch (_) {}
+            throw e2;
+          }
+        }
+        throw new Error('Selected screenshot file could not be loaded.');
       }
     }
 
@@ -532,7 +552,7 @@
       btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Submitting to Admin...`;
 
       try {
-        const finalImage = await prepareScreenshotImage(fileInput.files[0]);
+        const finalImage = await getScreenshotPayload(fileInput.files[0]);
         const newSubRef = push(ref(db, 'admin/facebookPostSubmissions'));
         const subId = newSubRef.key;
         const nowISO = new Date().toISOString();
@@ -565,7 +585,7 @@
         document.getElementById('postTaskForm').reset();
       } catch (err) {
         console.error(err);
-        showToast("Upload karne mein masla aaya: " + err.message, "error");
+        showToast("Upload karne mein masla aaya: " + (err?.message || "Dobara try karein."), "error");
       } finally {
         btn.disabled = false;
         btn.innerHTML = `<i class="fa-solid fa-paper-plane"></i> Submit Post Screenshot (Earn Rs 10)`;
