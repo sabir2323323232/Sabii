@@ -443,26 +443,72 @@
       window.location.href = "index.html";
     });
 
-    function compressImageFile(file, maxWidth = 800, quality = 0.7) {
+    function readFileAsDataUrl(file) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
-        reader.onerror = () => reject(new Error('Image read nahi ho saki.'));
+        reader.onerror = () => reject(new Error('File read nahi ho saki.'));
         reader.onload = ev => {
-          const img = new Image();
-          img.onerror = () => reject(new Error('Valid image select karein.'));
-          img.onload = () => {
-            const scale = img.width > maxWidth ? (maxWidth / img.width) : 1;
-            const canvas = document.createElement('canvas');
-            canvas.width = Math.max(1, Math.round(img.width * scale));
-            canvas.height = Math.max(1, Math.round(img.height * scale));
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            resolve(canvas.toDataURL('image/jpeg', quality));
-          };
-          img.src = ev.target.result;
+          if (typeof ev.target?.result === 'string' && ev.target.result.length > 0) {
+            resolve(ev.target.result);
+          } else {
+            reject(new Error('Empty image file.'));
+          }
         };
         reader.readAsDataURL(file);
       });
+    }
+
+    function compressSrcToJpeg(src, maxWidth = 800, quality = 0.7) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => {
+          try {
+            const w = img.naturalWidth || img.width || 0;
+            const h = img.naturalHeight || img.height || 0;
+            if (!w || !h) {
+              reject(new Error('Image dimensions invalid.'));
+              return;
+            }
+            const scale = Math.min(1, maxWidth / w);
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.max(1, Math.round(w * scale));
+            canvas.height = Math.max(1, Math.round(h * scale));
+            const ctx = canvas.getContext('2d');
+            if (!ctx) {
+              reject(new Error('Canvas unavailable.'));
+              return;
+            }
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          } catch (err) {
+            reject(err);
+          }
+        };
+        img.onerror = () => reject(new Error('Image decode error.'));
+        img.src = src;
+      });
+    }
+
+    async function prepareScreenshotImage(file) {
+      const rawDataUrl = await readFileAsDataUrl(file);
+      let objectUrl = '';
+      if (typeof URL !== 'undefined' && URL.createObjectURL) {
+        try {
+          objectUrl = URL.createObjectURL(file);
+          return await compressSrcToJpeg(objectUrl, 800, 0.7);
+        } catch (_) {
+          // Fallback to data URL compression
+        } finally {
+          if (objectUrl) {
+            try { URL.revokeObjectURL(objectUrl); } catch (_) {}
+          }
+        }
+      }
+      try {
+        return await compressSrcToJpeg(rawDataUrl, 800, 0.7);
+      } catch (_) {
+        return rawDataUrl;
+      }
     }
 
     // Submit Facebook Post Screenshot Task to Admin (Firebase)
@@ -486,7 +532,7 @@
       btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Submitting to Admin...`;
 
       try {
-        const compressedImage = await compressImageFile(fileInput.files[0]);
+        const finalImage = await prepareScreenshotImage(fileInput.files[0]);
         const newSubRef = push(ref(db, 'admin/facebookPostSubmissions'));
         const subId = newSubRef.key;
         const nowISO = new Date().toISOString();
@@ -498,8 +544,8 @@
           userEmail: currentUser.email || "",
           groupInfo: groupName,
           caption: groupName,
-          screenshotUrl: compressedImage,
-          screenshotBase64: compressedImage,
+          screenshotUrl: finalImage,
+          screenshotBase64: finalImage,
           rewardAmount: 1,
           status: "Pending",
           submittedAt: nowISO,
