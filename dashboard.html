@@ -263,14 +263,14 @@
         <div class="flex items-start justify-between gap-2">
           <div>
             <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider bg-blue-50 text-blue-700 px-2.5 py-1 rounded-full mb-1">
-              Big Task • Rs 10 Per Post
+              Big Task • Rs 1 Per Post
             </span>
             <h3 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
               <i class="fa-brands fa-facebook text-blue-600 text-xl"></i> Post and Earn Money
             </h3>
           </div>
           <span class="text-xs font-extrabold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-xl shrink-0">
-            +Rs 10 / Post
+            +Rs 1 / Post
           </span>
         </div>
 
@@ -281,7 +281,7 @@
             <li>Facebook par <b>"Online Earning in Pakistan"</b> ke <b>6 mukhtalif (different) groups</b> join karein.</li>
             <li>Har group mein <b>Pak Earning</b> website ke bare mein alag-alag achi post lagayein.</li>
             <li>Post ke andar apna <b>Referral Link</b> lazmi dein taake jo user aaye aapke link se join kare.</li>
-            <li>Har post ka <b>Screenshot</b> neeche upload karke submit karein. Admin check karne ke baad har kamyab post par <b>Rs 10</b> aapke balance mein add ho jayenge!</li>
+            <li>Sirf post karne ke <b>Rs 1</b> milega aur <b>Rs 1</b> hi diya jayega jab admin approve karega. Jab user aaye, like kare, comment kare aur uska screenshot bhi dein tab aapko <b>10 plus Rs</b> milenge!</li>
           </ul>
         </div>
 
@@ -298,7 +298,7 @@
           </div>
 
           <button type="submit" id="submitPostBtn" class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs uppercase tracking-wider shadow-md transition flex items-center justify-center gap-2">
-            <i class="fa-solid fa-paper-plane"></i> Submit Post Screenshot (Earn Rs 10)
+            <i class="fa-solid fa-paper-plane"></i> Submit Post Screenshot (Earn Rs 1)
           </button>
         </form>
       </div>
@@ -311,13 +311,17 @@
               <i class="fa-solid fa-users text-emerald-600"></i> Invite & Earn
             </h3>
             <span class="text-xs font-extrabold bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full">
-              Rs 100 / Referral
+              1000 Pure Hone Par Add
             </span>
           </div>
 
           <p class="text-xs text-slate-600 leading-relaxed">
-            Apna referral link doston aur Facebook groups mein share karein. Har valid referral par <b class="text-emerald-700">Rs 100</b> bonus hasil karein!
+            Apna referral link doston aur Facebook groups mein share karein. <b>1000</b> pure hone ke baad balance mein paise add honge.
           </p>
+
+          <div class="bg-amber-50/80 border border-amber-200 rounded-xl p-3 text-[11px] text-slate-700 leading-relaxed">
+            <b class="text-amber-900">📌 Guideline:</b> Jab <b>1000</b> poore ho jayenge, uske baad balance mein paise add honge.
+          </div>
 
           <!-- User Referral Link Box -->
           <div class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-3.5 space-y-2">
@@ -588,7 +592,7 @@
         showToast("Upload karne mein masla aaya: " + (err?.message || "Dobara try karein."), "error");
       } finally {
         btn.disabled = false;
-        btn.innerHTML = `<i class="fa-solid fa-paper-plane"></i> Submit Post Screenshot (Earn Rs 10)`;
+        btn.innerHTML = `<i class="fa-solid fa-paper-plane"></i> Submit Post Screenshot (Earn Rs 1)`;
       }
     });
 
