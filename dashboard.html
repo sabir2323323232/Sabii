@@ -3,391 +3,249 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pak Earning - Official Dashboard</title>
+  <meta name="theme-color" content="#0f172a">
+  <title>Pak Earning - Marketplace Dashboard</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-
   <style>
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      padding-bottom: 95px;
+      padding-bottom: 100px;
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 50%, #f0fdf4 100%);
+      background: #f4f6f9;
       color: #0f172a;
-      min-height: 100vh;
       overflow-x: hidden;
     }
-
-    /* Glass & Animated Cards */
-    .glass-card {
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(226, 232, 240, 0.9);
-      border-radius: 22px;
-      box-shadow: 0 10px 30px -5px rgba(15, 23, 42, 0.06);
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-    }
-    .glass-card:hover {
-      box-shadow: 0 16px 36px -5px rgba(15, 23, 42, 0.1);
-    }
-
-    /* Center Balance Card Animation */
-    .balance-hero {
-      background: linear-gradient(135deg, #065f46 0%, #047857 50%, #10b981 100%);
-      color: #ffffff;
-      border-radius: 26px;
-      position: relative;
+    .hidden { display: none !important; }
+    .market-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 20px;
       overflow: hidden;
-      box-shadow: 0 18px 35px -8px rgba(16, 185, 129, 0.4);
-      animation: fadeSlideDown 0.6s ease-out;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
-    .balance-hero::before {
-      content: '';
-      position: absolute;
-      top: -50%;
-      left: -50%;
-      width: 200%;
-      height: 200%;
-      background: radial-gradient(circle, rgba(255,255,255,0.14) 0%, transparent 60%);
-      animation: rotateGlow 10s linear infinite;
-      pointer-events: none;
+    .market-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
     }
-
-    /* High Paying Button Special Glow */
-    .high-paying-btn {
-      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
-      color: #ffffff;
-      border: none;
-      box-shadow: 0 8px 20px -4px rgba(245, 158, 11, 0.45);
-      animation: pulseGold 2.2s infinite;
+    .nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 8px 4px;
+      border-radius: 14px;
+      font-size: 10px;
+      font-weight: 800;
+      transition: background 0.15s ease, transform 0.15s ease;
     }
-    .high-paying-btn:hover {
-      transform: translateY(-3px) scale(1.02);
-    }
-
-    /* Standard Horizontal Action Buttons */
-    .action-pill {
-      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-    .action-pill:hover {
-      transform: translateY(-3px);
-    }
-
-    /* Sub-menu Slide Animation */
-    .slide-down {
-      animation: slideDown 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    /* Bottom Nav Floating Animation */
-    .bottom-nav-item {
-      transition: all 0.2s ease;
-    }
-    .bottom-nav-item:hover {
-      transform: translateY(-4px);
-    }
-
-    @keyframes fadeSlideDown {
-      from { opacity: 0; transform: translateY(-16px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes slideDown {
-      from { opacity: 0; transform: translateY(-10px) scale(0.98); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    @keyframes pulseGold {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.5); }
-      50% { box-shadow: 0 0 0 8px rgba(245, 158, 11, 0); }
-    }
-    @keyframes rotateGlow {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
+    .nav-btn:active { transform: scale(0.96); }
+    .badge-free-gmail {
+      background: #ecfdf5;
+      color: #047857;
+      border: 1px solid #a7f3d0;
     }
   </style>
 </head>
 <body>
 
-  <!-- Toast Container -->
-  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2.5 max-w-xs w-full pointer-events-none"></div>
+  <!-- Toast -->
+  <div id="toast-container" class="fixed top-4 right-4 z-[90] flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
 
-  <!-- Top Header (Pak Earning) -->
-  <header class="sticky top-0 z-30 bg-white/85 backdrop-blur-md border-b border-slate-200/80">
-    <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
-      <div class="flex items-center gap-2.5">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-600 to-teal-500 text-white flex items-center justify-center text-lg font-extrabold shadow-md">
+  <!-- Minimal Header: Brand + Download App + Logout -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-3 sm:px-5 h-16 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-slate-900 text-amber-400 flex items-center justify-center font-extrabold text-sm shrink-0">
           PE
         </div>
-        <div>
-          <h1 class="text-lg font-extrabold tracking-tight text-slate-900 leading-none">Pak Earning</h1>
-          <span class="text-[10px] font-semibold text-emerald-600 uppercase tracking-wider">Verified Earning Portal</span>
+        <div class="truncate">
+          <h1 class="text-sm sm:text-base font-extrabold text-slate-900 leading-tight truncate">Pak Earning</h1>
+          <p id="userEmailLabel" class="text-[10px] text-slate-500 truncate">Loading...</p>
         </div>
       </div>
 
-      <div class="flex items-center gap-3">
-        <span id="userName" class="text-xs font-bold text-slate-700 bg-slate-100 px-3 py-1.5 rounded-full max-w-[110px] truncate">Loading...</span>
-        <button type="button" id="logoutBtn" title="Logout" class="w-9 h-9 rounded-full bg-red-50 hover:bg-red-100 text-red-600 flex items-center justify-center transition">
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" id="downloadAppBtn" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-bold flex items-center gap-1.5 shadow-sm">
+          <i class="fa-solid fa-download text-amber-400"></i>
+          <span>Download App</span>
+        </button>
+        <button type="button" id="logoutBtn" aria-label="Logout" class="w-9 h-9 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 flex items-center justify-center">
           <i class="fa-solid fa-right-from-bracket text-sm"></i>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Main Content -->
-  <main class="max-w-5xl mx-auto px-4 py-6 space-y-6">
+  <!-- Clean Marketplace Main -->
+  <main class="max-w-6xl mx-auto px-3 sm:px-5 py-4 space-y-5">
 
-    <!-- 1. CENTER BALANCE CARD -->
-    <section class="flex justify-center">
-      <div class="balance-hero w-full max-w-md p-6 text-center space-y-2">
-        <div class="inline-flex items-center gap-1.5 bg-white/15 backdrop-blur-xs px-3 py-1 rounded-full text-[11px] font-semibold tracking-wide">
-          <span class="w-2 h-2 rounded-full bg-emerald-300 animate-ping"></span> Live Wallet Balance
-        </div>
-        <div>
-          <p class="text-xs text-emerald-100 font-medium">Available Balance</p>
-          <h2 id="walletBalance" class="text-4xl sm:text-5xl font-extrabold tracking-tight mt-1">Rs 0.00</h2>
-        </div>
-        <p class="text-[11px] text-emerald-100/90 pt-1">Instant updates • Approved earnings</p>
+    <!-- Notice Bar -->
+    <div class="bg-amber-50 border border-amber-200 rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs text-amber-950">
+      <div class="flex items-center gap-2 font-semibold">
+        <i class="fa-solid fa-circle-info text-amber-600"></i>
+        <span>Dashboard ke balance (Gmail Rs 40 / Review Rs 8) se aap koi bhi product <strong>Free</strong> le sakte hain ya <strong>Buy</strong> kar sakte hain.</span>
       </div>
-    </section>
+      <button type="button" id="openOrdersModalBtn" class="px-3 py-1.5 rounded-xl bg-slate-900 text-white font-bold text-[11px] shrink-0">
+        My Orders (<span id="ordersCountBadge">0</span>)
+      </button>
+    </div>
 
-    <!-- 2. THREE HORIZONTAL BUTTONS (Click Ads | Review Work | Download Ads High Paying) -->
-    <section class="space-y-3">
-      <div class="grid grid-cols-3 gap-2.5 sm:gap-4">
-        
-        <!-- Button 1: Click Ads -->
-        <button type="button" id="toggleClickAdsBtn" class="action-pill glass-card p-3.5 sm:p-4 flex flex-col items-center justify-center text-center gap-2 cursor-pointer border-2 border-transparent hover:border-blue-400">
-          <div class="w-11 h-11 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl shadow-xs">
-            <i class="fa-solid fa-hand-pointer"></i>
-          </div>
-          <div>
-            <span class="block text-xs sm:text-sm font-extrabold text-slate-800">Click Ads</span>
-            <span class="block text-[10px] text-slate-500 font-medium">4 Categories</span>
-          </div>
-        </button>
-
-        <!-- Button 2: Review Work -->
-        <a href="review.html" class="action-pill glass-card p-3.5 sm:p-4 flex flex-col items-center justify-center text-center gap-2 border-2 border-transparent hover:border-purple-400">
-          <div class="w-11 h-11 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center text-xl shadow-xs">
-            <i class="fa-solid fa-star-half-stroke"></i>
-          </div>
-          <div>
-            <span class="block text-xs sm:text-sm font-extrabold text-slate-800">Review Work</span>
-            <span class="block text-[10px] text-slate-500 font-medium">Daily Reviews</span>
-          </div>
-        </a>
-
-        <!-- Button 3: Download Ads (High Paying - Alag & Highlighted) -->
-        <a href="download.html" class="action-pill high-paying-btn rounded-[22px] p-3.5 sm:p-4 flex flex-col items-center justify-center text-center gap-2 relative overflow-hidden">
-          <span class="absolute top-1.5 right-1.5 bg-white text-amber-700 text-[8px] font-extrabold px-1.5 py-0.5 rounded-full uppercase">High Pay</span>
-          <div class="w-11 h-11 rounded-2xl bg-white/20 text-white flex items-center justify-center text-xl backdrop-blur-xs">
-            <i class="fa-solid fa-cloud-arrow-down"></i>
-          </div>
-          <div>
-            <span class="block text-xs sm:text-sm font-extrabold text-white">Download Ads</span>
-            <span class="block text-[10px] text-amber-100 font-semibold">High Paying 🔥</span>
-          </div>
-        </a>
-
+    <!-- Search & Filter (100+ products smooth navigation) -->
+    <div class="flex flex-col sm:flex-row gap-2.5 items-stretch sm:items-center justify-between">
+      <div class="relative flex-1">
+        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+        <input type="search" id="productSearch" placeholder="Search products..." class="w-full pl-9 pr-4 py-2.5 rounded-xl bg-white border border-slate-200 text-xs font-medium focus:outline-none focus:border-slate-900">
       </div>
-
-      <!-- VERTICAL 4 SUB-BUTTONS (Jab Click Ads par click ho tab khulega) -->
-      <div id="clickAdsVerticalMenu" class="hidden slide-down glass-card p-4 space-y-2.5 border-l-4 border-l-blue-600 bg-white">
-        <div class="flex items-center justify-between pb-1">
-          <span class="text-xs font-extrabold text-blue-900 uppercase tracking-wider flex items-center gap-1.5">
-            <i class="fa-solid fa-layer-group text-blue-600"></i> Select Ad Category
-          </span>
-          <button type="button" id="closeClickAdsMenu" class="w-7 h-7 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center text-xs">
-            <i class="fa-solid fa-xmark"></i>
-          </button>
-        </div>
-
-        <div class="grid grid-cols-1 gap-2.5">
-          <!-- 1. Click Ads -->
-          <a href="click-ads.html" class="flex items-center justify-between p-3 rounded-xl bg-sky-50/70 hover:bg-sky-100/80 border border-sky-200 transition">
-            <div class="flex items-center gap-3">
-              <span class="w-9 h-9 rounded-lg bg-sky-600 text-white flex items-center justify-center text-sm"><i class="fa-solid fa-arrow-pointer"></i></span>
-              <div>
-                <h4 class="text-xs font-bold text-slate-900">Click Ads</h4>
-                <p class="text-[10px] text-slate-500">Simple clicks & instant rewards</p>
-              </div>
-            </div>
-            <i class="fa-solid fa-chevron-right text-sky-600 text-xs"></i>
-          </a>
-
-          <!-- 2. Golden Ads -->
-          <a href="golden-ads.html" class="flex items-center justify-between p-3 rounded-xl bg-amber-50/70 hover:bg-amber-100/80 border border-amber-200 transition">
-            <div class="flex items-center gap-3">
-              <span class="w-9 h-9 rounded-lg bg-amber-500 text-white flex items-center justify-center text-sm"><i class="fa-solid fa-star"></i></span>
-              <div>
-                <h4 class="text-xs font-bold text-slate-900">Golden Ads</h4>
-                <p class="text-[10px] text-slate-500">Premium golden tier ads</p>
-              </div>
-            </div>
-            <i class="fa-solid fa-chevron-right text-amber-600 text-xs"></i>
-          </a>
-
-          <!-- 3. VIP Ads -->
-          <a href="vip.html" class="flex items-center justify-between p-3 rounded-xl bg-purple-50/70 hover:bg-purple-100/80 border border-purple-200 transition">
-            <div class="flex items-center gap-3">
-              <span class="w-9 h-9 rounded-lg bg-purple-600 text-white flex items-center justify-center text-sm"><i class="fa-solid fa-crown"></i></span>
-              <div>
-                <h4 class="text-xs font-bold text-slate-900">VIP Ads</h4>
-                <p class="text-[10px] text-slate-500">High rate VIP member ads</p>
-              </div>
-            </div>
-            <i class="fa-solid fa-chevron-right text-purple-600 text-xs"></i>
-          </a>
-
-          <!-- 4. Islamic Ads -->
-          <a href="islamic-ads.html" class="flex items-center justify-between p-3 rounded-xl bg-emerald-50/70 hover:bg-emerald-100/80 border border-emerald-200 transition">
-            <div class="flex items-center gap-3">
-              <span class="w-9 h-9 rounded-lg bg-emerald-600 text-white flex items-center justify-center text-sm"><i class="fa-solid fa-moon"></i></span>
-              <div>
-                <h4 class="text-xs font-bold text-slate-900">Islamic Ads</h4>
-                <p class="text-[10px] text-slate-500">Halal & clean Islamic content ads</p>
-              </div>
-            </div>
-            <i class="fa-solid fa-chevron-right text-emerald-600 text-xs"></i>
-          </a>
-        </div>
+      <div class="flex items-center gap-2 text-xs font-bold text-slate-600">
+        <span id="productCountLabel" class="bg-white border border-slate-200 px-3 py-2.5 rounded-xl">0 Items</span>
       </div>
-    </section>
+    </div>
 
-    <!-- 3. GRID: POST & EARN MONEY (LEFT) + REFERRAL SYSTEM (RIGHT) -->
-    <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+    <!-- Products Grid -->
+    <section id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></section>
 
-      <!-- Left Column (7 cols): Post & Earn Money Big Task -->
-      <div class="lg:col-span-7 glass-card p-5 space-y-4 border-t-4 border-t-blue-600">
-        <div class="flex items-start justify-between gap-2">
-          <div>
-            <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider bg-blue-50 text-blue-700 px-2.5 py-1 rounded-full mb-1">
-              Big Task • Rs 1 Per Post
-            </span>
-            <h3 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
-              <i class="fa-brands fa-facebook text-blue-600 text-xl"></i> Post and Earn Money
-            </h3>
-          </div>
-          <span class="text-xs font-extrabold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-xl shrink-0">
-            +Rs 1 / Post
-          </span>
-        </div>
-
-        <!-- Big Task Details -->
-        <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 space-y-2 text-xs text-slate-700 leading-relaxed">
-          <p class="font-bold text-slate-900">📋 Kaam Karne Ka Tareeqa (Big Task Details):</p>
-          <ul class="list-disc list-inside space-y-1.5">
-            <li>Facebook par <b>"Online Earning in Pakistan"</b> ke <b>6 mukhtalif (different) groups</b> join karein.</li>
-            <li>Har group mein <b>Pak Earning</b> website ke bare mein alag-alag achi post lagayein.</li>
-            <li>Post ke andar apna <b>Referral Link</b> lazmi dein taake jo user aaye aapke link se join kare.</li>
-            <li>Sirf post karne ke <b>Rs 1</b> milega aur <b>Rs 1</b> hi diya jayega jab admin approve karega. Jab user aaye, like kare, comment kare aur uska screenshot bhi dein tab aapko <b>10 plus Rs</b> milenge!</li>
-          </ul>
-        </div>
-
-        <!-- Screenshot Upload Form -->
-        <form id="postTaskForm" class="space-y-3 pt-1">
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Facebook Group Name / Post Link</label>
-            <input type="text" id="fbGroupName" required placeholder="Misal: Online Earning in Pakistan Group 1" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs focus:outline-none focus:border-blue-500">
-          </div>
-
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Upload Post Screenshot (Admin Verification ke liye)</label>
-            <input type="file" id="postScreenshot" accept="image/*" required class="w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 border border-dashed border-slate-300 rounded-xl p-2 bg-white">
-          </div>
-
-          <button type="submit" id="submitPostBtn" class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs uppercase tracking-wider shadow-md transition flex items-center justify-center gap-2">
-            <i class="fa-solid fa-paper-plane"></i> Submit Post Screenshot (Earn Rs 1)
-          </button>
-        </form>
-      </div>
-
-      <!-- Right Column (5 cols): Referral Side Card -->
-      <div class="lg:col-span-5 glass-card p-5 space-y-4 border-t-4 border-t-emerald-600 flex flex-col justify-between">
-        <div class="space-y-4">
-          <div class="flex items-center justify-between">
-            <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
-              <i class="fa-solid fa-users text-emerald-600"></i> Invite & Earn
-            </h3>
-            <span class="text-xs font-extrabold bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full">
-              1000 Pure Hone Par Add
-            </span>
-          </div>
-
-          <p class="text-xs text-slate-600 leading-relaxed">
-            Apna referral link doston aur Facebook groups mein share karein. <b>1000</b> pure hone ke baad balance mein paise add honge.
-          </p>
-
-          <div class="bg-amber-50/80 border border-amber-200 rounded-xl p-3 text-[11px] text-slate-700 leading-relaxed">
-            <b class="text-amber-900">📌 Guideline:</b> Jab <b>1000</b> poore ho jayenge, uske baad balance mein paise add honge.
-          </div>
-
-          <!-- User Referral Link Box -->
-          <div class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-3.5 space-y-2">
-            <label class="block text-[10px] font-extrabold uppercase tracking-wider text-emerald-800">Your Personal Referral Link</label>
-            <div class="flex items-center gap-2">
-              <input type="text" id="userRefLink" readonly value="Loading link..." class="w-full bg-white border border-emerald-200 rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 focus:outline-none">
-              <button type="button" id="copyRefBtn" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shrink-0 transition shadow-xs">
-                <i class="fa-solid fa-copy"></i> Copy
-              </button>
-            </div>
-          </div>
-
-          <!-- Referral Stats (Threshold logic active in backend) -->
-          <div class="grid grid-cols-2 gap-3 pt-1">
-            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center">
-              <span class="block text-[10px] font-bold text-slate-400 uppercase">Total Invites</span>
-              <strong id="totalInvitesCount" class="text-xl font-extrabold text-slate-900">0</strong>
-            </div>
-            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center">
-              <span class="block text-[10px] font-bold text-slate-400 uppercase">Released Bonus</span>
-              <strong id="releasedRefBonus" class="text-xl font-extrabold text-emerald-600">Rs 0</strong>
-            </div>
-          </div>
-        </div>
-
-        <a href="referral.html" class="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs text-center uppercase tracking-wider transition block">
-          Open Full Referral Team <i class="fa-solid fa-arrow-right ml-1"></i>
-        </a>
-      </div>
-
-    </section>
+    <!-- Pagination Controls for Smooth 100+ Rendering -->
+    <div id="paginationBar" class="hidden flex items-center justify-center gap-3 pt-2">
+      <button type="button" id="prevPageBtn" class="px-4 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-700 disabled:opacity-40">
+        Previous
+      </button>
+      <span id="pageInfo" class="text-xs font-bold text-slate-600">Page 1</span>
+      <button type="button" id="nextPageBtn" class="px-4 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-700 disabled:opacity-40">
+        Next
+      </button>
+    </div>
 
   </main>
 
-  <!-- 4. BOTTOM HORIZONTAL MENU BAR (Payment | Promotion | Tasks | Helpline) -->
-  <nav class="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-8px_25px_rgba(15,23,42,0.06)] py-2 px-3">
-    <div class="max-w-3xl mx-auto grid grid-cols-4 gap-2">
-      
-      <a href="payment.html" class="bottom-nav-item flex flex-col items-center justify-center py-2 px-1 rounded-xl bg-emerald-50/80 hover:bg-emerald-100 text-emerald-800 border border-emerald-200/80">
-        <i class="fa-solid fa-wallet text-base text-emerald-600 mb-1"></i>
-        <span class="text-[10px] sm:text-xs font-extrabold">Payment</span>
-      </a>
+  <!-- Balance Modal (Shows live Firebase balance + rates) -->
+  <div id="balanceModal" class="hidden fixed inset-0 z-50 bg-black/65 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-5 space-y-4 border border-slate-200 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 class="text-base font-extrabold text-slate-900">Your Dashboard Balance</h3>
+        <button type="button" id="closeBalanceModal" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="bg-slate-900 text-white rounded-2xl p-4 text-center">
+        <p class="text-[11px] text-slate-300">Available Balance</p>
+        <p id="modalBalanceValue" class="text-3xl font-extrabold text-amber-400 mt-1">Rs 0.00</p>
+      </div>
+      <div class="text-xs text-slate-600 space-y-1.5 bg-slate-50 rounded-2xl p-3.5">
+        <p>• <strong>Gmail Work:</strong> Rs 40 per Gmail</p>
+        <p>• <strong>Review Work:</strong> Rs 8 per Review</p>
+        <p>• Is balance se aap upar diye gaye products <strong>Free</strong> ya <strong>Buy</strong> kar sakte hain.</p>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <a href="gmail-selling.html" class="py-2.5 rounded-xl bg-sky-600 text-white text-center text-xs font-bold">Gmail (Rs 40)</a>
+        <a href="review.html" class="py-2.5 rounded-xl bg-purple-600 text-white text-center text-xs font-bold">Review (Rs 8)</a>
+      </div>
+    </div>
+  </div>
 
-      <a href="free-promotion.html" class="bottom-nav-item flex flex-col items-center justify-center py-2 px-1 rounded-xl bg-blue-50/80 hover:bg-blue-100 text-blue-800 border border-blue-200/80">
-        <i class="fa-solid fa-bullhorn text-base text-blue-600 mb-1"></i>
-        <span class="text-[10px] sm:text-xs font-extrabold">Promotion</span>
-      </a>
+  <!-- Buy / Order Modal -->
+  <div id="orderModal" class="hidden fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-md w-full p-5 space-y-4 border border-slate-200 shadow-2xl my-auto">
+      <div class="flex items-start justify-between gap-2 border-b border-slate-100 pb-3">
+        <div>
+          <span id="orderModeBadge" class="inline-block text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">ORDER</span>
+          <h3 id="orderProductTitle" class="text-base font-extrabold text-slate-900 mt-1">Product</h3>
+          <p id="orderProductMeta" class="text-xs text-slate-500"></p>
+        </div>
+        <button type="button" id="closeOrderModal" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center shrink-0">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
 
-      <a href="task.html" class="bottom-nav-item flex flex-col items-center justify-center py-2 px-1 rounded-xl bg-rose-50/80 hover:bg-rose-100 text-rose-800 border border-rose-200/80">
-        <i class="fa-solid fa-list-check text-base text-rose-600 mb-1"></i>
-        <span class="text-[10px] sm:text-xs font-extrabold">Tasks</span>
-      </a>
+      <form id="orderForm" class="space-y-2.5 text-xs">
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Full Name</label>
+          <input type="text" id="ordName" required placeholder="Apna poora naam" class="w-full px-3 py-2.5 rounded-xl border border-slate-300">
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">WhatsApp Number</label>
+            <input type="tel" id="ordWhatsapp" required placeholder="03001234567" class="w-full px-3 py-2.5 rounded-xl border border-slate-300">
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Contact Number</label>
+            <input type="tel" id="ordContact" required placeholder="03001234567" class="w-full px-3 py-2.5 rounded-xl border border-slate-300">
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">City</label>
+            <input type="text" id="ordCity" required placeholder="City" class="w-full px-3 py-2.5 rounded-xl border border-slate-300">
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Country</label>
+            <input type="text" id="ordCountry" required value="Pakistan" class="w-full px-3 py-2.5 rounded-xl border border-slate-300">
+          </div>
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Full Address &amp; Details</label>
+          <textarea id="ordDetails" rows="3" required placeholder="House/Street, landmark, delivery instructions..." class="w-full px-3 py-2.5 rounded-xl border border-slate-300"></textarea>
+        </div>
+        <button type="submit" id="submitOrderBtn" class="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold uppercase tracking-wider">
+          Submit Order
+        </button>
+      </form>
+    </div>
+  </div>
 
-      <a href="help-centre.html" class="bottom-nav-item flex flex-col items-center justify-center py-2 px-1 rounded-xl bg-rose-50/80 hover:bg-rose-100 text-rose-800 border border-rose-200/80">
-        <i class="fa-solid fa-headset text-base text-rose-600 mb-1"></i>
-        <span class="text-[10px] sm:text-xs font-extrabold">Helpline</span>
-      </a>
+  <!-- My Orders Modal (Live Status: Pending / In Progress / Received / Delivered / Rejected) -->
+  <div id="ordersModal" class="hidden fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-5 space-y-3 border border-slate-200 shadow-2xl max-h-[85vh] flex flex-col">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 class="text-base font-extrabold text-slate-900">My Orders &amp; Parcel Status</h3>
+        <button type="button" id="closeOrdersModal" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div id="ordersList" class="overflow-y-auto space-y-2.5 pr-1 text-xs"></div>
+    </div>
+  </div>
 
+  <!-- 5 Bottom Buttons (Exact Request) -->
+  <nav class="fixed bottom-0 inset-x-0 z-40 bg-white border-t border-slate-200 shadow-[0_-6px_20px_rgba(15,23,42,0.06)]">
+    <div class="max-w-3xl mx-auto grid grid-cols-5 gap-1 p-1.5">
+      <a href="gmail-selling.html" class="nav-btn bg-sky-50 text-sky-800 border border-sky-200">
+        <i class="fa-solid fa-envelope text-sm"></i>
+        <span>Gmail</span>
+        <small class="text-[8px] font-bold text-sky-600">Rs 40/Gmail</small>
+      </a>
+      <a href="review.html" class="nav-btn bg-purple-50 text-purple-800 border border-purple-200">
+        <i class="fa-solid fa-star text-sm"></i>
+        <span>Review Work</span>
+        <small class="text-[8px] font-bold text-purple-600">Rs 8/Review</small>
+      </a>
+      <button type="button" id="balanceNavBtn" class="nav-btn bg-amber-50 text-amber-900 border border-amber-300">
+        <i class="fa-solid fa-wallet text-sm"></i>
+        <span>Balance</span>
+        <small id="navBalanceSub" class="text-[8px] font-bold text-amber-700">Rs 0</small>
+      </button>
+      <a href="payment.html" class="nav-btn bg-emerald-50 text-emerald-800 border border-emerald-200">
+        <i class="fa-solid fa-money-bill-transfer text-sm"></i>
+        <span>Withdraw</span>
+        <small class="text-[8px] font-bold text-emerald-600">Payout</small>
+      </a>
+      <a href="referral.html" class="nav-btn bg-slate-100 text-slate-800 border border-slate-300">
+        <i class="fa-solid fa-users text-sm"></i>
+        <span>Referral</span>
+        <small class="text-[8px] font-bold text-slate-600">Invite</small>
+      </a>
     </div>
   </nav>
 
-  <!-- Firebase Realtime Integration & Logic -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
     import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
-    import { getDatabase, ref, onValue, push, set, update } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+    import { getDatabase, ref, onValue, push, set, runTransaction } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyC0ufsDkglGIXuU8Tj3wg4-yexoI6oxBm4",
@@ -400,250 +258,318 @@
       measurementId: "G-837LHT24Y3"
     };
 
+    const GMAIL_RATE = 40;
+    const REVIEW_RATE = 8;
+    const PAGE_SIZE = 12;
+
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getDatabase(app);
 
+    const $ = id => document.getElementById(id);
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({
+      '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+    }[c]));
+    const money = n => 'Rs ' + Number(n || 0).toLocaleString('en-PK', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
     let currentUser = null;
-    let currentUserData = null;
+    let currentUserData = {};
+    let userBalance = 0;
+    let allProducts = [];
+    let filteredProducts = [];
+    let currentPage = 1;
+    let activeOrderTarget = null; // { product, mode: 'free' | 'buy' }
+    let deferredInstallPrompt = null;
 
-    // Toast Notification Helper
-    function showToast(msg, type = 'success') {
-      const container = document.getElementById('toast-container');
+    function toast(msg, type = 'success') {
       const el = document.createElement('div');
-      const style = type === 'success'
-        ? 'bg-slate-900 text-white border-emerald-500'
-        : 'bg-red-600 text-white border-red-800';
-      el.className = `p-3.5 rounded-xl border-l-4 ${style} shadow-xl text-xs font-bold pointer-events-auto transition-all duration-300`;
-      el.innerText = msg;
-      container.appendChild(el);
-      setTimeout(() => el.remove(), 4000);
+      el.className = `px-4 py-3 rounded-xl text-xs font-bold text-white shadow-lg pointer-events-auto ${type === 'error' ? 'bg-rose-600' : 'bg-slate-900'}`;
+      el.textContent = msg;
+      $('toast-container').appendChild(el);
+      setTimeout(() => el.remove(), 3500);
     }
 
-    // Toggle Click Ads Vertical Sub-menu
-    const toggleClickAdsBtn = document.getElementById('toggleClickAdsBtn');
-    const clickAdsVerticalMenu = document.getElementById('clickAdsVerticalMenu');
-    const closeClickAdsMenu = document.getElementById('closeClickAdsMenu');
-
-    toggleClickAdsBtn.addEventListener('click', () => {
-      clickAdsVerticalMenu.classList.toggle('hidden');
-    });
-    closeClickAdsMenu.addEventListener('click', () => {
-      clickAdsVerticalMenu.classList.add('hidden');
+    // Download App (PWA Install)
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
     });
 
-    // Copy Referral Link
-    document.getElementById('copyRefBtn').addEventListener('click', () => {
-      const refInput = document.getElementById('userRefLink');
-      refInput.select();
-      refInput.setSelectionRange(0, 99999);
-      navigator.clipboard.writeText(refInput.value);
-      showToast("Referral link copy ho gaya! Ab groups mein share karein.");
+    $('downloadAppBtn').addEventListener('click', async () => {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+      } else {
+        toast('Browser menu (⋮) mein ja kar "Add to Home screen" / "Install app" par tap karein.');
+      }
     });
 
-    // Logout Handler
-    document.getElementById('logoutBtn').addEventListener('click', async () => {
+    // Balance Modal
+    $('balanceNavBtn').addEventListener('click', () => {
+      $('modalBalanceValue').textContent = money(userBalance);
+      $('balanceModal').classList.remove('hidden');
+    });
+    $('closeBalanceModal').addEventListener('click', () => $('balanceModal').classList.add('hidden'));
+
+    // Orders Modal
+    $('openOrdersModalBtn').addEventListener('click', () => $('ordersModal').classList.remove('hidden'));
+    $('closeOrdersModal').addEventListener('click', () => $('ordersModal').classList.add('hidden'));
+
+    // Logout
+    $('logoutBtn').addEventListener('click', async () => {
       await signOut(auth);
-      window.location.href = "index.html";
+      location.href = 'index.html';
     });
 
-    function blobToDataUrl(blob) {
-      return new Promise((resolve, reject) => {
-        try {
-          const reader = new FileReader();
-          reader.onload = () => {
-            if (typeof reader.result === 'string' && reader.result.length > 10) {
-              resolve(reader.result);
-            } else {
-              reject(new Error('Empty reader result'));
-            }
-          };
-          reader.onerror = () => reject(reader.error || new Error('FileReader error'));
-          reader.readAsDataURL(blob);
-        } catch (e) {
-          reject(e);
-        }
-      });
+    function normalizeImages(p) {
+      const imgs = [];
+      if (Array.isArray(p.images)) imgs.push(...p.images);
+      for (const k of ['image1', 'image2', 'image3', 'imageUrl', 'thumbnail']) {
+        if (p[k]) imgs.push(p[k]);
+      }
+      const unique = [...new Set(imgs.filter(Boolean))];
+      return unique.slice(0, 3);
     }
 
-    async function getScreenshotPayload(file) {
-      let objUrl = '';
-      if (typeof URL !== 'undefined' && URL.createObjectURL) {
-        try {
-          objUrl = URL.createObjectURL(file);
-        } catch (_) {
-          objUrl = '';
-        }
+    function renderProducts() {
+      const q = ($('productSearch').value || '').trim().toLowerCase();
+      filteredProducts = q
+        ? allProducts.filter(p =>
+            String(p.title || '').toLowerCase().includes(q) ||
+            String(p.description || '').toLowerCase().includes(q)
+          )
+        : allProducts;
+
+      const totalPages = Math.max(1, Math.ceil(filteredProducts.length / PAGE_SIZE));
+      if (currentPage > totalPages) currentPage = 1;
+
+      const start = (currentPage - 1) * PAGE_SIZE;
+      const slice = filteredProducts.slice(start, start + PAGE_SIZE);
+
+      $('productCountLabel').textContent = `${filteredProducts.length} Items`;
+
+      if (slice.length === 0) {
+        $('productsGrid').innerHTML = `
+          <div class="col-span-full bg-white border border-slate-200 rounded-2xl p-8 text-center text-xs text-slate-500">
+            Abhi koi product available nahi hai. Admin panel se products add karein.
+          </div>`;
+        $('paginationBar').classList.add('hidden');
+        return;
       }
 
-      if (objUrl) {
-        try {
-          const compressed = await new Promise((resolve, reject) => {
-            const img = new Image();
-            const timer = setTimeout(() => reject(new Error('Image load timeout')), 8000);
-            img.onload = () => {
-              clearTimeout(timer);
-              try {
-                const w = img.naturalWidth || img.width || 0;
-                const h = img.naturalHeight || img.height || 0;
-                if (!w || !h) return reject(new Error('Zero dimensions'));
-                const scale = Math.min(1, 800 / w);
-                const canvas = document.createElement('canvas');
-                canvas.width = Math.max(1, Math.round(w * scale));
-                canvas.height = Math.max(1, Math.round(h * scale));
-                const ctx = canvas.getContext('2d');
-                if (!ctx) return reject(new Error('No 2d context'));
-                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-                resolve(canvas.toDataURL('image/jpeg', 0.72));
-              } catch (err) {
-                reject(err);
-              }
-            };
-            img.onerror = () => {
-              clearTimeout(timer);
-              reject(new Error('img onerror'));
-            };
-            img.src = objUrl;
-          });
-          URL.revokeObjectURL(objUrl);
-          return compressed;
-        } catch (_) {
-          // Canvas path failed, try blob -> dataUrl or direct fetch
-        }
+      $('productsGrid').innerHTML = slice.map((p, idx) => {
+        const price = Number(p.price || 0);
+        const gmailsNeeded = price > 0 ? Math.ceil(price / GMAIL_RATE) : 0;
+        const reviewsNeeded = price > 0 ? Math.ceil(price / REVIEW_RATE) : 0;
+        const imgs = normalizeImages(p);
+        const firstImg = imgs[0] || '';
+        const canFreeBuy = price > 0 && userBalance >= price;
+
+        const thumbsHtml = imgs.length > 1
+          ? `<div class="flex gap-1.5 mt-2">
+              ${imgs.map((src, ti) => `
+                <button type="button" data-card-idx="${idx}" data-src="${esc(src)}" class="thumb-btn w-11 h-11 rounded-lg overflow-hidden border ${ti === 0 ? 'border-slate-900' : 'border-slate-200'} shrink-0">
+                  <img src="${esc(src)}" loading="lazy" decoding="async" alt="" class="w-full h-full object-cover">
+                </button>
+              `).join('')}
+             </div>`
+          : '';
+
+        return `
+          <article class="market-card flex flex-col justify-between" data-product-id="${esc(p.id)}">
+            <div>
+              <div class="relative h-48 bg-slate-100 overflow-hidden">
+                ${firstImg
+                  ? `<img id="main-img-${idx}" src="${esc(firstImg)}" loading="lazy" decoding="async" alt="${esc(p.title || 'Product')}" class="w-full h-full object-cover">`
+                  : `<div class="w-full h-full flex items-center justify-center text-slate-400 text-xs">No Image</div>`
+                }
+                <span class="badge-free-gmail absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full text-[10px] font-extrabold shadow-sm">
+                  ${gmailsNeeded} Gmail = Free
+                </span>
+              </div>
+              <div class="p-4 space-y-2">
+                <div class="flex items-start justify-between gap-2">
+                  <h3 class="text-sm font-extrabold text-slate-900 leading-snug">${esc(p.title || 'Untitled Product')}</h3>
+                  <span class="text-sm font-extrabold text-emerald-700 shrink-0">${money(price)}</span>
+                </div>
+                <p class="text-xs text-slate-600 line-clamp-2">${esc(p.description || '')}</p>
+                <p class="text-[11px] text-amber-800 bg-amber-50 border border-amber-200/70 rounded-xl px-2.5 py-1.5 font-semibold">
+                  Dashboard balance (Gmail Rs 40 / Review Rs 8) se <strong>Free</strong> lein: <strong>${gmailsNeeded} Gmails</strong> ya ~<strong>${reviewsNeeded} Reviews</strong>.
+                </p>
+                ${thumbsHtml}
+              </div>
+            </div>
+            <div class="px-4 pb-4 pt-1 grid grid-cols-2 gap-2">
+              <button type="button" data-action="free" data-id="${esc(p.id)}" class="order-trigger py-2.5 rounded-xl text-xs font-extrabold ${canFreeBuy ? 'bg-emerald-600 hover:bg-emerald-700 text-white' : 'bg-emerald-50 text-emerald-800 border border-emerald-200'}">
+                Free (Balance)
+              </button>
+              <button type="button" data-action="buy" data-id="${esc(p.id)}" class="order-trigger py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold">
+                Buy Now
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.thumb-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const cardIdx = btn.dataset.cardIdx;
+          const imgEl = $(`main-img-${cardIdx}`);
+          if (imgEl && btn.dataset.src) imgEl.src = btn.dataset.src;
+          btn.parentElement.querySelectorAll('.thumb-btn').forEach(b => b.classList.remove('border-slate-900'));
+          btn.classList.add('border-slate-900');
+        });
+      });
+
+      document.querySelectorAll('.order-trigger').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const prod = allProducts.find(x => String(x.id) === String(btn.dataset.id));
+          if (!prod) return;
+          const mode = btn.dataset.action;
+          const price = Number(prod.price || 0);
+          if (mode === 'free' && userBalance < price) {
+            toast(`Free claim ke liye aapke dashboard balance mein kam az kam ${money(price)} zaroori hain.`, 'error');
+            return;
+          }
+          activeOrderTarget = { product: prod, mode };
+          $('orderModeBadge').textContent = mode === 'free' ? 'FREE WITH BALANCE' : 'DIRECT BUY ORDER';
+          $('orderProductTitle').textContent = prod.title || 'Product';
+          $('orderProductMeta').textContent = `Price: ${money(price)} • ${Math.ceil(price / GMAIL_RATE)} Gmails equivalent`;
+          $('ordName').value = currentUserData.name || '';
+          $('orderModal').classList.remove('hidden');
+        });
+      });
+
+      if (totalPages > 1) {
+        $('paginationBar').classList.remove('hidden');
+        $('pageInfo').textContent = `Page ${currentPage} / ${totalPages}`;
+        $('prevPageBtn').disabled = currentPage <= 1;
+        $('nextPageBtn').disabled = currentPage >= totalPages;
+      } else {
+        $('paginationBar').classList.add('hidden');
       }
+    }
+
+    $('productSearch').addEventListener('input', () => { currentPage = 1; renderProducts(); });
+    $('prevPageBtn').addEventListener('click', () => { if (currentPage > 1) { currentPage--; renderProducts(); } });
+    $('nextPageBtn').addEventListener('click', () => { currentPage++; renderProducts(); });
+    $('closeOrderModal').addEventListener('click', () => $('orderModal').classList.add('hidden'));
+
+    // Submit Order to Firebase Realtime DB
+    $('orderForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!currentUser || !activeOrderTarget) return;
+
+      const { product, mode } = activeOrderTarget;
+      const price = Number(product.price || 0);
+      const btn = $('submitOrderBtn');
+      btn.disabled = true;
+      btn.textContent = 'Submitting...';
 
       try {
-        const res = await blobToDataUrl(file);
-        if (objUrl) {
-          try { URL.revokeObjectURL(objUrl); } catch (_) {}
-        }
-        return res;
-      } catch (_) {
-        if (objUrl) {
-          try {
-            const resp = await fetch(objUrl);
-            const fetchedBlob = await resp.blob();
-            const res = await blobToDataUrl(fetchedBlob);
-            try { URL.revokeObjectURL(objUrl); } catch (_) {}
-            return res;
-          } catch (e2) {
-            try { URL.revokeObjectURL(objUrl); } catch (_) {}
-            throw e2;
+        if (mode === 'free') {
+          const balRef = ref(db, `users/${currentUser.uid}/balance`);
+          const tx = await runTransaction(balRef, curr => {
+            const v = Number(curr || 0);
+            if (v < price) return; // abort
+            return Number((v - price).toFixed(2));
+          });
+          if (!tx.committed) {
+            toast('Balance kam hai, free order complete nahi ho saka.', 'error');
+            return;
           }
         }
-        throw new Error('Selected screenshot file could not be loaded.');
-      }
-    }
 
-    // Submit Facebook Post Screenshot Task to Admin (Firebase)
-    document.getElementById('postTaskForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      if (!currentUser) {
-        showToast("Pehle login karein!", "error");
-        return;
-      }
-
-      const btn = document.getElementById('submitPostBtn');
-      const groupName = document.getElementById('fbGroupName').value.trim();
-      const fileInput = document.getElementById('postScreenshot');
-
-      if (!fileInput.files || fileInput.files.length === 0) {
-        showToast("Barah-e-karam post ka screenshot select karein!", "error");
-        return;
-      }
-
-      btn.disabled = true;
-      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Submitting to Admin...`;
-
-      try {
-        const finalImage = await getScreenshotPayload(fileInput.files[0]);
-        const newSubRef = push(ref(db, 'admin/facebookPostSubmissions'));
-        const subId = newSubRef.key;
-        const nowISO = new Date().toISOString();
-
+        const orderRef = push(ref(db, 'admin/productOrders'));
+        const orderId = orderRef.key;
         const payload = {
-          id: subId,
+          id: orderId,
           uid: currentUser.uid,
-          userName: currentUserData?.name || currentUser.displayName || currentUser.email || "User",
-          userEmail: currentUser.email || "",
-          groupInfo: groupName,
-          caption: groupName,
-          screenshotUrl: finalImage,
-          screenshotBase64: finalImage,
-          rewardAmount: 1,
-          status: "Pending",
-          submittedAt: nowISO,
-          timestamp: nowISO
+          userEmail: currentUser.email || '',
+          productId: product.id,
+          productTitle: product.title || 'Product',
+          productPrice: price,
+          paymentType: mode === 'free' ? 'Free (Dashboard Balance)' : 'Direct Buy',
+          fullName: $('ordName').value.trim(),
+          whatsapp: $('ordWhatsapp').value.trim(),
+          contactNumber: $('ordContact').value.trim(),
+          city: $('ordCity').value.trim(),
+          country: $('ordCountry').value.trim(),
+          details: $('ordDetails').value.trim(),
+          status: 'Pending',
+          createdAt: new Date().toISOString()
         };
 
-        await set(newSubRef, payload);
-        await set(ref(db, `user_facebook_submissions/${currentUser.uid}/${subId}`), {
-          id: subId,
-          groupInfo: groupName,
-          rewardAmount: 1,
-          status: "Pending",
-          timestamp: nowISO
-        });
+        await set(orderRef, payload);
+        await set(ref(db, `user_product_orders/${currentUser.uid}/${orderId}`), payload);
 
-        showToast("Post screenshot admin ko bhej diya gaya hai! Approval par Rs 1 milenge.");
-        document.getElementById('postTaskForm').reset();
+        $('orderForm').reset();
+        $('orderModal').classList.add('hidden');
+        toast('Order admin panel mein bhej diya gaya hai! Status "My Orders" mein dekhein.');
       } catch (err) {
-        console.error(err);
-        showToast("Upload karne mein masla aaya: " + (err?.message || "Dobara try karein."), "error");
+        toast('Order error: ' + (err?.message || 'Try again'), 'error');
       } finally {
         btn.disabled = false;
-        btn.innerHTML = `<i class="fa-solid fa-paper-plane"></i> Submit Post Screenshot (Earn Rs 1)`;
+        btn.textContent = 'Submit Order';
       }
     });
 
-    // Auth & Realtime Balance + Referral Threshold Sync
-    onAuthStateChanged(auth, (user) => {
+    // Realtime Products Listener
+    onValue(ref(db, 'admin/marketplaceProducts'), snap => {
+      const list = [];
+      snap.forEach(c => {
+        const v = c.val();
+        if (v && typeof v === 'object') list.push({ id: v.id || c.key, ...v });
+      });
+      list.sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
+      allProducts = list;
+      renderProducts();
+    });
+
+    // Auth & Realtime User Balance + Orders Status
+    onAuthStateChanged(auth, user => {
       if (!user) {
-        window.location.href = "index.html";
+        location.href = 'index.html';
         return;
       }
-
       currentUser = user;
-      const userRef = ref(db, 'users/' + user.uid);
+      $('userEmailLabel').textContent = user.email || 'Member';
 
-      onValue(userRef, async (snapshot) => {
-        if (!snapshot.exists()) return;
-        const data = snapshot.val();
-        currentUserData = data;
+      onValue(ref(db, `users/${user.uid}`), snap => {
+        currentUserData = snap.val() || {};
+        userBalance = Number(currentUserData.balance || 0);
+        $('navBalanceSub').textContent = 'Rs ' + Math.round(userBalance);
+        $('modalBalanceValue').textContent = money(userBalance);
+        if (currentUserData.name) $('userEmailLabel').textContent = currentUserData.name;
+        renderProducts();
+      });
 
-        document.getElementById('userName').innerText = data.name || "Member";
+      onValue(ref(db, `user_product_orders/${user.uid}`), snap => {
+        const orders = [];
+        snap.forEach(c => orders.push(c.val()));
+        orders.sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
+        $('ordersCountBadge').textContent = orders.length;
 
-        // Generate user referral link dynamically
-        const baseUrl = window.location.origin;
-        const refCode = data.referralCode || data.username || user.uid;
-        document.getElementById('userRefLink').value = `${baseUrl}/index.html?ref=${refCode}`;
-
-        // Referral Logic: Rs 100 per valid referral.
-        // Jab total invite earning Rs 1000 (10 referrals) jama ho toh sirf Rs 100 release hoga, baaki pending rahega.
-        const totalInvites = data.totalReferrals || 0;
-        const totalEarnedFromInvites = totalInvites * 100;
-        const alreadyReleased = data.releasedReferralBonus || 0;
-
-        // Calculate how many 1000-rupee milestones reached (each 1000 unlocks 100 Rs)
-        const milestonesReached = Math.floor(totalEarnedFromInvites / 1000);
-        const eligibleReleaseTotal = milestonesReached * 100;
-
-        let currentWalletBalance = parseFloat(data.balance || 0);
-
-        if (eligibleReleaseTotal > alreadyReleased) {
-          const newUnlockAmount = eligibleReleaseTotal - alreadyReleased;
-          currentWalletBalance += newUnlockAmount;
-
-          await update(userRef, {
-            balance: currentWalletBalance,
-            releasedReferralBonus: eligibleReleaseTotal,
-            pendingReferralHold: totalEarnedFromInvites - eligibleReleaseTotal
-          });
-        }
-
-        document.getElementById('walletBalance').innerText = `Rs ${currentWalletBalance.toFixed(2)}`;
-        document.getElementById('totalInvitesCount').innerText = totalInvites;
-        document.getElementById('releasedRefBonus').innerText = `Rs ${eligibleReleaseTotal}`;
+        $('ordersList').innerHTML = orders.length === 0
+          ? '<p class="text-slate-500 text-center py-6">Abhi koi order nahi hai.</p>'
+          : orders.map(o => {
+              const st = String(o.status || 'Pending');
+              const tone = st.toLowerCase().includes('reject')
+                ? 'bg-rose-100 text-rose-800'
+                : (st.toLowerCase().includes('deliver') || st.toLowerCase().includes('receiv'))
+                  ? 'bg-emerald-100 text-emerald-800'
+                  : 'bg-amber-100 text-amber-800';
+              return `
+                <div class="border border-slate-200 rounded-2xl p-3 space-y-1 bg-slate-50">
+                  <div class="flex items-center justify-between gap-2">
+                    <strong class="text-slate-900">${esc(o.productTitle)}</strong>
+                    <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${tone}">${esc(st)}</span>
+                  </div>
+                  <p class="text-[11px] text-slate-600">${esc(o.paymentType)} • ${money(o.productPrice)} • ${esc(o.city)}, ${esc(o.country)}</p>
+                </div>
+              `;
+            }).join('');
       });
     });
   </script>
