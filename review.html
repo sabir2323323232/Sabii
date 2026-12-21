@@ -9,9 +9,9 @@
 <style>
 .hidden{display:none!important}
 *{box-sizing:border-box}
-body{margin:0;padding-bottom:95px;font-family:Inter,Arial,sans-serif;background:#ffffff;color:#1f2937;overflow-x:hidden}
+body{margin:0;padding-bottom:95px;font-family:Inter,Arial,sans-serif;background:#f8fafc;color:#1f2937;overflow-x:hidden}
 .brand-accent{color:#1d4ed8}
-.card{background:#ffffff;border:1px solid #e5e7eb;border-radius:16px;box-shadow:0 2px 10px rgba(15,23,42,.04)}
+.card{background:#ffffff;border:1px solid #e5e7eb;border-radius:18px;box-shadow:0 4px 16px rgba(15,23,42,.04)}
 .btn{background:#1a73e8;color:#ffffff}
 .btn:hover{background:#1558b0}
 .muted{color:#6b7280}
@@ -22,6 +22,8 @@ body{margin:0;padding-bottom:95px;font-family:Inter,Arial,sans-serif;background:
 
 <body>
 
+<div id="toast-container" class="fixed top-4 right-4 z-[90] flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
+
 <header class="sticky top-0 z-30 bg-white border-b border-gray-200">
  <div class="max-w-4xl mx-auto px-3 h-16 flex items-center justify-between">
   <div class="flex items-center gap-2.5">
@@ -30,7 +32,7 @@ body{margin:0;padding-bottom:95px;font-family:Inter,Arial,sans-serif;background:
    </a>
    <div>
     <b class="text-lg brand-accent">Review Work</b>
-    <small class="block text-[10px] muted">Daily Reviews WhatsApp Group</small>
+    <small class="block text-[10px] muted">Rs 8 / Review • Weekly Approval</small>
    </div>
   </div>
   <div class="text-right">
@@ -42,31 +44,102 @@ body{margin:0;padding-bottom:95px;font-family:Inter,Arial,sans-serif;background:
 
 <main class="max-w-4xl mx-auto p-4 space-y-4">
 
- <section class="card p-6 sm:p-8 text-center space-y-4 border-emerald-200">
-  <span class="w-16 h-16 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center text-3xl mx-auto">
-   <i class="fa-brands fa-whatsapp"></i>
+ <!-- Mandatory 1-Week Approval & Payment Notice -->
+ <section class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 flex items-start gap-3">
+  <span class="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0 text-base">
+   <i class="fa-solid fa-calendar-week"></i>
   </span>
-
-  <div class="space-y-2 max-w-xl mx-auto">
-   <span class="inline-block text-[11px] font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">
-    Daily Reviews • Direct Admin Payment
-   </span>
-   <h1 class="text-lg sm:text-xl font-bold text-gray-900">Is WhatsApp Group Ko Join Karein</h1>
-   <p class="text-xs sm:text-sm text-gray-700 leading-relaxed">
-    Is group ko join karein — isme <strong>daily reviews</strong> aate hain, bas <strong>simple review</strong> karna hai. WhatsApp group join karein, daily ke reviews aayenge aur <strong>daily ke weekly paise</strong> milenge. <strong>Admin aapko direct paise denge.</strong>
+  <div class="space-y-1">
+   <h1 class="text-sm sm:text-base font-extrabold text-amber-950">
+    Zaroori Notice: 1 Week Baad Review Approve Aur Payment Milegi
+   </h1>
+   <p class="text-xs text-amber-900 leading-relaxed">
+    Jab aap review complete karke screenshot submit kar dete hain, to <strong>1 week (7 din) baad</strong> aapki review approve hogi aur <strong>1 week ke baad</strong> aapko payment milegi.
    </p>
   </div>
+ </section>
 
-  <div class="pt-1">
-   <a href="https://chat.whatsapp.com/EGDgCCyxvdwK4rNx5oKCrZ?s=cl&p=a&iam=2" target="_blank" rel="noopener noreferrer" class="wa-btn px-6 py-3.5 rounded-xl text-sm font-bold inline-flex items-center justify-center gap-2 shadow-sm">
-    <i class="fa-brands fa-whatsapp text-lg"></i>
-    <span>Join WhatsApp Group</span>
-   </a>
+ <!-- Active Review Tasks (Loaded from Admin Panel) -->
+ <section class="space-y-3">
+  <div class="flex items-center justify-between gap-2">
+   <h2 class="text-sm font-extrabold text-gray-900 flex items-center gap-2">
+    <i class="fa-solid fa-list-check text-blue-600"></i> Active Review Tasks
+   </h2>
+   <span id="taskCountBadge" class="text-[11px] font-bold bg-blue-50 text-blue-700 border border-blue-200 px-2.5 py-1 rounded-full">
+    0 Tasks
+   </span>
+  </div>
+  <div id="tasksContainer" class="space-y-4">
+   <div class="card p-6 text-center text-xs text-gray-500">Loading review tasks...</div>
+  </div>
+ </section>
+
+ <!-- Submit Review Proof Form -->
+ <section id="submitSection" class="card p-5 space-y-4 border-blue-200">
+  <div class="flex items-center justify-between gap-2 border-b border-gray-100 pb-3">
+   <div>
+    <h2 class="text-base font-extrabold text-gray-900">Review Screenshot Submit Karein</h2>
+    <p class="text-[11px] text-gray-500">1 week baad verification &amp; approval ke baad balance/payout mein count hoga.</p>
+   </div>
+   <span class="text-[11px] font-extrabold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">
+    1 Week Approval
+   </span>
   </div>
 
-  <p class="text-[11px] muted break-all">
-   https://chat.whatsapp.com/EGDgCCyxvdwK4rNx5oKCrZ?s=cl&amp;p=a&amp;iam=2
+  <form id="reviewProofForm" class="space-y-3 text-xs">
+   <div>
+    <label class="block font-bold text-gray-700 mb-1">Select Task</label>
+    <select id="selectedTaskId" required class="w-full px-3 py-2.5 rounded-xl border border-gray-300 bg-white font-medium">
+     <option value="">-- Task choose karein --</option>
+    </select>
+   </div>
+
+   <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+    <div>
+     <label class="block font-bold text-gray-700 mb-1">Aapka Review Link / Profile Name</label>
+     <input type="text" id="reviewerProfile" required placeholder="Review link ya account name" class="w-full px-3 py-2.5 rounded-xl border border-gray-300">
+    </div>
+    <div>
+     <label class="block font-bold text-gray-700 mb-1">Review Screenshot (Upload)</label>
+     <input type="file" id="reviewScreenshotInput" accept="image/*" required class="w-full text-xs text-gray-600 file:mr-2 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-blue-50 file:text-blue-700 file:font-bold border border-dashed border-gray-300 rounded-xl p-1.5 bg-gray-50">
+    </div>
+   </div>
+
+   <div>
+    <label class="block font-bold text-gray-700 mb-1">Extra Note (Optional)</label>
+    <input type="text" id="reviewNote" placeholder="Koi extra detail ho to likhein" class="w-full px-3 py-2.5 rounded-xl border border-gray-300">
+   </div>
+
+   <button type="submit" id="submitReviewBtn" class="w-full py-3 rounded-xl btn font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-2">
+    <i class="fa-solid fa-paper-plane"></i>
+    <span>Submit Review Screenshot (1 Week Approval)</span>
+   </button>
+  </form>
+ </section>
+
+ <!-- User Submitted Reviews Status -->
+ <section class="card p-5 space-y-3">
+  <h2 class="text-sm font-extrabold text-gray-900 flex items-center gap-2">
+   <i class="fa-solid fa-clock-rotate-left text-purple-600"></i> Aapke Submitted Reviews
+  </h2>
+  <div id="mySubmissionsList" class="space-y-2.5 text-xs">
+   <p class="text-gray-500 text-center py-4">Abhi koi review submit nahi hua.</p>
+  </div>
+ </section>
+
+ <!-- WhatsApp Group Helper -->
+ <section class="card p-5 text-center space-y-3 border-emerald-200">
+  <div class="inline-flex items-center gap-2 text-emerald-700 font-extrabold text-sm">
+   <i class="fa-brands fa-whatsapp text-xl"></i>
+   <span>Daily Reviews WhatsApp Group</span>
+  </div>
+  <p class="text-xs text-gray-600 max-w-lg mx-auto">
+   Updates ke liye group join karein. Yaad rakhein: review submit karne ke <strong>1 week baad</strong> approve aur payment milegi.
   </p>
+  <a href="https://chat.whatsapp.com/EGDgCCyxvdwK4rNx5oKCrZ?s=cl&p=a&iam=2" target="_blank" rel="noopener noreferrer" class="wa-btn px-5 py-2.5 rounded-xl text-xs font-bold inline-flex items-center gap-2">
+   <i class="fa-brands fa-whatsapp text-base"></i>
+   <span>Join WhatsApp Group</span>
+  </a>
  </section>
 
 </main>
@@ -74,7 +147,7 @@ body{margin:0;padding-bottom:95px;font-family:Inter,Arial,sans-serif;background:
 <script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js';
 import {getAuth, onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js';
-import {getDatabase, ref, onValue} from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js';
+import {getDatabase, ref, onValue, push, set} from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js';
 
 const firebaseConfig={
  apiKey:'AIzaSyC0ufsDkglGIXuU8Tj3wg4-yexoI6oxBm4',
@@ -91,16 +164,290 @@ const auth=getAuth(app);
 const db=getDatabase(app);
 
 const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({
+ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+}[c]));
 const money=n=>'Rs '+Number(n||0).toLocaleString('en-PK',{minimumFractionDigits:2,maximumFractionDigits:2});
+
+let currentUser=null;
+let currentUserData={};
+let reviewTasks=[];
+
+function toast(msg,type='success'){
+ const el=document.createElement('div');
+ el.className=`px-4 py-3 rounded-xl text-xs font-bold text-white shadow-lg pointer-events-auto ${type==='error'?'bg-rose-600':'bg-slate-900'}`;
+ el.textContent=msg;
+ $('toast-container').appendChild(el);
+ setTimeout(()=>el.remove(),3500);
+}
+
+function copyText(text,label='Copied'){
+ navigator.clipboard?.writeText(String(text||'')).then(()=>toast(`${label} copy ho gaya!`)).catch(()=>toast('Copy nahi ho saka','error'));
+}
+
+async function compressImageToDataUrl(file){
+ const dataUrl=await new Promise((resolve,reject)=>{
+  const reader=new FileReader();
+  reader.onload=()=>resolve(reader.result);
+  reader.onerror=reject;
+  reader.readAsDataURL(file);
+ });
+ return new Promise((resolve)=>{
+  const img=new Image();
+  img.onload=()=>{
+   const maxW=900;
+   const scale=Math.min(1,maxW/(img.width||maxW));
+   const canvas=document.createElement('canvas');
+   canvas.width=Math.max(1,Math.round((img.width||maxW)*scale));
+   canvas.height=Math.max(1,Math.round((img.height||maxW)*scale));
+   const ctx=canvas.getContext('2d');
+   ctx?.drawImage(img,0,0,canvas.width,canvas.height);
+   resolve(canvas.toDataURL('image/jpeg',0.72));
+  };
+  img.onerror=()=>resolve(dataUrl);
+  img.src=dataUrl;
+ });
+}
+
+function renderTasks(){
+ $('taskCountBadge').textContent=`${reviewTasks.length} Tasks`;
+ const select=$('selectedTaskId');
+ const prevVal=select.value;
+
+ select.innerHTML='<option value="">-- Task choose karein --</option>'+reviewTasks.map(t=>
+  `<option value="${esc(t.id)}">${esc(t.title||'Review Task')} (${esc(t.rewardText||'Rs 8')})</option>`
+ ).join('');
+ if(prevVal && reviewTasks.some(t=>String(t.id)===prevVal)) select.value=prevVal;
+ else if(reviewTasks[0]) select.value=reviewTasks[0].id;
+
+ if(reviewTasks.length===0){
+  $('tasksContainer').innerHTML=`
+   <div class="card p-6 text-center text-xs text-gray-500">
+    Abhi admin panel se koi review task active nahi hai.
+   </div>`;
+  return;
+ }
+
+ $('tasksContainer').innerHTML=reviewTasks.map((t,idx)=>{
+  const sampleImg=t.sampleImage||t.imageUrl||t.screenshotUrl||'';
+  const reviewLink=t.reviewLink||t.link||'';
+  const detailsText=t.details||t.words||t.twoLineWords||'';
+  const endingTag=t.endingTag||t.lastLine||t.suffix||'';
+  const eligibleDate=new Date(Date.now()+7*24*60*60*1000).toLocaleDateString('en-PK');
+
+  return `
+   <article class="card p-4 sm:p-5 space-y-4">
+    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gray-100 pb-2.5">
+     <div>
+      <span class="text-[10px] font-extrabold uppercase bg-blue-50 text-blue-700 border border-blue-200 px-2.5 py-0.5 rounded-full">
+       Task #${idx+1} • 1 Week Baad Approve
+      </span>
+      <h3 class="text-base font-extrabold text-gray-900 mt-1">${esc(t.title||'Review Task')}</h3>
+     </div>
+     <span class="text-xs font-extrabold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-xl">
+      ${esc(t.rewardText||'Rs 8 / Review')}
+     </span>
+    </div>
+
+    <!-- 1. Pehle Sample Screenshot -->
+    <div class="space-y-1.5">
+     <p class="text-xs font-bold text-gray-800">1. Sample Screenshot (Aise review karna hai):</p>
+     ${sampleImg
+      ? `<div class="rounded-2xl overflow-hidden border border-gray-200 bg-gray-100">
+          <img src="${esc(sampleImg)}" loading="lazy" alt="Sample Review Screenshot" class="w-full max-h-80 object-contain mx-auto bg-white">
+         </div>`
+      : `<div class="rounded-2xl border border-dashed border-gray-300 p-5 text-center text-xs text-gray-400">
+          Admin ne abhi sample screenshot upload nahi kiya.
+         </div>`
+     }
+    </div>
+
+    <!-- 2. Details: 2-Line Words + Last Ending Tag + Review Link -->
+    <div class="grid grid-cols-1 gap-2.5 text-xs">
+     <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-1.5">
+      <div class="flex items-center justify-between gap-2">
+       <span class="font-extrabold text-slate-900">2. Review Mein Ye Words / 2 Lines Likhein:</span>
+       <button type="button" data-copy="${esc(detailsText)}" data-label="Words" class="copy-btn px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-[11px] font-bold text-slate-700 hover:bg-slate-100">
+        <i class="fa-regular fa-copy mr-1"></i>Copy
+       </button>
+      </div>
+      <p class="text-slate-700 whitespace-pre-line leading-relaxed">${esc(detailsText||'Details admin panel se set hongi.')}</p>
+     </div>
+
+     <div class="bg-amber-50/80 border border-amber-200 rounded-2xl p-3.5 space-y-1.5">
+      <div class="flex items-center justify-between gap-2">
+       <span class="font-extrabold text-amber-950">3. Review Ke Last Mein Ye Cheez Lagayein:</span>
+       <button type="button" data-copy="${esc(endingTag)}" data-label="Last Tag" class="copy-btn px-2.5 py-1 rounded-lg bg-white border border-amber-300 text-[11px] font-bold text-amber-900 hover:bg-amber-100">
+        <i class="fa-regular fa-copy mr-1"></i>Copy
+       </button>
+      </div>
+      <p class="text-amber-950 font-semibold break-words">${esc(endingTag||'Last tag admin panel se set hoga.')}</p>
+     </div>
+
+     <div class="bg-blue-50/70 border border-blue-200 rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="min-w-0 flex-1">
+       <span class="block font-extrabold text-blue-950">4. Is Link Par Review Karein:</span>
+       <span class="text-blue-700 break-all">${esc(reviewLink||'Link admin panel se set hoga.')}</span>
+      </div>
+      ${reviewLink
+       ? `<a href="${esc(reviewLink)}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl btn text-xs font-bold shrink-0 inline-flex items-center gap-1.5">
+           <i class="fa-solid fa-arrow-up-right-from-square"></i> Open Link
+          </a>`
+       : ''
+      }
+     </div>
+    </div>
+
+    <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+     <span class="text-[11px] font-semibold text-gray-500">
+      Expected Approval / Payment Window: <strong class="text-gray-800">1 Week (~${eligibleDate})</strong>
+     </span>
+     <button type="button" data-select-task="${esc(t.id)}" class="select-task-btn px-4 py-2 rounded-xl bg-gray-900 hover:bg-gray-800 text-white text-xs font-bold">
+      Is Task Ka Screenshot Submit Karein
+     </button>
+    </div>
+   </article>
+  `;
+ }).join('');
+
+ document.querySelectorAll('.copy-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>copyText(btn.dataset.copy,btn.dataset.label));
+ });
+
+ document.querySelectorAll('.select-task-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+   $('selectedTaskId').value=btn.dataset.selectTask;
+   $('submitSection').scrollIntoView({behavior:'smooth',block:'start'});
+  });
+ });
+}
+
+$('reviewProofForm').addEventListener('submit',async(e)=>{
+ e.preventDefault();
+ if(!currentUser){
+  toast('Pehle login karein.','error');
+  return;
+ }
+
+ const taskId=$('selectedTaskId').value;
+ const taskObj=reviewTasks.find(t=>String(t.id)===String(taskId));
+ const profile=$('reviewerProfile').value.trim();
+ const note=$('reviewNote').value.trim();
+ const fileInput=$('reviewScreenshotInput');
+
+ if(!taskId){
+  toast('Barah-e-karam review task select karein.','error');
+  return;
+ }
+ if(!fileInput.files || !fileInput.files[0]){
+  toast('Review ka screenshot upload karein.','error');
+  return;
+ }
+
+ const btn=$('submitReviewBtn');
+ btn.disabled=true;
+ btn.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i><span>Submitting...</span>';
+
+ try{
+  const screenshotBase64=await compressImageToDataUrl(fileInput.files[0]);
+  const now=new Date();
+  const eligibleAt=new Date(now.getTime()+7*24*60*60*1000).toISOString();
+
+  const subRef=push(ref(db,'admin/reviewSubmissions'));
+  const subId=subRef.key;
+
+  const payload={
+   id:subId,
+   taskId,
+   taskTitle:taskObj?.title||'Review Task',
+   reviewLink:taskObj?.reviewLink||taskObj?.link||'',
+   uid:currentUser.uid,
+   userName:currentUserData.name||currentUser.email||'Member',
+   userEmail:currentUser.email||'',
+   reviewerProfile:profile,
+   note,
+   screenshotBase64,
+   approvalWindow:'1 Week (7 Days)',
+   eligibleApprovalAt:eligibleAt,
+   status:'Pending Weekly Approval',
+   submittedAt:now.toISOString()
+  };
+
+  await set(subRef,payload);
+  await set(ref(db,`user_review_submissions/${currentUser.uid}/${subId}`),{
+   id:subId,
+   taskId,
+   taskTitle:payload.taskTitle,
+   reviewerProfile:profile,
+   approvalWindow:'1 Week (7 Days)',
+   eligibleApprovalAt:eligibleAt,
+   status:'Pending Weekly Approval',
+   submittedAt:payload.submittedAt
+  });
+
+  $('reviewProofForm').reset();
+  toast('Review screenshot submit ho gaya! 1 week baad approve aur payment milegi.');
+ }catch(err){
+  toast('Submit error: '+(err?.message||'Try again'),'error');
+ }finally{
+  btn.disabled=false;
+  btn.innerHTML='<i class="fa-solid fa-paper-plane"></i><span>Submit Review Screenshot (1 Week Approval)</span>';
+ }
+});
+
+// Admin Review Tasks Realtime Listener
+onValue(ref(db,'admin/reviewTasks'),snap=>{
+ const list=[];
+ snap.forEach(c=>{
+  const v=c.val();
+  if(v && typeof v==='object' && v.active!==false){
+   list.push({id:v.id||c.key,...v});
+  }
+ });
+ reviewTasks=list;
+ renderTasks();
+});
 
 onAuthStateChanged(auth,user=>{
  if(!user){
   location.href='index.html';
   return;
  }
+ currentUser=user;
+
  onValue(ref(db,`users/${user.uid}`),snap=>{
-  const data=snap.val()||{};
-  $('wallet').textContent=money(data.balance||0);
+  currentUserData=snap.val()||{};
+  $('wallet').textContent=money(currentUserData.balance||0);
+ });
+
+ onValue(ref(db,`user_review_submissions/${user.uid}`),snap=>{
+  const rows=[];
+  snap.forEach(c=>rows.push(c.val()));
+  rows.sort((a,b)=>new Date(b.submittedAt||0)-new Date(a.submittedAt||0));
+
+  if(rows.length===0){
+   $('mySubmissionsList').innerHTML='<p class="text-gray-500 text-center py-4">Abhi koi review submit nahi hua.</p>';
+   return;
+  }
+
+  $('mySubmissionsList').innerHTML=rows.map(r=>{
+   const st=String(r.status||'Pending Weekly Approval');
+   const badge=st.toLowerCase().includes('reject')
+    ?'bg-rose-100 text-rose-800'
+    :st.toLowerCase().includes('approv')
+     ?'bg-emerald-100 text-emerald-800'
+     :'bg-amber-100 text-amber-800';
+   const dueDate=r.eligibleApprovalAt?new Date(r.eligibleApprovalAt).toLocaleDateString('en-PK'):'7 din baad';
+   return `
+    <div class="border border-gray-200 rounded-2xl p-3 bg-gray-50 flex flex-wrap items-center justify-between gap-2">
+     <div>
+      <strong class="text-gray-900">${esc(r.taskTitle||'Review Task')}</strong>
+      <p class="text-[11px] text-gray-600">Profile: ${esc(r.reviewerProfile||'-')} • Payment/Approval: ${esc(dueDate)}</p>
+     </div>
+     <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold ${badge}">${esc(st)}</span>
+    </div>
+   `;
+  }).join('');
  });
 });
 </script>
