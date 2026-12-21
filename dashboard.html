@@ -24,13 +24,14 @@
     .market-card {
       background: #ffffff;
       border: 1px solid #e2e8f0;
-      border-radius: 20px;
+      border-radius: 16px;
       overflow: hidden;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
     .market-card:hover {
       transform: translateY(-2px);
-      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.08);
     }
     .nav-btn {
       display: flex;
@@ -49,6 +50,22 @@
       background: #ecfdf5;
       color: #047857;
       border: 1px solid #a7f3d0;
+    }
+    .cat-pill {
+      white-space: nowrap;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+      color: #334155;
+      transition: all 0.15s ease;
+    }
+    .cat-pill.active {
+      background: #0f172a;
+      color: #fbbf24;
+      border-color: #0f172a;
     }
   </style>
 </head>
@@ -83,7 +100,7 @@
   </header>
 
   <!-- Clean Marketplace Main -->
-  <main class="max-w-6xl mx-auto px-3 sm:px-5 py-4 space-y-5">
+  <main class="max-w-6xl mx-auto px-3 sm:px-5 py-4 space-y-4">
 
     <!-- Notice Bar -->
     <div class="bg-amber-50 border border-amber-200 rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs text-amber-950">
@@ -107,8 +124,21 @@
       </div>
     </div>
 
-    <!-- Products Grid -->
-    <section id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></section>
+    <!-- Categories Bar (Directly below Search) -->
+    <div id="categoryBar" class="flex items-center gap-1.5 overflow-x-auto pb-1">
+      <button type="button" data-cat="all" class="cat-pill active">All</button>
+      <button type="button" data-cat="women clothes" class="cat-pill">Women Clothes</button>
+      <button type="button" data-cat="women shoes" class="cat-pill">Women Shoes</button>
+      <button type="button" data-cat="men clothes" class="cat-pill">Men Clothes</button>
+      <button type="button" data-cat="men shoes" class="cat-pill">Men Shoes</button>
+      <button type="button" data-cat="mobile" class="cat-pill">Mobile</button>
+      <button type="button" data-cat="accessories" class="cat-pill">Accessories</button>
+      <button type="button" data-cat="electronics" class="cat-pill">Electronics</button>
+      <button type="button" data-cat="home" class="cat-pill">Home</button>
+    </div>
+
+    <!-- Products Grid (2 per row compact cards) -->
+    <section id="productsGrid" class="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4"></section>
 
     <!-- Pagination Controls for Smooth 100+ Rendering -->
     <div id="paginationBar" class="hidden flex items-center justify-center gap-3 pt-2">
@@ -122,6 +152,47 @@
     </div>
 
   </main>
+
+  <!-- Expanded Product Detail Modal (Opens when clicking a compact product card) -->
+  <div id="productDetailModal" class="hidden fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-5 space-y-4 border border-slate-200 shadow-2xl my-auto">
+      <div class="flex items-start justify-between gap-2 border-b border-slate-100 pb-3">
+        <div>
+          <span id="detailStarBadge" class="hidden inline-flex items-center gap-1 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 mr-1">
+            <i class="fa-solid fa-star"></i> Featured
+          </span>
+          <span id="detailCatBadge" class="inline-block text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700"></span>
+          <h3 id="detailTitle" class="text-base font-extrabold text-slate-900 mt-1"></h3>
+        </div>
+        <button type="button" id="closeDetailModal" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center shrink-0">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="space-y-2">
+        <div class="h-64 rounded-2xl bg-slate-100 overflow-hidden">
+          <img id="detailMainImg" src="" alt="" class="w-full h-full object-cover">
+        </div>
+        <div id="detailThumbs" class="flex gap-2"></div>
+      </div>
+
+      <div class="flex items-center justify-between">
+        <span id="detailPrice" class="text-lg font-extrabold text-emerald-700"></span>
+        <span id="detailGmailBadge" class="badge-free-gmail px-3 py-1 rounded-full text-xs font-extrabold"></span>
+      </div>
+
+      <p id="detailDesc" class="text-xs text-slate-600 leading-relaxed whitespace-pre-line"></p>
+
+      <div class="grid grid-cols-2 gap-2.5 pt-1">
+        <button type="button" id="detailFreeBuyBtn" class="py-3 rounded-xl text-xs font-extrabold bg-emerald-600 hover:bg-emerald-700 text-white">
+          Free Buy
+        </button>
+        <button type="button" id="detailBuyNowBtn" class="py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold">
+          Buy Now
+        </button>
+      </div>
+    </div>
+  </div>
 
   <!-- Free Buy Insufficient Balance Modal -->
   <div id="freeBuyInfoModal" class="hidden fixed inset-0 z-50 bg-black/65 flex items-center justify-center p-4">
@@ -299,6 +370,8 @@
     let userBalance = 0;
     let allProducts = [];
     let filteredProducts = [];
+    let activeCategory = 'all';
+    let detailProductId = null;
     let currentPage = 1;
     let activeOrderTarget = null; // { product, mode: 'free' | 'buy' }
     let deferredInstallPrompt = null;
@@ -337,6 +410,9 @@
     // Free Buy Info Modal
     $('closeFreeBuyInfoModal').addEventListener('click', () => $('freeBuyInfoModal').classList.add('hidden'));
 
+    // Product Detail Modal
+    $('closeDetailModal').addEventListener('click', () => $('productDetailModal').classList.add('hidden'));
+
     // Orders Modal
     $('openOrdersModalBtn').addEventListener('click', () => $('ordersModal').classList.remove('hidden'));
     $('closeOrdersModal').addEventListener('click', () => $('ordersModal').classList.add('hidden'));
@@ -357,14 +433,98 @@
       return unique.slice(0, 3);
     }
 
+    function isStarredProduct(p) {
+      return Boolean(p.starred || p.featured || p.isStarred || p.star);
+    }
+
+    function matchesCategory(p, cat) {
+      if (cat === 'all') return true;
+      const rawCat = String(p.category || p.cat || '').trim().toLowerCase();
+      if (rawCat) return rawCat.includes(cat) || cat.includes(rawCat);
+      const hay = `${p.title || ''} ${p.description || ''}`.toLowerCase();
+      return hay.includes(cat);
+    }
+
+    function openOrderFlow(prod, mode) {
+      const price = Number(prod.price || 0);
+      if (mode === 'free' && userBalance < price) {
+        $('freeBuyProductTitle').textContent = prod.title || 'Product';
+        $('freeBuyRequiredVal').textContent = money(price);
+        $('freeBuyCurrentVal').textContent = money(userBalance);
+        $('freeBuyInfoModal').classList.remove('hidden');
+        return;
+      }
+      activeOrderTarget = { product: prod, mode };
+      $('orderModeBadge').textContent = mode === 'free' ? 'FREE BUY (BALANCE)' : 'DIRECT BUY ORDER';
+      $('orderProductTitle').textContent = prod.title || 'Product';
+      $('orderProductMeta').textContent = `Price: ${money(price)} • ${Math.ceil(price / GMAIL_RATE)} Gmails equivalent`;
+      $('ordName').value = currentUserData.name || '';
+      $('orderModal').classList.remove('hidden');
+    }
+
+    function openProductDetail(prod) {
+      detailProductId = prod.id;
+      const price = Number(prod.price || 0);
+      const gmailsNeeded = price > 0 ? Math.ceil(price / GMAIL_RATE) : 0;
+      const imgs = normalizeImages(prod);
+      const firstImg = imgs[0] || '';
+
+      $('detailStarBadge').classList.toggle('hidden', !isStarredProduct(prod));
+      $('detailCatBadge').textContent = prod.category || 'General';
+      $('detailTitle').textContent = prod.title || 'Untitled Product';
+      $('detailPrice').textContent = money(price);
+      $('detailGmailBadge').textContent = `${gmailsNeeded} Gmail = Free`;
+      $('detailDesc').textContent = prod.description || '';
+      $('detailMainImg').src = firstImg;
+
+      $('detailThumbs').innerHTML = imgs.length > 1
+        ? imgs.map((src, i) => `
+            <button type="button" data-dsrc="${esc(src)}" class="detail-thumb w-14 h-14 rounded-xl overflow-hidden border ${i === 0 ? 'border-slate-900' : 'border-slate-200'}">
+              <img src="${esc(src)}" alt="" class="w-full h-full object-cover">
+            </button>
+          `).join('')
+        : '';
+
+      document.querySelectorAll('.detail-thumb').forEach(b => {
+        b.addEventListener('click', () => {
+          $('detailMainImg').src = b.dataset.dsrc;
+          document.querySelectorAll('.detail-thumb').forEach(x => x.classList.remove('border-slate-900'));
+          b.classList.add('border-slate-900');
+        });
+      });
+
+      $('productDetailModal').classList.remove('hidden');
+    }
+
+    $('detailFreeBuyBtn').addEventListener('click', () => {
+      const prod = allProducts.find(x => String(x.id) === String(detailProductId));
+      if (!prod) return;
+      $('productDetailModal').classList.add('hidden');
+      openOrderFlow(prod, 'free');
+    });
+
+    $('detailBuyNowBtn').addEventListener('click', () => {
+      const prod = allProducts.find(x => String(x.id) === String(detailProductId));
+      if (!prod) return;
+      $('productDetailModal').classList.add('hidden');
+      openOrderFlow(prod, 'buy');
+    });
+
     function renderProducts() {
       const q = ($('productSearch').value || '').trim().toLowerCase();
-      filteredProducts = q
-        ? allProducts.filter(p =>
-            String(p.title || '').toLowerCase().includes(q) ||
-            String(p.description || '').toLowerCase().includes(q)
-          )
-        : allProducts;
+      filteredProducts = allProducts
+        .filter(p => matchesCategory(p, activeCategory))
+        .filter(p =>
+          !q ||
+          String(p.title || '').toLowerCase().includes(q) ||
+          String(p.description || '').toLowerCase().includes(q) ||
+          String(p.category || '').toLowerCase().includes(q)
+        )
+        .sort((a, b) => {
+          const starDiff = (isStarredProduct(b) ? 1 : 0) - (isStarredProduct(a) ? 1 : 0);
+          if (starDiff !== 0) return starDiff;
+          return new Date(b.createdAt || 0) - new Date(a.createdAt || 0);
+        });
 
       const totalPages = Math.max(1, Math.ceil(filteredProducts.length / PAGE_SIZE));
       if (currentPage > totalPages) currentPage = 1;
@@ -377,59 +537,51 @@
       if (slice.length === 0) {
         $('productsGrid').innerHTML = `
           <div class="col-span-full bg-white border border-slate-200 rounded-2xl p-8 text-center text-xs text-slate-500">
-            Abhi koi product available nahi hai. Admin panel se products add karein.
+            Is category mein abhi koi product available nahi hai.
           </div>`;
         $('paginationBar').classList.add('hidden');
         return;
       }
 
-      $('productsGrid').innerHTML = slice.map((p, idx) => {
+      $('productsGrid').innerHTML = slice.map((p) => {
         const price = Number(p.price || 0);
         const gmailsNeeded = price > 0 ? Math.ceil(price / GMAIL_RATE) : 0;
-        const reviewsNeeded = price > 0 ? Math.ceil(price / REVIEW_RATE) : 0;
         const imgs = normalizeImages(p);
         const firstImg = imgs[0] || '';
         const canFreeBuy = price > 0 && userBalance >= price;
-
-        const thumbsHtml = imgs.length > 1
-          ? `<div class="flex gap-1.5 mt-2">
-              ${imgs.map((src, ti) => `
-                <button type="button" data-card-idx="${idx}" data-src="${esc(src)}" class="thumb-btn w-11 h-11 rounded-lg overflow-hidden border ${ti === 0 ? 'border-slate-900' : 'border-slate-200'} shrink-0">
-                  <img src="${esc(src)}" loading="lazy" decoding="async" alt="" class="w-full h-full object-cover">
-                </button>
-              `).join('')}
-             </div>`
-          : '';
+        const starred = isStarredProduct(p);
 
         return `
-          <article class="market-card flex flex-col justify-between" data-product-id="${esc(p.id)}">
+          <article class="market-card flex flex-col justify-between" data-open-detail="${esc(p.id)}">
             <div>
-              <div class="relative h-48 bg-slate-100 overflow-hidden">
+              <div class="relative h-32 sm:h-40 bg-slate-100 overflow-hidden">
                 ${firstImg
-                  ? `<img id="main-img-${idx}" src="${esc(firstImg)}" loading="lazy" decoding="async" alt="${esc(p.title || 'Product')}" class="w-full h-full object-cover">`
+                  ? `<img src="${esc(firstImg)}" loading="lazy" decoding="async" alt="${esc(p.title || 'Product')}" class="w-full h-full object-cover">`
                   : `<div class="w-full h-full flex items-center justify-center text-slate-400 text-xs">No Image</div>`
                 }
-                <span class="badge-free-gmail absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full text-[10px] font-extrabold shadow-sm">
+                <span class="badge-free-gmail absolute top-2 left-2 px-2 py-0.5 rounded-full text-[9px] font-extrabold shadow-sm">
                   ${gmailsNeeded} Gmail = Free
                 </span>
+                ${starred
+                  ? `<span class="absolute top-2 right-2 w-6 h-6 rounded-full bg-amber-400 text-slate-950 flex items-center justify-center text-[10px] shadow">
+                      <i class="fa-solid fa-star"></i>
+                    </span>`
+                  : ''
+                }
               </div>
-              <div class="p-4 space-y-2">
-                <div class="flex items-start justify-between gap-2">
-                  <h3 class="text-sm font-extrabold text-slate-900 leading-snug">${esc(p.title || 'Untitled Product')}</h3>
-                  <span class="text-sm font-extrabold text-emerald-700 shrink-0">${money(price)}</span>
+              <div class="p-2.5 sm:p-3.5 space-y-1">
+                <h3 class="text-xs sm:text-sm font-extrabold text-slate-900 leading-snug line-clamp-1">${esc(p.title || 'Untitled Product')}</h3>
+                <div class="flex items-center justify-between gap-1">
+                  <span class="text-xs sm:text-sm font-extrabold text-emerald-700">${money(price)}</span>
+                  <span class="text-[9px] text-slate-400 font-bold">Tap to view</span>
                 </div>
-                <p class="text-xs text-slate-600 line-clamp-2">${esc(p.description || '')}</p>
-                <p class="text-[11px] text-amber-800 bg-amber-50 border border-amber-200/70 rounded-xl px-2.5 py-1.5 font-semibold">
-                  Dashboard balance (Gmail Rs 40 / Review Rs 8) se <strong>Free Buy</strong> karein: <strong>${gmailsNeeded} Gmails</strong> ya ~<strong>${reviewsNeeded} Reviews</strong>.
-                </p>
-                ${thumbsHtml}
               </div>
             </div>
-            <div class="px-4 pb-4 pt-1 grid grid-cols-2 gap-2">
-              <button type="button" data-action="free" data-id="${esc(p.id)}" class="order-trigger py-2.5 rounded-xl text-xs font-extrabold ${canFreeBuy ? 'bg-emerald-600 hover:bg-emerald-700 text-white' : 'bg-emerald-50 text-emerald-800 border border-emerald-200'}">
+            <div class="px-2.5 sm:px-3.5 pb-2.5 sm:pb-3.5 grid grid-cols-2 gap-1.5">
+              <button type="button" data-action="free" data-id="${esc(p.id)}" class="order-trigger py-2 rounded-lg text-[10px] sm:text-xs font-extrabold ${canFreeBuy ? 'bg-emerald-600 hover:bg-emerald-700 text-white' : 'bg-emerald-50 text-emerald-800 border border-emerald-200'}">
                 Free Buy
               </button>
-              <button type="button" data-action="buy" data-id="${esc(p.id)}" class="order-trigger py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold">
+              <button type="button" data-action="buy" data-id="${esc(p.id)}" class="order-trigger py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-[10px] sm:text-xs font-extrabold">
                 Buy Now
               </button>
             </div>
@@ -437,35 +589,19 @@
         `;
       }).join('');
 
-      document.querySelectorAll('.thumb-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const cardIdx = btn.dataset.cardIdx;
-          const imgEl = $(`main-img-${cardIdx}`);
-          if (imgEl && btn.dataset.src) imgEl.src = btn.dataset.src;
-          btn.parentElement.querySelectorAll('.thumb-btn').forEach(b => b.classList.remove('border-slate-900'));
-          btn.classList.add('border-slate-900');
+      document.querySelectorAll('[data-open-detail]').forEach(card => {
+        card.addEventListener('click', () => {
+          const prod = allProducts.find(x => String(x.id) === String(card.dataset.openDetail));
+          if (prod) openProductDetail(prod);
         });
       });
 
       document.querySelectorAll('.order-trigger').forEach(btn => {
-        btn.addEventListener('click', () => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
           const prod = allProducts.find(x => String(x.id) === String(btn.dataset.id));
           if (!prod) return;
-          const mode = btn.dataset.action;
-          const price = Number(prod.price || 0);
-          if (mode === 'free' && userBalance < price) {
-            $('freeBuyProductTitle').textContent = prod.title || 'Product';
-            $('freeBuyRequiredVal').textContent = money(price);
-            $('freeBuyCurrentVal').textContent = money(userBalance);
-            $('freeBuyInfoModal').classList.remove('hidden');
-            return;
-          }
-          activeOrderTarget = { product: prod, mode };
-          $('orderModeBadge').textContent = mode === 'free' ? 'FREE BUY (BALANCE)' : 'DIRECT BUY ORDER';
-          $('orderProductTitle').textContent = prod.title || 'Product';
-          $('orderProductMeta').textContent = `Price: ${money(price)} • ${Math.ceil(price / GMAIL_RATE)} Gmails equivalent`;
-          $('ordName').value = currentUserData.name || '';
-          $('orderModal').classList.remove('hidden');
+          openOrderFlow(prod, btn.dataset.action);
         });
       });
 
@@ -478,6 +614,16 @@
         $('paginationBar').classList.add('hidden');
       }
     }
+
+    document.querySelectorAll('#categoryBar .cat-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#categoryBar .cat-pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeCategory = btn.dataset.cat;
+        currentPage = 1;
+        renderProducts();
+      });
+    });
 
     $('productSearch').addEventListener('input', () => { currentPage = 1; renderProducts(); });
     $('prevPageBtn').addEventListener('click', () => { if (currentPage > 1) { currentPage--; renderProducts(); } });
@@ -554,7 +700,6 @@
         const v = c.val();
         if (v && typeof v === 'object') list.push({ id: v.id || c.key, ...v });
       });
-      list.sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
       allProducts = list;
       renderProducts();
     });
