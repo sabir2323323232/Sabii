@@ -1,573 +1,811 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  
-  <title>Sabii - Register &amp; Login | Earn Daily Rs 1000+ &amp; Free Marketplace</title>
-  
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <!-- FontAwesome Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sabii - Earn, Shop & Grow</title>
 
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            sabii: {
-              gold: '#C5A059',
-              lightgold: '#E5D3B3',
-              darkgold: '#A37F38',
-              accent: '#D4AF37',
-              bg: '#FAF9F6',
-            }
-          },
-          fontFamily: {
-            brand: ['Cormorant Garamond', 'serif'],
-            sans: ['Montserrat', 'sans-serif'],
-          }
-        }
-      }
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<script>
+tailwind.config = {
+ theme:{
+  extend:{
+   colors:{
+    sabii:{
+     gold:'#C5A059',
+     darkgold:'#A37F38',
+     lightgold:'#E5D3B3',
+     bg:'#FAF9F6'
     }
-  </script>
+   },
+   fontFamily:{
+    brand:['Cormorant Garamond','serif'],
+    sans:['Montserrat','sans-serif']
+   }
+  }
+ }
+}
+</script>
 
-  <style>
-    body {
-      background-color: #FAF9F6;
-      font-family: 'Montserrat', sans-serif;
-      min-height: 100vh;
-    }
+<style>
+*{box-sizing:border-box}
 
-    .sabii-card {
-      background: #FFFFFF;
-      border: 1px solid rgba(197, 160, 89, 0.25);
-      box-shadow: 0 15px 35px rgba(197, 160, 89, 0.08), 0 5px 15px rgba(0, 0, 0, 0.02);
-    }
+body{
+ background:#FAF9F6;
+ font-family:Montserrat,sans-serif;
+ min-height:100vh;
+ overflow-x:hidden;
+}
 
-    .sabii-gold-text {
-      background: linear-gradient(135deg, #A37F38 0%, #C5A059 50%, #D4AF37 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
+.gold-text{
+ background:linear-gradient(120deg,#A37F38,#E5C477,#A37F38);
+ -webkit-background-clip:text;
+ -webkit-text-fill-color:transparent;
+}
 
-    .sabii-button {
-      background: linear-gradient(135deg, #C5A059 0%, #D4AF37 50%, #A37F38 100%);
-      background-size: 200% auto;
-      transition: all 0.3s ease;
-      color: #FFFFFF;
-    }
+.gold-btn{
+ background:linear-gradient(120deg,#A37F38,#D4AF37,#A37F38);
+ background-size:200%;
+ color:white;
+ transition:.3s;
+}
 
-    .sabii-button:hover {
-      background-position: right center;
-      transform: translateY(-1px);
-      box-shadow: 0 4px 15px rgba(197, 160, 89, 0.35);
-    }
+.gold-btn:hover{
+ background-position:right;
+ transform:translateY(-3px);
+ box-shadow:0 8px 25px #C5A05955;
+}
 
-    .sabii-input {
-      background: #FFFFFF;
-      border: 1px solid rgba(197, 160, 89, 0.3);
-      transition: all 0.3s ease;
-    }
+.main-card{
+ background:white;
+ border:1px solid #C5A05935;
+ box-shadow:0 20px 60px #8c71301a;
+}
 
-    .sabii-input:focus {
-      border-color: #C5A059;
-      box-shadow: 0 0 8px rgba(197, 160, 89, 0.25);
-      outline: none;
-    }
+.glow{
+ animation:glow 3s infinite alternate;
+}
 
-    /* Animations for Retention & Conversion */
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-6px); }
-    }
+@keyframes glow{
+ from{box-shadow:0 0 10px #D4AF3720}
+ to{box-shadow:0 0 30px #D4AF3750}
+}
 
-    @keyframes pulseGlow {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.45); }
-      50% { box-shadow: 0 0 0 10px rgba(212, 175, 55, 0); }
-    }
+.float{
+ animation:float 4s ease-in-out infinite;
+}
 
-    @keyframes tickerMove {
-      0% { transform: translateX(0%); }
-      100% { transform: translateX(-50%); }
-    }
+.float2{
+ animation:float 5s ease-in-out infinite reverse;
+}
 
-    .anim-float {
-      animation: floatSlow 3.4s ease-in-out infinite;
-    }
+@keyframes float{
+ 0%,100%{transform:translateY(0)}
+ 50%{transform:translateY(-12px)}
+}
 
-    .anim-pulse-gold {
-      animation: pulseGlow 2.2s infinite;
-    }
+.fade-up{
+ animation:fadeUp .8s ease both;
+}
 
-    .ticker-track {
-      display: flex;
-      width: max-content;
-      animation: tickerMove 22s linear infinite;
-    }
+@keyframes fadeUp{
+ from{opacity:0;transform:translateY(25px)}
+ to{opacity:1;transform:translateY(0)}
+}
 
-    .ticker-track:hover {
-      animation-play-state: paused;
-    }
+.service-card{
+ transition:.3s;
+ border:1px solid #eee5d4;
+ background:white;
+}
 
-    .perk-card {
-      background: linear-gradient(145deg, #FFFFFF 0%, #FDF9F0 100%);
-      border: 1px solid rgba(197, 160, 89, 0.28);
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-    }
+.service-card:hover{
+ transform:translateY(-7px);
+ border-color:#C5A059;
+ box-shadow:0 12px 30px #C5A05920;
+}
 
-    .perk-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 10px 22px rgba(163, 127, 56, 0.14);
-    }
+.shine{
+ position:relative;
+ overflow:hidden;
+}
 
-    ::-webkit-scrollbar { width: 5px; }
-    ::-webkit-scrollbar-track { background: #FAF9F6; }
-    ::-webkit-scrollbar-thumb { background: #C5A059; border-radius: 10px; }
-  </style>
+.shine:after{
+ content:"";
+ position:absolute;
+ top:0;
+ left:-100%;
+ width:50%;
+ height:100%;
+ background:linear-gradient(90deg,transparent,#ffffff55,transparent);
+ animation:shine 4s infinite;
+}
+
+@keyframes shine{
+ 100%{left:150%}
+}
+
+.sabii-input{
+ background:white;
+ border:1px solid #d9c9a9;
+ transition:.3s;
+}
+
+.sabii-input:focus{
+ outline:none;
+ border-color:#C5A059;
+ box-shadow:0 0 0 3px #C5A05920;
+}
+
+.tab-active{
+ color:#A37F38;
+ border-bottom:3px solid #C5A059;
+ background:white;
+}
+
+.tab-normal{
+ color:#999;
+ border-bottom:3px solid transparent;
+}
+
+.scrollbar-hide::-webkit-scrollbar{display:none}
+
+@media(max-width:640px){
+ .hero-title{font-size:37px}
+ .main-card{border-radius:22px}
+}
+</style>
 </head>
-<body class="flex items-center justify-center p-4 sm:p-6 relative overflow-x-hidden">
 
-  <!-- Background Accents -->
-  <div class="fixed top-[-80px] left-[-80px] w-80 h-80 bg-sabii-lightgold/20 rounded-full blur-3xl pointer-events-none"></div>
-  <div class="fixed bottom-[-80px] right-[-80px] w-80 h-80 bg-sabii-gold/10 rounded-full blur-3xl pointer-events-none"></div>
+<body class="p-3 sm:p-6">
 
-  <!-- Toast Notification -->
-  <div id="toast-container" class="fixed top-5 right-5 z-50 flex flex-col gap-3 max-w-sm w-full pointer-events-none"></div>
+<!-- Background -->
+<div class="fixed -top-32 -left-32 w-80 h-80 bg-yellow-200 opacity-20 blur-3xl rounded-full pointer-events-none"></div>
+<div class="fixed -bottom-32 -right-32 w-80 h-80 bg-amber-300 opacity-20 blur-3xl rounded-full pointer-events-none"></div>
 
-  <!-- Main Card -->
-  <div class="w-full max-w-4xl sabii-card rounded-3xl overflow-hidden my-auto transition-all duration-300">
-    
-    <!-- Live Payout Ticker Banner -->
-    <div class="bg-stone-900 text-amber-100 py-2 overflow-hidden border-b border-sabii-gold/40">
-      <div class="ticker-track text-[11px] font-semibold tracking-wide">
-        <span class="mx-6"><i class="fa-solid fa-bolt text-sabii-accent mr-1.5"></i> Usman (Lahore) ne EasyPaisa mein Rs 1,450 withdraw kiye</span>
-        <span class="mx-6"><i class="fa-solid fa-gift text-emerald-400 mr-1.5"></i> Ayesha ne Marketplace se FREE item claim kiya</span>
-        <span class="mx-6"><i class="fa-solid fa-envelope-circle-check text-sabii-accent mr-1.5"></i> Bilal ne 5 Gmail sell kar ke Rs 200 kamaye</span>
-        <span class="mx-6"><i class="fa-solid fa-building-columns text-sky-400 mr-1.5"></i> Hamza (Karachi) ne JazzCash &amp; Bank payout liya</span>
-        <span class="mx-6"><i class="fa-solid fa-bolt text-sabii-accent mr-1.5"></i> Usman (Lahore) ne EasyPaisa mein Rs 1,450 withdraw kiye</span>
-        <span class="mx-6"><i class="fa-solid fa-gift text-emerald-400 mr-1.5"></i> Ayesha ne Marketplace se FREE item claim kiya</span>
-        <span class="mx-6"><i class="fa-solid fa-envelope-circle-check text-sabii-accent mr-1.5"></i> Bilal ne 5 Gmail sell kar ke Rs 200 kamaye</span>
-        <span class="mx-6"><i class="fa-solid fa-building-columns text-sky-400 mr-1.5"></i> Hamza (Karachi) ne JazzCash &amp; Bank payout liya</span>
-      </div>
-    </div>
+<div id="toast-container" class="fixed top-4 right-3 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none"></div>
 
-    <!-- Sabii Brand Header -->
-    <div class="p-6 sm:p-8 text-center border-b border-sabii-gold/15 bg-white relative">
-      <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-sabii-gold/10 border border-sabii-gold/40 text-sabii-darkgold text-xl mb-2 anim-float anim-pulse-gold">
-        <span class="font-brand font-bold text-3xl tracking-tighter">S</span>
-      </div>
-      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[10px] font-bold uppercase tracking-wider mb-2">
-        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
-        Daily Rs 1,000+ Earning &amp; Instant Withdraw
-      </div>
-      <h1 class="font-brand text-4xl sm:text-5xl font-bold sabii-gold-text tracking-wider">Sabii</h1>
-      <p class="text-xs text-stone-500 font-medium tracking-widest uppercase mt-1">Gmail Selling • Free Marketplace • Review Work</p>
+<div class="max-w-5xl mx-auto relative z-10">
 
-      <!-- Animated Hero Visual Strip -->
-      <div class="mt-5 grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-left">
-        <div class="perk-card rounded-2xl p-3 flex items-center gap-2.5">
-          <div class="w-10 h-10 rounded-xl bg-amber-100 text-sabii-darkgold flex items-center justify-center shrink-0">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/>
-            </svg>
-          </div>
-          <div>
-            <p class="text-[11px] font-bold text-stone-800 leading-tight">Gmail Sell</p>
-            <p class="text-[10px] text-sabii-darkgold font-semibold">Rs 40 / Mail</p>
-          </div>
-        </div>
+<!-- HEADER -->
+<header class="flex justify-between items-center py-3 px-2">
 
-        <div class="perk-card rounded-2xl p-3 flex items-center gap-2.5">
-          <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M20 12v10H4V12"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/>
-            </svg>
-          </div>
-          <div>
-            <p class="text-[11px] font-bold text-stone-800 leading-tight">Free Market</p>
-            <p class="text-[10px] text-emerald-700 font-semibold">Chezein Free Lo</p>
-          </div>
-        </div>
+ <div class="flex items-center gap-2">
+  <div class="w-11 h-11 rounded-full bg-gradient-to-br from-yellow-700 to-yellow-400 flex items-center justify-center text-white font-brand text-3xl font-bold shadow-lg">S</div>
+  <div>
+   <h1 class="font-brand text-3xl font-bold gold-text leading-none">Sabii</h1>
+   <p class="text-[9px] tracking-[3px] text-stone-500">EARN • SHOP • GROW</p>
+  </div>
+ </div>
 
-        <div class="perk-card rounded-2xl p-3 flex items-center gap-2.5">
-          <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center shrink-0">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="m12 2 2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
-            </svg>
-          </div>
-          <div>
-            <p class="text-[11px] font-bold text-stone-800 leading-tight">Review Work</p>
-            <p class="text-[10px] text-sky-700 font-semibold">Daily Rs 1000+</p>
-          </div>
-        </div>
+ <button onclick="showRegister()" class="gold-btn px-4 py-2.5 rounded-full text-xs font-bold shadow-md">
+  JOIN NOW <i class="fa-solid fa-arrow-right ml-1"></i>
+ </button>
 
-        <div class="perk-card rounded-2xl p-3 flex items-center gap-2.5">
-          <div class="w-10 h-10 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center shrink-0">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>
-            </svg>
-          </div>
-          <div>
-            <p class="text-[11px] font-bold text-stone-800 leading-tight">Withdraw</p>
-            <p class="text-[10px] text-purple-700 font-semibold">EP • JC • Bank</p>
-          </div>
-        </div>
-      </div>
-    </div>
+</header>
 
-    <!-- Navigation Tabs -->
-    <div id="auth-tabs" class="flex border-b border-sabii-gold/15 bg-stone-50/50">
-      <button id="tab-login-btn" onclick="switchTab('login')" class="flex-1 py-3.5 font-semibold text-xs sm:text-sm text-sabii-darkgold border-b-2 border-sabii-gold bg-white transition-all flex items-center justify-center gap-2">
-        <i class="fa-solid fa-right-to-bracket text-sabii-gold"></i> Login
-      </button>
-      <button id="tab-register-btn" onclick="switchTab('register')" class="flex-1 py-3.5 font-semibold text-xs sm:text-sm text-stone-400 border-b-2 border-transparent hover:text-sabii-darkgold transition-all flex items-center justify-center gap-2">
-        <i class="fa-solid fa-user-plus"></i> Register (Rs 1/Ref + Free Perks)
-      </button>
-    </div>
+<!-- HERO -->
+<section class="main-card rounded-3xl mt-3 overflow-hidden relative">
 
-    <!-- Form Container -->
-    <div class="p-6 sm:p-10">
+ <div class="absolute top-0 right-0 w-64 h-64 bg-yellow-100 rounded-full blur-3xl opacity-50"></div>
 
-      <!-- Login Form -->
-      <div id="login-section" class="max-w-md mx-auto space-y-5">
-        <div class="text-center mb-6">
-          <h2 class="text-xl font-bold text-stone-800 font-brand">Login to Sabii</h2>
-          <p class="text-xs text-stone-500">Enter your email and password to access your account</p>
-        </div>
+ <div class="grid md:grid-cols-2 gap-5 items-center p-6 sm:p-10 relative">
 
-        <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4">
-          <div>
-            <label class="block text-xs font-semibold text-stone-700 mb-1">Email Address</label>
-            <div class="relative">
-              <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-sabii-gold"><i class="fa-solid fa-envelope"></i></span>
-              <input type="email" id="login-email" required placeholder="name@example.com" class="w-full pl-10 pr-4 py-3 rounded-xl text-sm sabii-input text-stone-800">
-            </div>
-          </div>
+  <div class="fade-up">
 
-          <div>
-            <label class="block text-xs font-semibold text-stone-700 mb-1">Password</label>
-            <div class="relative">
-              <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-sabii-gold"><i class="fa-solid fa-lock"></i></span>
-              <input type="password" id="login-password" required placeholder="••••••••" class="w-full pl-10 pr-4 py-3 rounded-xl text-sm sabii-input text-stone-800">
-            </div>
-          </div>
+   <div class="inline-flex items-center gap-2 bg-yellow-50 border border-yellow-200 px-3 py-2 rounded-full text-[10px] font-bold text-yellow-800 mb-5">
+    <i class="fa-solid fa-star text-yellow-500"></i>
+    WELCOME TO SABII COMMUNITY
+   </div>
 
-          <button type="submit" id="login-btn-text" class="w-full py-3.5 rounded-xl sabii-button font-bold text-xs tracking-widest uppercase mt-4 flex justify-center items-center gap-2">
-            <span>Login</span>
-            <i class="fa-solid fa-arrow-right"></i>
-          </button>
-        </form>
+   <h2 class="hero-title text-4xl sm:text-5xl font-extrabold leading-tight text-stone-800">
+    Your Time.<br>
+    Your Skills.<br>
+    <span class="gold-text">Your Earnings.</span>
+   </h2>
 
-        <div class="text-center pt-2">
-          <p class="text-xs text-stone-500">Account nahi hai? 
-            <button onclick="switchTab('register')" class="text-sabii-darkgold font-bold hover:underline">Register Karein</button>
-          </p>
-        </div>
-      </div>
+   <p class="text-sm text-stone-500 mt-4 leading-7">
+    Discover earning opportunities, complete simple tasks,
+    explore free products and get rewarded for your work.
+   </p>
 
-      <!-- Register Form -->
-      <div id="register-section" class="hidden max-w-2xl mx-auto space-y-5">
-        <div class="text-center mb-4">
-          <h2 class="text-2xl font-bold text-stone-800 font-brand">Sabii Account Register Karein — Aaj Hi Shuru Karein!</h2>
-          <p class="text-xs text-stone-600 mt-1">
-            Gmail sell karein, <span class="text-emerald-700 font-bold">Market se FREE chezein lein</span>, Review work se <span class="text-sabii-darkgold font-bold">daily Rs 1,000+ earn karein</span> &amp; <span class="text-stone-800 font-bold">EasyPaisa / JazzCash / Bank</span> mein withdraw lein.
-          </p>
-        </div>
+   <div class="flex flex-wrap gap-3 mt-6">
 
-        <!-- Highlight Strip Inside Register -->
-        <div class="rounded-2xl bg-amber-50/90 border border-sabii-gold/40 p-3.5 flex flex-wrap items-center justify-between gap-2 text-[11px]">
-          <span class="font-bold text-stone-800"><i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i>Har real referral par Rs 1</span>
-          <span class="font-bold text-stone-800"><i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i>Fresh Gmail Selling</span>
-          <span class="font-bold text-stone-800"><i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i>EasyPaisa • JazzCash • Bank</span>
-        </div>
+    <button onclick="showRegister()" class="gold-btn shine rounded-xl px-6 py-4 text-sm font-extrabold shadow-lg">
+     CREATE FREE ACCOUNT
+     <i class="fa-solid fa-arrow-right ml-2"></i>
+    </button>
 
-        <form id="register-form" onsubmit="handleRegister(event)" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <!-- Name -->
-          <div>
-            <label class="block text-xs font-semibold text-stone-700 mb-1">Full Name</label>
-            <div class="relative">
-              <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-sabii-gold"><i class="fa-solid fa-user"></i></span>
-              <input type="text" id="reg-fullname" required placeholder="Apna Naam Likhein" class="w-full pl-10 pr-4 py-2.5 rounded-xl text-sm sabii-input text-stone-800">
-            </div>
-          </div>
+    <button onclick="switchTab('login');document.getElementById('auth-area').scrollIntoView({behavior:'smooth'})" class="border border-yellow-600 text-yellow-800 px-5 py-4 rounded-xl text-sm font-bold hover:bg-yellow-50">
+     LOGIN
+    </button>
 
-          <!-- Username -->
-          <div>
-            <label class="block text-xs font-semibold text-stone-700 mb-1">Username (Unique)</label>
-            <div class="relative">
-              <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-sabii-gold"><i class="fa-solid fa-at"></i></span>
-              <input type="text" id="reg-username" required placeholder="username" class="w-full pl-10 pr-4 py-2.5 rounded-xl text-sm sabii-input text-stone-800">
-            </div>
-          </div>
+   </div>
 
-          <!-- City -->
-          <div>
-            <label class="block text-xs font-semibold text-stone-700 mb-1">City</label>
-            <div class="relative">
-              <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-sabii-gold"><i class="fa-solid fa-city"></i></span>
-              <input type="text" id="reg-city" required placeholder="City" class="w-full pl-10 pr-4 py-2.5 rounded-xl text-sm sabii-input text-stone-800">
-            </div>
-          </div>
+   <div class="flex items-center gap-2 mt-5 text-[10px] text-stone-400">
+    <i class="fa-solid fa-shield-halved text-green-600"></i>
+    Free registration • No joining fee
+   </div>
 
-          <!-- Email -->
-          <div>
-            <label class="block text-xs font-semibold text-stone-700 mb-1">Email Address (Real Gmail)</label>
-            <div class="relative">
-              <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-sabii-gold"><i class="fa-solid fa-envelope"></i></span>
-              <input type="email" id="reg-email" required placeholder="email@gmail.com" class="w-full pl-10 pr-4 py-2.5 rounded-xl text-sm sabii-input text-stone-800">
-            </div>
-          </div>
-
-          <!-- Password -->
-          <div class="md:col-span-2">
-            <label class="block text-xs font-semibold text-stone-700 mb-1">Password</label>
-            <div class="relative">
-              <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-sabii-gold"><i class="fa-solid fa-lock"></i></span>
-              <input type="password" id="reg-password" minlength="6" required placeholder="Min 6 characters" class="w-full pl-10 pr-4 py-2.5 rounded-xl text-sm sabii-input text-stone-800">
-            </div>
-          </div>
-
-          <!-- Referral Code -->
-          <div class="md:col-span-2">
-            <label class="block text-xs font-semibold text-stone-700 mb-1">Referral Code / Referrer Username <span class="text-stone-400 font-normal">(Optional)</span></label>
-            <div class="relative">
-              <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-sabii-gold"><i class="fa-solid fa-user-tag"></i></span>
-              <input type="text" id="reg-referral" placeholder="Referral Code ya Username enter karein" class="w-full pl-10 pr-4 py-2.5 rounded-xl text-sm sabii-input text-stone-800">
-            </div>
-          </div>
-
-          <!-- Submit Button -->
-          <div class="md:col-span-2 mt-2">
-            <button type="submit" id="reg-btn-text" class="w-full py-4 rounded-xl sabii-button font-bold text-xs tracking-widest uppercase flex justify-center items-center gap-2 anim-pulse-gold">
-              <span>Register Free &amp; Unlock Earning Dashboard</span>
-              <i class="fa-solid fa-user-check"></i>
-            </button>
-          </div>
-        </form>
-
-        <div class="text-center pt-2">
-          <p class="text-xs text-stone-500">Pehle se registered hain? 
-            <button onclick="switchTab('login')" class="text-sabii-darkgold font-bold hover:underline">Login Karein</button>
-          </p>
-        </div>
-      </div>
-
-    </div>
-
-    <!-- Footer -->
-    <div class="p-4 text-center border-t border-sabii-gold/15 bg-white text-[11px] text-stone-400">
-      &copy; Sabii Application. Powered by Firebase Realtime Database.
-    </div>
   </div>
 
-  <!-- Firebase Scripts -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-    import {  
-      getAuth,  
-      createUserWithEmailAndPassword,  
-      signInWithEmailAndPassword,  
-      onAuthStateChanged  
-    } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
-    import {  
-      getDatabase,  
-      ref,  
-      set,  
-      get,  
-      push
-    } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+  <!-- HERO VISUAL -->
+  <div class="relative flex justify-center items-center min-h-64">
 
-    // Firebase Configuration
-    const firebaseConfig = {
-      apiKey: "AIzaSyC0ufsDkglGIXuU8Tj3wg4-yexoI6oxBm4",
-      authDomain: "sabi-3ea84.firebaseapp.com",
-      projectId: "sabi-3ea84",
-      storageBucket: "sabi-3ea84.firebasestorage.app",
-      messagingSenderId: "124632688151",
-      appId: "1:124632688151:web:b4804b0cc7f301d30d9e52",
-      measurementId: "G-837LHT24Y3"
-    };
+   <div class="absolute w-56 h-56 sm:w-72 sm:h-72 bg-yellow-100 rounded-full opacity-70"></div>
 
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const db = getDatabase(app);
+   <div class="relative z-10 w-48 h-48 sm:w-60 sm:h-60 rounded-full bg-gradient-to-br from-yellow-700 via-yellow-400 to-yellow-200 flex flex-col items-center justify-center shadow-2xl glow">
 
-    const REFERRAL_REWARD = 1;
-    let isSubmittingAuth = false;
+    <i class="fa-solid fa-wallet text-white text-5xl mb-3"></i>
+    <h3 class="text-white font-extrabold text-2xl">SABII</h3>
+    <p class="text-white text-[10px] tracking-widest mt-1">EARNING HUB</p>
 
-    // URL se ?ref= aaye toh input mein bhar dein aur register tab khol dein
-    const urlRef = new URLSearchParams(window.location.search).get('ref');
-    if (urlRef && urlRef.trim()) {
-      document.addEventListener('DOMContentLoaded', () => {
-        const refInput = document.getElementById('reg-referral');
-        if (refInput) refInput.value = urlRef.trim();
-        window.switchTab('register');
-      });
-    }
+   </div>
 
-    // Toast Alert Function
-    window.showToast = function(message, type = 'success') {
-      const container = document.getElementById('toast-container');
-      const toast = document.createElement('div');
-      
-      const bgColor = type === 'success'  
-        ? 'bg-stone-900 border-sabii-gold text-sabii-lightgold'  
-        : 'bg-red-900 border-red-500 text-white';
+   <div class="absolute top-2 right-0 sm:right-5 bg-white rounded-2xl p-3 shadow-xl float z-20">
+    <i class="fa-solid fa-coins text-yellow-500 text-2xl"></i>
+    <p class="text-[9px] font-bold mt-1">Earn Rewards</p>
+   </div>
 
-      toast.className = `p-3.5 rounded-xl border ${bgColor} shadow-xl text-xs font-semibold flex items-center justify-between gap-3 pointer-events-auto transform translate-y-[-10px] opacity-0 transition-all duration-300`;
-      
-      const icon = type === 'success' ? '<i class="fa-solid fa-circle-check text-sabii-gold text-base"></i>' : '<i class="fa-solid fa-triangle-exclamation text-red-400 text-base"></i>';
+   <div class="absolute bottom-2 left-0 sm:left-2 bg-white rounded-2xl p-3 shadow-xl float2 z-20">
+    <i class="fa-solid fa-gift text-pink-500 text-2xl"></i>
+    <p class="text-[9px] font-bold mt-1">Free Products</p>
+   </div>
 
-      toast.innerHTML = `
-        <div class="flex items-center gap-2">
-          ${icon}
-          <span>${message}</span>
-        </div>
-        <button onclick="this.parentElement.remove()" class="opacity-70 hover:opacity-100"><i class="fa-solid fa-xmark"></i></button>
-      `;
+   <div class="absolute bottom-0 right-0 bg-white rounded-2xl p-3 shadow-xl float z-20">
+    <i class="fa-solid fa-money-bill-transfer text-green-600 text-2xl"></i>
+    <p class="text-[9px] font-bold mt-1">Withdraw</p>
+   </div>
 
-      container.appendChild(toast);
+  </div>
 
-      setTimeout(() => {
-        toast.classList.remove('translate-y-[-10px]', 'opacity-0');
-      }, 10);
+ </div>
 
-      setTimeout(() => {
-        toast.classList.add('opacity-0');
-        setTimeout(() => toast.remove(), 300);
-      }, 4000);
-    };
+</section>
 
-    // Tab Switch Function
-    window.switchTab = function(tab) {
-      const loginSec = document.getElementById('login-section');
-      const regSec = document.getElementById('register-section');
-      const loginBtn = document.getElementById('tab-login-btn');
-      const regBtn = document.getElementById('tab-register-btn');
+<!-- EARNING HIGHLIGHT -->
+<section class="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3">
 
-      if (tab === 'login') {
-        loginSec.classList.remove('hidden');
-        regSec.classList.add('hidden');
-        loginBtn.className = "flex-1 py-3.5 font-semibold text-xs sm:text-sm text-sabii-darkgold border-b-2 border-sabii-gold bg-white transition-all flex items-center justify-center gap-2";
-        regBtn.className = "flex-1 py-3.5 font-semibold text-xs sm:text-sm text-stone-400 border-b-2 border-transparent hover:text-sabii-darkgold transition-all flex items-center justify-center gap-2";
-      } else {
-        regSec.classList.remove('hidden');
-        loginSec.classList.add('hidden');
-        regBtn.className = "flex-1 py-3.5 font-semibold text-xs sm:text-sm text-sabii-darkgold border-b-2 border-sabii-gold bg-white transition-all flex items-center justify-center gap-2";
-        loginBtn.className = "flex-1 py-3.5 font-semibold text-xs sm:text-sm text-stone-400 border-b-2 border-transparent hover:text-sabii-darkgold transition-all flex items-center justify-center gap-2";
-      }
-    };
+ <div class="bg-stone-900 text-white rounded-2xl p-4 text-center glow">
+  <i class="fa-solid fa-sack-dollar text-yellow-400 text-2xl"></i>
+  <h3 class="text-xl font-extrabold mt-2">Rs 1,000</h3>
+  <p class="text-[9px] text-stone-300 mt-1">Potential Daily Earnings*</p>
+ </div>
 
-    // Login Handler
-    window.handleLogin = async function(e) {
-      e.preventDefault();
-      const btn = document.getElementById('login-btn-text');
-      const email = document.getElementById('login-email').value.trim();
-      const password = document.getElementById('login-password').value;
+ <div class="bg-white rounded-2xl p-4 text-center shadow-sm border border-yellow-100">
+  <i class="fa-solid fa-envelope text-red-500 text-2xl"></i>
+  <h3 class="text-sm font-bold mt-2">Gmail Tasks</h3>
+  <p class="text-[9px] text-stone-400 mt-1">Eligible Email Tasks</p>
+ </div>
 
-      isSubmittingAuth = true;
-      btn.disabled = true;
-      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Logging in...`;
+ <div class="bg-white rounded-2xl p-4 text-center shadow-sm border border-yellow-100">
+  <i class="fa-solid fa-star text-yellow-500 text-2xl"></i>
+  <h3 class="text-sm font-bold mt-2">Review Work</h3>
+  <p class="text-[9px] text-stone-400 mt-1">Earn for Genuine Work</p>
+ </div>
 
-      try {
-        await signInWithEmailAndPassword(auth, email, password);
-        showToast("Login kamyab! Dashboard khul raha hai...", "success");
-        window.location.href = "dashboard.html";
-      } catch (err) {
-        isSubmittingAuth = false;
-        showToast(err.message || "Login mein masla aya!", "error");
-        btn.disabled = false;
-        btn.innerHTML = `<span>Login</span> <i class="fa-solid fa-arrow-right"></i>`;
-      }
-    };
+ <div class="bg-white rounded-2xl p-4 text-center shadow-sm border border-yellow-100">
+  <i class="fa-solid fa-gift text-purple-500 text-2xl"></i>
+  <h3 class="text-sm font-bold mt-2">Free Products</h3>
+  <p class="text-[9px] text-stone-400 mt-1">Explore Offers</p>
+ </div>
 
-    // Referrer UID find karne ka helper (username, referralCode ya uid se)
-    async function findReferrerUid(refCodeRaw) {
-      const code = String(refCodeRaw || '').trim();
-      if (!code) return null;
-      try {
-        const usersSnap = await get(ref(db, 'users'));
-        if (!usersSnap.exists()) return null;
-        const usersObj = usersSnap.val() || {};
-        for (const [uid, uData] of Object.entries(usersObj)) {
-          if (!uData || typeof uData !== 'object') continue;
-          const uname = String(uData.username || '').trim().toLowerCase();
-          const rcode = String(uData.referralCode || '').trim().toLowerCase();
-          if (uid === code || (uname && uname === code.toLowerCase()) || (rcode && rcode === code.toLowerCase())) {
-            return uid;
-          }
-        }
-      } catch (_) {}
-      return null;
-    }
+</section>
 
-    // Register Handler
-    window.handleRegister = async function(e) {
-      e.preventDefault();
-      const btn = document.getElementById('reg-btn-text');
-      const fullName = document.getElementById('reg-fullname').value.trim();
-      const username = document.getElementById('reg-username').value.trim();
-      const city = document.getElementById('reg-city').value.trim();
-      const email = document.getElementById('reg-email').value.trim();
-      const password = document.getElementById('reg-password').value;
-      const refInput = document.getElementById('reg-referral').value.trim();
+<p class="text-[9px] text-stone-400 text-center mt-2">
+ *Rs 1,000 is a potential earning target, not guaranteed income. Actual earnings depend on available work and approval.
+</p>
 
-      isSubmittingAuth = true;
-      btn.disabled = true;
-      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Registering...`;
+<!-- OPPORTUNITIES -->
+<section class="mt-9">
 
-      try {
-        const cred = await createUserWithEmailAndPassword(auth, email, password);
-        const uid = cred.user.uid;
-        const referrerUid = refInput ? await findReferrerUid(refInput) : null;
+ <div class="text-center mb-5">
+  <p class="text-[10px] font-bold tracking-[3px] text-yellow-700">EXPLORE OPPORTUNITIES</p>
+  <h2 class="text-3xl font-extrabold text-stone-800 mt-2">What Can You Do on <span class="gold-text">Sabii?</span></h2>
+  <p class="text-xs text-stone-400 mt-2">One platform. Multiple opportunities.</p>
+ </div>
 
-        await set(ref(db, `users/${uid}`), {
-          uid,
-          name: fullName,
-          username,
-          referralCode: username || uid,
-          city,
-          email,
-          balance: 0,
-          referredBy: referrerUid || refInput || '',
-          createdAt: new Date().toISOString()
-        });
+ <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
 
-        // Referrer ke earnings mein entry add karein (referral.html kholne par Rs 1 credit hoga)
-        if (referrerUid && referrerUid !== uid) {
-          const earnRef = push(ref(db, `user_earnings/${referrerUid}`));
-          await set(earnRef, {
-            source: `Referral Bonus (${fullName || username || email})`,
-            amount: REFERRAL_REWARD,
-            referredUid: uid,
-            status: 'Pending',
-            credited: false,
-            timestamp: new Date().toISOString()
-          });
-        }
+  <div class="service-card rounded-2xl p-4 text-center">
+   <div class="w-14 h-14 mx-auto bg-red-50 rounded-2xl flex items-center justify-center">
+    <i class="fa-solid fa-envelope text-red-500 text-2xl"></i>
+   </div>
+   <h3 class="font-bold text-xs mt-3">Gmail Tasks</h3>
+   <p class="text-[9px] text-stone-400 mt-2">Explore eligible email-related tasks.</p>
+  </div>
 
-        showToast("Account register ho gaya! Dashboard khul raha hai...", "success");
-        window.location.href = "dashboard.html";
-      } catch (err) {
-        isSubmittingAuth = false;
-        showToast(err.message || "Register karte waqt masla aya!", "error");
-        btn.disabled = false;
-        btn.innerHTML = `<span>Register Free &amp; Unlock Earning Dashboard</span> <i class="fa-solid fa-user-check"></i>`;
-      }
-    };
+  <div class="service-card rounded-2xl p-4 text-center">
+   <div class="w-14 h-14 mx-auto bg-yellow-50 rounded-2xl flex items-center justify-center">
+    <i class="fa-solid fa-star text-yellow-500 text-2xl"></i>
+   </div>
+   <h3 class="font-bold text-xs mt-3">Review Work</h3>
+   <p class="text-[9px] text-stone-400 mt-2">Complete genuine review assignments.</p>
+  </div>
 
-    // Auth Observer
-    onAuthStateChanged(auth, (user) => {
-      if (user && !isSubmittingAuth) {
-        window.location.href = "dashboard.html";
-      }
-    });
-  </script>
+  <div class="service-card rounded-2xl p-4 text-center">
+   <div class="w-14 h-14 mx-auto bg-purple-50 rounded-2xl flex items-center justify-center">
+    <i class="fa-solid fa-gift text-purple-500 text-2xl"></i>
+   </div>
+   <h3 class="font-bold text-xs mt-3">Free Products</h3>
+   <p class="text-[9px] text-stone-400 mt-2">Explore available free product offers.</p>
+  </div>
+
+  <div class="service-card rounded-2xl p-4 text-center">
+   <div class="w-14 h-14 mx-auto bg-green-50 rounded-2xl flex items-center justify-center">
+    <i class="fa-solid fa-list-check text-green-600 text-2xl"></i>
+   </div>
+   <h3 class="font-bold text-xs mt-3">Daily Tasks</h3>
+   <p class="text-[9px] text-stone-400 mt-2">Complete available simple tasks.</p>
+  </div>
+
+ </div>
+
+</section>
+
+<!-- WITHDRAWAL -->
+<section class="mt-8 bg-stone-900 rounded-3xl p-6 sm:p-8 text-white relative overflow-hidden">
+
+ <div class="absolute -right-10 -top-10 w-40 h-40 bg-yellow-500 opacity-10 blur-2xl rounded-full"></div>
+
+ <div class="relative z-10 text-center">
+
+  <p class="text-[10px] tracking-[3px] text-yellow-400 font-bold">YOUR EARNINGS, YOUR WAY</p>
+
+  <h2 class="text-2xl sm:text-3xl font-bold mt-3">Withdraw Your Earnings</h2>
+
+  <p class="text-xs text-stone-400 mt-2">Available payout methods, subject to account and withdrawal eligibility.</p>
+
+  <div class="grid grid-cols-3 gap-3 mt-6 max-w-lg mx-auto">
+
+   <div class="bg-white rounded-xl p-4 text-stone-800">
+    <i class="fa-solid fa-wallet text-2xl text-green-600"></i>
+    <p class="text-[10px] font-bold mt-2">Easypaisa</p>
+   </div>
+
+   <div class="bg-white rounded-xl p-4 text-stone-800">
+    <i class="fa-solid fa-mobile-screen-button text-2xl text-red-500"></i>
+    <p class="text-[10px] font-bold mt-2">JazzCash</p>
+   </div>
+
+   <div class="bg-white rounded-xl p-4 text-stone-800">
+    <i class="fa-solid fa-building-columns text-2xl text-blue-600"></i>
+    <p class="text-[10px] font-bold mt-2">Bank</p>
+   </div>
+
+  </div>
+
+ </div>
+
+</section>
+
+<!-- REGISTER / LOGIN -->
+<section id="auth-area" class="main-card rounded-3xl mt-9 mb-8 overflow-hidden">
+
+ <div class="text-center p-6 sm:p-8 bg-white">
+
+  <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-yellow-50 border border-yellow-200 text-yellow-700 text-2xl">
+   <i class="fa-solid fa-user-plus"></i>
+  </div>
+
+  <h2 class="font-brand text-4xl font-bold gold-text mt-3">Join Sabii Today</h2>
+
+  <p class="text-xs text-stone-500 mt-2">Create your free account and explore available opportunities.</p>
+
+ </div>
+
+ <div id="auth-tabs" class="flex border-y border-yellow-100 bg-stone-50">
+
+  <button id="tab-login-btn" onclick="switchTab('login')" class="flex-1 py-4 font-bold text-xs tab-active">
+   <i class="fa-solid fa-right-to-bracket mr-2"></i> LOGIN
+  </button>
+
+  <button id="tab-register-btn" onclick="switchTab('register')" class="flex-1 py-4 font-bold text-xs tab-normal">
+   <i class="fa-solid fa-user-plus mr-2"></i> REGISTER FREE
+  </button>
+
+ </div>
+
+ <div class="p-5 sm:p-9">
+
+  <!-- LOGIN -->
+  <div id="login-section" class="max-w-md mx-auto space-y-5">
+
+   <div class="text-center mb-5">
+    <h3 class="font-bold text-xl text-stone-800">Welcome Back!</h3>
+    <p class="text-xs text-stone-400 mt-2">Login to your Sabii account.</p>
+   </div>
+
+   <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4">
+
+    <div>
+     <label class="text-xs font-bold text-stone-600">Email Address</label>
+     <div class="relative mt-2">
+      <i class="fa-solid fa-envelope absolute left-4 top-4 text-yellow-600"></i>
+      <input type="email" id="login-email" required placeholder="name@gmail.com" class="sabii-input w-full rounded-xl py-3 pl-11 pr-3 text-sm">
+     </div>
+    </div>
+
+    <div>
+     <label class="text-xs font-bold text-stone-600">Password</label>
+     <div class="relative mt-2">
+      <i class="fa-solid fa-lock absolute left-4 top-4 text-yellow-600"></i>
+      <input type="password" id="login-password" required placeholder="Enter password" class="sabii-input w-full rounded-xl py-3 pl-11 pr-3 text-sm">
+     </div>
+    </div>
+
+    <button type="submit" id="login-btn-text" class="gold-btn w-full py-4 rounded-xl font-bold text-xs tracking-widest">
+     LOGIN TO DASHBOARD <i class="fa-solid fa-arrow-right ml-2"></i>
+    </button>
+
+   </form>
+
+   <p class="text-center text-xs text-stone-400">
+    New to Sabii?
+    <button onclick="switchTab('register')" class="text-yellow-700 font-bold">Create Account</button>
+   </p>
+
+  </div>
+
+  <!-- REGISTER -->
+  <div id="register-section" class="hidden max-w-xl mx-auto space-y-5">
+
+   <div class="text-center mb-5">
+    <h3 class="font-bold text-xl text-stone-800">Create Your Account</h3>
+    <p class="text-xs text-stone-400 mt-2">Join the Sabii community for free.</p>
+   </div>
+
+   <form id="register-form" onsubmit="handleRegister(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+    <div>
+     <label class="text-xs font-bold text-stone-600">Full Name</label>
+     <input type="text" id="reg-fullname" required placeholder="Your full name" class="sabii-input w-full rounded-xl p-3 mt-2 text-sm">
+    </div>
+
+    <div>
+     <label class="text-xs font-bold text-stone-600">Username</label>
+     <input type="text" id="reg-username" required placeholder="Username" class="sabii-input w-full rounded-xl p-3 mt-2 text-sm">
+    </div>
+
+    <div>
+     <label class="text-xs font-bold text-stone-600">City</label>
+     <input type="text" id="reg-city" required placeholder="Your city" class="sabii-input w-full rounded-xl p-3 mt-2 text-sm">
+    </div>
+
+    <div>
+     <label class="text-xs font-bold text-stone-600">Real Email Address</label>
+     <input type="email" id="reg-email" required placeholder="email@gmail.com" class="sabii-input w-full rounded-xl p-3 mt-2 text-sm">
+    </div>
+
+    <div class="sm:col-span-2">
+     <label class="text-xs font-bold text-stone-600">Password</label>
+     <input type="password" id="reg-password" minlength="6" required placeholder="Minimum 6 characters" class="sabii-input w-full rounded-xl p-3 mt-2 text-sm">
+    </div>
+
+    <div class="sm:col-span-2">
+     <label class="text-xs font-bold text-stone-600">Referral Code <span class="text-stone-400">(Optional)</span></label>
+     <input type="text" id="reg-referral" placeholder="Enter referral username" class="sabii-input w-full rounded-xl p-3 mt-2 text-sm">
+    </div>
+
+    <div class="sm:col-span-2 mt-2">
+
+     <button type="submit" id="reg-btn-text" class="gold-btn shine w-full py-4 rounded-xl font-bold text-xs tracking-widest shadow-lg">
+      CREATE MY FREE ACCOUNT
+      <i class="fa-solid fa-user-check ml-2"></i>
+     </button>
+
+    </div>
+
+   </form>
+
+   <p class="text-center text-xs text-stone-400">
+    Already registered?
+    <button onclick="switchTab('login')" class="text-yellow-700 font-bold">Login Here</button>
+   </p>
+
+  </div>
+
+ </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer class="text-center pb-7">
+
+ <h2 class="font-brand text-3xl gold-text font-bold">Sabii</h2>
+
+ <p class="text-[10px] text-stone-400 mt-2">
+  Your Skills. Your Opportunities. Your Growth.
+ </p>
+
+ <div class="flex justify-center gap-4 mt-4 text-stone-400 text-xs">
+  <a href="#" class="hover:text-yellow-700">Privacy Policy</a>
+  <a href="#" class="hover:text-yellow-700">Terms</a>
+  <a href="#" class="hover:text-yellow-700">Contact</a>
+ </div>
+
+ <p class="text-[9px] text-stone-400 mt-4">
+  © 2026 Sabii. All rights reserved.
+ </p>
+
+</footer>
+
+</div>
+
+<!-- FIREBASE -->
+<script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+
+import {
+ getAuth,
+ createUserWithEmailAndPassword,
+ signInWithEmailAndPassword,
+ onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+
+import {
+ getDatabase,
+ ref,
+ set,
+ get,
+ push
+} from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+
+const firebaseConfig = {
+ apiKey:"AIzaSyC0ufsDkglGIXuU8Tj3wg4-yexoI6oxBm4",
+ authDomain:"sabi-3ea84.firebaseapp.com",
+ projectId:"sabi-3ea84",
+ storageBucket:"sabi-3ea84.firebasestorage.app",
+ messagingSenderId:"124632688151",
+ appId:"1:124632688151:web:b4804b0cc7f301d30d9e52",
+ measurementId:"G-837LHT24Y3"
+};
+
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getDatabase(app);
+
+const REFERRAL_REWARD=1;
+let isSubmittingAuth=false;
+
+// Referral from URL
+const urlRef=new URLSearchParams(location.search).get("ref");
+
+if(urlRef){
+ document.getElementById("reg-referral").value=urlRef.trim();
+}
+
+// Toast
+window.showToast=function(message,type="success"){
+
+ const container=document.getElementById("toast-container");
+ const toast=document.createElement("div");
+
+ toast.className=`p-4 rounded-xl shadow-xl text-xs font-bold border bg-stone-900 text-white ${type==="error"?"border-red-500":"border-yellow-500"}`;
+
+ const icon=type==="error"?"fa-circle-exclamation":"fa-circle-check";
+
+ const span=document.createElement("span");
+ span.innerHTML=`<i class="fa-solid ${icon} mr-2"></i>`;
+ span.appendChild(document.createTextNode(message));
+
+ toast.appendChild(span);
+ container.appendChild(toast);
+
+ setTimeout(()=>toast.remove(),4000);
+};
+
+// Switch tabs
+window.switchTab=function(tab){
+
+ const login=document.getElementById("login-section");
+ const register=document.getElementById("register-section");
+
+ const loginBtn=document.getElementById("tab-login-btn");
+ const regBtn=document.getElementById("tab-register-btn");
+
+ if(tab==="login"){
+
+  login.classList.remove("hidden");
+  register.classList.add("hidden");
+
+  loginBtn.className="flex-1 py-4 font-bold text-xs tab-active";
+  regBtn.className="flex-1 py-4 font-bold text-xs tab-normal";
+
+ }else{
+
+  register.classList.remove("hidden");
+  login.classList.add("hidden");
+
+  regBtn.className="flex-1 py-4 font-bold text-xs tab-active";
+  loginBtn.className="flex-1 py-4 font-bold text-xs tab-normal";
+
+ }
+
+};
+
+// Hero registration button
+window.showRegister=function(){
+
+ switchTab("register");
+
+ document.getElementById("auth-area").scrollIntoView({
+  behavior:"smooth",
+  block:"start"
+ });
+
+};
+
+// Login
+window.handleLogin=async function(e){
+
+ e.preventDefault();
+
+ const btn=document.getElementById("login-btn-text");
+
+ const email=document.getElementById("login-email").value.trim();
+ const password=document.getElementById("login-password").value;
+
+ isSubmittingAuth=true;
+
+ btn.disabled=true;
+ btn.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> LOGGING IN...';
+
+ try{
+
+  await signInWithEmailAndPassword(auth,email,password);
+
+  showToast("Login successful!");
+
+  location.href="dashboard.html";
+
+ }catch(err){
+
+  isSubmittingAuth=false;
+
+  showToast(err.message||"Login failed","error");
+
+  btn.disabled=false;
+  btn.innerHTML='LOGIN TO DASHBOARD <i class="fa-solid fa-arrow-right ml-2"></i>';
+
+ }
+
+};
+
+// Find referrer
+async function findReferrerUid(raw){
+
+ const code=String(raw||"").trim().toLowerCase();
+
+ if(!code)return null;
+
+ try{
+
+  const snap=await get(ref(db,"users"));
+
+  if(!snap.exists())return null;
+
+  const users=snap.val()||{};
+
+  for(const [uid,data] of Object.entries(users)){
+
+   if(!data)continue;
+
+   const username=String(data.username||"").trim().toLowerCase();
+   const referral=String(data.referralCode||"").trim().toLowerCase();
+
+   if(uid===raw.trim()||username===code||referral===code){
+    return uid;
+   }
+
+  }
+
+ }catch(err){
+
+  console.error(err);
+
+ }
+
+ return null;
+
+}
+
+// Register
+window.handleRegister=async function(e){
+
+ e.preventDefault();
+
+ const btn=document.getElementById("reg-btn-text");
+
+ const fullName=document.getElementById("reg-fullname").value.trim();
+ const username=document.getElementById("reg-username").value.trim();
+ const city=document.getElementById("reg-city").value.trim();
+ const email=document.getElementById("reg-email").value.trim();
+ const password=document.getElementById("reg-password").value;
+ const refInput=document.getElementById("reg-referral").value.trim();
+
+ isSubmittingAuth=true;
+
+ btn.disabled=true;
+ btn.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> CREATING ACCOUNT...';
+
+ try{
+
+  const cred=await createUserWithEmailAndPassword(auth,email,password);
+
+  const uid=cred.user.uid;
+
+  const referrerUid=refInput?await findReferrerUid(refInput):null;
+
+  await set(ref(db,`users/${uid}`),{
+
+   uid,
+   name:fullName,
+   username,
+   referralCode:username||uid,
+   city,
+   email,
+   balance:0,
+   referredBy:referrerUid||refInput||"",
+   createdAt:new Date().toISOString()
+
+  });
+
+  // Referral reward pending
+  if(referrerUid&&referrerUid!==uid){
+
+   const earnRef=push(ref(db,`user_earnings/${referrerUid}`));
+
+   await set(earnRef,{
+
+    source:`Referral Bonus (${fullName||username||email})`,
+    amount:REFERRAL_REWARD,
+    referredUid:uid,
+    status:"Pending",
+    credited:false,
+    timestamp:new Date().toISOString()
+
+   });
+
+  }
+
+  showToast("Account created successfully!");
+
+  location.href="dashboard.html";
+
+ }catch(err){
+
+  isSubmittingAuth=false;
+
+  showToast(err.message||"Registration failed","error");
+
+  btn.disabled=false;
+  btn.innerHTML='CREATE MY FREE ACCOUNT <i class="fa-solid fa-user-check ml-2"></i>';
+
+ }
+
+};
+
+// Auth observer
+onAuthStateChanged(auth,user=>{
+
+ if(user&&!isSubmittingAuth){
+  location.href="dashboard.html";
+ }
+
+});
+
+// Referral link opens registration
+if(urlRef){
+ switchTab("register");
+}
+
+</script>
+
 </body>
 </html>
