@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   
-  <title>Sabii - Register & Login</title>
+  <title>Sabii - Register &amp; Login | Earn Daily Rs 1000+ &amp; Free Marketplace</title>
   
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -81,6 +81,51 @@
       outline: none;
     }
 
+    /* Animations for Retention & Conversion */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.45); }
+      50% { box-shadow: 0 0 0 10px rgba(212, 175, 55, 0); }
+    }
+
+    @keyframes tickerMove {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .anim-float {
+      animation: floatSlow 3.4s ease-in-out infinite;
+    }
+
+    .anim-pulse-gold {
+      animation: pulseGlow 2.2s infinite;
+    }
+
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: tickerMove 22s linear infinite;
+    }
+
+    .ticker-track:hover {
+      animation-play-state: paused;
+    }
+
+    .perk-card {
+      background: linear-gradient(145deg, #FFFFFF 0%, #FDF9F0 100%);
+      border: 1px solid rgba(197, 160, 89, 0.28);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .perk-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 22px rgba(163, 127, 56, 0.14);
+    }
+
     ::-webkit-scrollbar { width: 5px; }
     ::-webkit-scrollbar-track { background: #FAF9F6; }
     ::-webkit-scrollbar-thumb { background: #C5A059; border-radius: 10px; }
@@ -96,15 +141,84 @@
   <div id="toast-container" class="fixed top-5 right-5 z-50 flex flex-col gap-3 max-w-sm w-full pointer-events-none"></div>
 
   <!-- Main Card -->
-  <div class="w-full max-w-3xl sabii-card rounded-3xl overflow-hidden my-auto transition-all duration-300">
+  <div class="w-full max-w-4xl sabii-card rounded-3xl overflow-hidden my-auto transition-all duration-300">
     
+    <!-- Live Payout Ticker Banner -->
+    <div class="bg-stone-900 text-amber-100 py-2 overflow-hidden border-b border-sabii-gold/40">
+      <div class="ticker-track text-[11px] font-semibold tracking-wide">
+        <span class="mx-6"><i class="fa-solid fa-bolt text-sabii-accent mr-1.5"></i> Usman (Lahore) ne EasyPaisa mein Rs 1,450 withdraw kiye</span>
+        <span class="mx-6"><i class="fa-solid fa-gift text-emerald-400 mr-1.5"></i> Ayesha ne Marketplace se FREE item claim kiya</span>
+        <span class="mx-6"><i class="fa-solid fa-envelope-circle-check text-sabii-accent mr-1.5"></i> Bilal ne 5 Gmail sell kar ke Rs 200 kamaye</span>
+        <span class="mx-6"><i class="fa-solid fa-building-columns text-sky-400 mr-1.5"></i> Hamza (Karachi) ne JazzCash &amp; Bank payout liya</span>
+        <span class="mx-6"><i class="fa-solid fa-bolt text-sabii-accent mr-1.5"></i> Usman (Lahore) ne EasyPaisa mein Rs 1,450 withdraw kiye</span>
+        <span class="mx-6"><i class="fa-solid fa-gift text-emerald-400 mr-1.5"></i> Ayesha ne Marketplace se FREE item claim kiya</span>
+        <span class="mx-6"><i class="fa-solid fa-envelope-circle-check text-sabii-accent mr-1.5"></i> Bilal ne 5 Gmail sell kar ke Rs 200 kamaye</span>
+        <span class="mx-6"><i class="fa-solid fa-building-columns text-sky-400 mr-1.5"></i> Hamza (Karachi) ne JazzCash &amp; Bank payout liya</span>
+      </div>
+    </div>
+
     <!-- Sabii Brand Header -->
-    <div class="p-6 sm:p-8 text-center border-b border-sabii-gold/15 bg-white">
-      <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-sabii-gold/10 border border-sabii-gold/30 text-sabii-darkgold text-xl mb-2">
-        <span class="font-brand font-bold text-2xl tracking-tighter">S</span>
+    <div class="p-6 sm:p-8 text-center border-b border-sabii-gold/15 bg-white relative">
+      <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-sabii-gold/10 border border-sabii-gold/40 text-sabii-darkgold text-xl mb-2 anim-float anim-pulse-gold">
+        <span class="font-brand font-bold text-3xl tracking-tighter">S</span>
+      </div>
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[10px] font-bold uppercase tracking-wider mb-2">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+        Daily Rs 1,000+ Earning &amp; Instant Withdraw
       </div>
       <h1 class="font-brand text-4xl sm:text-5xl font-bold sabii-gold-text tracking-wider">Sabii</h1>
-      <p class="text-xs text-stone-500 font-medium tracking-widest uppercase mt-1">Official User Portal</p>
+      <p class="text-xs text-stone-500 font-medium tracking-widest uppercase mt-1">Gmail Selling • Free Marketplace • Review Work</p>
+
+      <!-- Animated Hero Visual Strip -->
+      <div class="mt-5 grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-left">
+        <div class="perk-card rounded-2xl p-3 flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-xl bg-amber-100 text-sabii-darkgold flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/>
+            </svg>
+          </div>
+          <div>
+            <p class="text-[11px] font-bold text-stone-800 leading-tight">Gmail Sell</p>
+            <p class="text-[10px] text-sabii-darkgold font-semibold">Rs 40 / Mail</p>
+          </div>
+        </div>
+
+        <div class="perk-card rounded-2xl p-3 flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 12v10H4V12"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/>
+            </svg>
+          </div>
+          <div>
+            <p class="text-[11px] font-bold text-stone-800 leading-tight">Free Market</p>
+            <p class="text-[10px] text-emerald-700 font-semibold">Chezein Free Lo</p>
+          </div>
+        </div>
+
+        <div class="perk-card rounded-2xl p-3 flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="m12 2 2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
+            </svg>
+          </div>
+          <div>
+            <p class="text-[11px] font-bold text-stone-800 leading-tight">Review Work</p>
+            <p class="text-[10px] text-sky-700 font-semibold">Daily Rs 1000+</p>
+          </div>
+        </div>
+
+        <div class="perk-card rounded-2xl p-3 flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>
+            </svg>
+          </div>
+          <div>
+            <p class="text-[11px] font-bold text-stone-800 leading-tight">Withdraw</p>
+            <p class="text-[10px] text-purple-700 font-semibold">EP • JC • Bank</p>
+          </div>
+        </div>
+      </div>
     </div>
 
     <!-- Navigation Tabs -->
@@ -113,7 +227,7 @@
         <i class="fa-solid fa-right-to-bracket text-sabii-gold"></i> Login
       </button>
       <button id="tab-register-btn" onclick="switchTab('register')" class="flex-1 py-3.5 font-semibold text-xs sm:text-sm text-stone-400 border-b-2 border-transparent hover:text-sabii-darkgold transition-all flex items-center justify-center gap-2">
-        <i class="fa-solid fa-user-plus"></i> Register (Rs 1/Ref)
+        <i class="fa-solid fa-user-plus"></i> Register (Rs 1/Ref + Free Perks)
       </button>
     </div>
 
@@ -158,10 +272,19 @@
       </div>
 
       <!-- Register Form -->
-      <div id="register-section" class="hidden max-w-xl mx-auto space-y-5">
+      <div id="register-section" class="hidden max-w-2xl mx-auto space-y-5">
         <div class="text-center mb-4">
-          <h2 class="text-xl font-bold text-stone-800 font-brand">Sabii Account Register Karein</h2>
-          <p class="text-xs text-stone-500">Har real referral par <span class="text-sabii-darkgold font-bold">Rs 1</span> earn karein! (Seedha dashboard ke main balance mein add hoga)</p>
+          <h2 class="text-2xl font-bold text-stone-800 font-brand">Sabii Account Register Karein — Aaj Hi Shuru Karein!</h2>
+          <p class="text-xs text-stone-600 mt-1">
+            Gmail sell karein, <span class="text-emerald-700 font-bold">Market se FREE chezein lein</span>, Review work se <span class="text-sabii-darkgold font-bold">daily Rs 1,000+ earn karein</span> &amp; <span class="text-stone-800 font-bold">EasyPaisa / JazzCash / Bank</span> mein withdraw lein.
+          </p>
+        </div>
+
+        <!-- Highlight Strip Inside Register -->
+        <div class="rounded-2xl bg-amber-50/90 border border-sabii-gold/40 p-3.5 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+          <span class="font-bold text-stone-800"><i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i>Har real referral par Rs 1</span>
+          <span class="font-bold text-stone-800"><i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i>Fresh Gmail Selling</span>
+          <span class="font-bold text-stone-800"><i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i>EasyPaisa • JazzCash • Bank</span>
         </div>
 
         <form id="register-form" onsubmit="handleRegister(event)" class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -221,8 +344,8 @@
 
           <!-- Submit Button -->
           <div class="md:col-span-2 mt-2">
-            <button type="submit" id="reg-btn-text" class="w-full py-3.5 rounded-xl sabii-button font-bold text-xs tracking-widest uppercase flex justify-center items-center gap-2">
-              <span>Register Account</span>
+            <button type="submit" id="reg-btn-text" class="w-full py-4 rounded-xl sabii-button font-bold text-xs tracking-widest uppercase flex justify-center items-center gap-2 anim-pulse-gold">
+              <span>Register Free &amp; Unlock Earning Dashboard</span>
               <i class="fa-solid fa-user-check"></i>
             </button>
           </div>
@@ -435,7 +558,7 @@
         isSubmittingAuth = false;
         showToast(err.message || "Register karte waqt masla aya!", "error");
         btn.disabled = false;
-        btn.innerHTML = `<span>Register Account</span> <i class="fa-solid fa-user-check"></i>`;
+        btn.innerHTML = `<span>Register Free &amp; Unlock Earning Dashboard</span> <i class="fa-solid fa-user-check"></i>`;
       }
     };
 
