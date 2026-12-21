@@ -89,7 +89,7 @@
     <div class="bg-amber-50 border border-amber-200 rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs text-amber-950">
       <div class="flex items-center gap-2 font-semibold">
         <i class="fa-solid fa-circle-info text-amber-600"></i>
-        <span>Dashboard ke balance (Gmail Rs 40 / Review Rs 8) se aap koi bhi product <strong>Free</strong> le sakte hain ya <strong>Buy</strong> kar sakte hain.</span>
+        <span>Dashboard ke balance (Gmail Rs 40 / Review Rs 8) se aap koi bhi product <strong>Free Buy</strong> kar sakte hain ya <strong>Buy</strong> kar sakte hain.</span>
       </div>
       <button type="button" id="openOrdersModalBtn" class="px-3 py-1.5 rounded-xl bg-slate-900 text-white font-bold text-[11px] shrink-0">
         My Orders (<span id="ordersCountBadge">0</span>)
@@ -123,6 +123,28 @@
 
   </main>
 
+  <!-- Free Buy Insufficient Balance Modal -->
+  <div id="freeBuyInfoModal" class="hidden fixed inset-0 z-50 bg-black/65 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-5 space-y-4 border border-slate-200 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 class="text-base font-extrabold text-slate-900">Free Buy Balance Required</h3>
+        <button type="button" id="closeFreeBuyInfoModal" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3.5 text-xs text-amber-950 space-y-1.5 leading-relaxed">
+        <p id="freeBuyProductTitle" class="font-extrabold text-slate-900"></p>
+        <p>Required Balance: <strong id="freeBuyRequiredVal">Rs 0.00</strong> • Aapka Balance: <strong id="freeBuyCurrentVal">Rs 0.00</strong></p>
+        <p class="pt-1">جی میل، ریویو ورک اور دوسری چیزوں سے پیسے ارن کر کے آپ اس پروڈکٹ کو پھر <strong>Free Buy</strong> کر سکتے ہو۔</p>
+      </div>
+      <div class="grid grid-cols-3 gap-2 text-xs font-bold text-center">
+        <a href="gmail-selling.html" class="py-2.5 rounded-xl bg-sky-600 text-white">Gmail</a>
+        <a href="review.html" class="py-2.5 rounded-xl bg-purple-600 text-white">Review Work</a>
+        <a href="task.html" class="py-2.5 rounded-xl bg-slate-900 text-white">Tasks</a>
+      </div>
+    </div>
+  </div>
+
   <!-- Balance Modal (Shows live Firebase balance + rates) -->
   <div id="balanceModal" class="hidden fixed inset-0 z-50 bg-black/65 flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-sm w-full p-5 space-y-4 border border-slate-200 shadow-2xl">
@@ -139,7 +161,7 @@
       <div class="text-xs text-slate-600 space-y-1.5 bg-slate-50 rounded-2xl p-3.5">
         <p>• <strong>Gmail Work:</strong> Rs 40 per Gmail</p>
         <p>• <strong>Review Work:</strong> Rs 8 per Review</p>
-        <p>• Is balance se aap upar diye gaye products <strong>Free</strong> ya <strong>Buy</strong> kar sakte hain.</p>
+        <p>• Is balance se aap upar diye gaye products <strong>Free Buy</strong> ya <strong>Buy</strong> kar sakte hain.</p>
       </div>
       <div class="grid grid-cols-2 gap-2">
         <a href="gmail-selling.html" class="py-2.5 rounded-xl bg-sky-600 text-white text-center text-xs font-bold">Gmail (Rs 40)</a>
@@ -312,6 +334,9 @@
     });
     $('closeBalanceModal').addEventListener('click', () => $('balanceModal').classList.add('hidden'));
 
+    // Free Buy Info Modal
+    $('closeFreeBuyInfoModal').addEventListener('click', () => $('freeBuyInfoModal').classList.add('hidden'));
+
     // Orders Modal
     $('openOrdersModalBtn').addEventListener('click', () => $('ordersModal').classList.remove('hidden'));
     $('closeOrdersModal').addEventListener('click', () => $('ordersModal').classList.add('hidden'));
@@ -395,14 +420,14 @@
                 </div>
                 <p class="text-xs text-slate-600 line-clamp-2">${esc(p.description || '')}</p>
                 <p class="text-[11px] text-amber-800 bg-amber-50 border border-amber-200/70 rounded-xl px-2.5 py-1.5 font-semibold">
-                  Dashboard balance (Gmail Rs 40 / Review Rs 8) se <strong>Free</strong> lein: <strong>${gmailsNeeded} Gmails</strong> ya ~<strong>${reviewsNeeded} Reviews</strong>.
+                  Dashboard balance (Gmail Rs 40 / Review Rs 8) se <strong>Free Buy</strong> karein: <strong>${gmailsNeeded} Gmails</strong> ya ~<strong>${reviewsNeeded} Reviews</strong>.
                 </p>
                 ${thumbsHtml}
               </div>
             </div>
             <div class="px-4 pb-4 pt-1 grid grid-cols-2 gap-2">
               <button type="button" data-action="free" data-id="${esc(p.id)}" class="order-trigger py-2.5 rounded-xl text-xs font-extrabold ${canFreeBuy ? 'bg-emerald-600 hover:bg-emerald-700 text-white' : 'bg-emerald-50 text-emerald-800 border border-emerald-200'}">
-                Free (Balance)
+                Free Buy
               </button>
               <button type="button" data-action="buy" data-id="${esc(p.id)}" class="order-trigger py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold">
                 Buy Now
@@ -429,11 +454,14 @@
           const mode = btn.dataset.action;
           const price = Number(prod.price || 0);
           if (mode === 'free' && userBalance < price) {
-            toast(`Free claim ke liye aapke dashboard balance mein kam az kam ${money(price)} zaroori hain.`, 'error');
+            $('freeBuyProductTitle').textContent = prod.title || 'Product';
+            $('freeBuyRequiredVal').textContent = money(price);
+            $('freeBuyCurrentVal').textContent = money(userBalance);
+            $('freeBuyInfoModal').classList.remove('hidden');
             return;
           }
           activeOrderTarget = { product: prod, mode };
-          $('orderModeBadge').textContent = mode === 'free' ? 'FREE WITH BALANCE' : 'DIRECT BUY ORDER';
+          $('orderModeBadge').textContent = mode === 'free' ? 'FREE BUY (BALANCE)' : 'DIRECT BUY ORDER';
           $('orderProductTitle').textContent = prod.title || 'Product';
           $('orderProductMeta').textContent = `Price: ${money(price)} • ${Math.ceil(price / GMAIL_RATE)} Gmails equivalent`;
           $('ordName').value = currentUserData.name || '';
@@ -476,7 +504,11 @@
             return Number((v - price).toFixed(2));
           });
           if (!tx.committed) {
-            toast('Balance kam hai, free order complete nahi ho saka.', 'error');
+            $('orderModal').classList.add('hidden');
+            $('freeBuyProductTitle').textContent = product.title || 'Product';
+            $('freeBuyRequiredVal').textContent = money(price);
+            $('freeBuyCurrentVal').textContent = money(userBalance);
+            $('freeBuyInfoModal').classList.remove('hidden');
             return;
           }
         }
@@ -490,7 +522,7 @@
           productId: product.id,
           productTitle: product.title || 'Product',
           productPrice: price,
-          paymentType: mode === 'free' ? 'Free (Dashboard Balance)' : 'Direct Buy',
+          paymentType: mode === 'free' ? 'Free Buy (Dashboard Balance)' : 'Direct Buy',
           fullName: $('ordName').value.trim(),
           whatsapp: $('ordWhatsapp').value.trim(),
           contactNumber: $('ordContact').value.trim(),
