@@ -5,60 +5,562 @@
 <title>Tata Marketplace</title>
 <style>
 :root{--blue:#1457b8;--blue2:#0d3d83;--yellow:#ffc928;--ink:#17243a;--muted:#6c7890;--bg:#f4f7fc;--line:#e4eaf3;--white:#fff;--green:#168653}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:11px 15px;font-weight:700}.primary{background:var(--blue);color:#fff}.yellow{background:var(--yellow);color:#182238}.soft{background:#eaf1fc;color:var(--blue)}.outline{background:#fff;border:1px solid var(--line);color:var(--ink)}.danger{background:#fff0ef;color:#b83232}.muted{color:var(--muted)}.hidden{display:none!important}
-header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}.top{max-width:1200px;margin:auto;padding:13px 20px;display:flex;align-items:center;gap:18px}.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:22px;color:var(--blue);letter-spacing:-.7px;white-space:nowrap}.mark{width:38px;height:38px;border-radius:13px;background:var(--yellow);display:grid;place-items:center;color:var(--blue2);font-weight:1000;font-size:20px;transform:rotate(-5deg);box-shadow:4px 4px 0 var(--blue)}.topnav{margin-left:auto;display:flex;gap:8px;align-items:center}.wrap{max-width:1200px;margin:auto;padding:22px 20px}.hero{background:linear-gradient(115deg,#103f8b,#1765ce);color:white;border-radius:24px;padding:28px;display:grid;grid-template-columns:1.5fr 1fr;gap:20px;overflow:hidden}.hero h1{font-size:clamp(27px,4vw,42px);line-height:1.08;margin:0 0 10px}.hero p{color:#dbe8ff;max-width:570px}.heroArt{align-self:center;justify-self:center;background:#ffffff16;border:1px solid #ffffff35;border-radius:24px;padding:25px;font-size:62px}.searchbox{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:18px;box-shadow:0 8px 25px #153b7010}.fields{display:grid;grid-template-columns:1.1fr 1.1fr 1fr 1fr auto;gap:9px}.field{width:100%;border:1px solid var(--line);border-radius:11px;padding:12px;background:#fff;color:var(--ink);min-width:0}.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0}.cat{background:#fff;border:1px solid var(--line);border-radius:18px;padding:17px;text-align:left;display:flex;align-items:center;gap:13px}.cat .ico{width:48px;height:48px;border-radius:15px;background:#fff3c8;display:grid;place-items:center;font-size:25px}.cat strong{display:block}.cat small{color:var(--muted)}h2{font-size:23px;margin:26px 0 13px}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:10px}.banner{background:linear-gradient(100deg,#ffcf36,#ffe9a0);border-radius:18px;padding:18px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px;margin:18px 0;color:#29334a}.banner strong{font-size:20px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.card{background:#fff;border:1px solid var(--line);border-radius:17px;overflow:hidden}.photo{height:130px;background:linear-gradient(135deg,#e8effa,#fff0bd);display:grid;place-items:center;font-size:45px}.cardbody{padding:13px}.cardbody h3{margin:0 0 5px;font-size:16px}.price{font-weight:900;color:var(--blue);font-size:17px}.tag{display:inline-block;border-radius:30px;background:#edf4ff;color:var(--blue);padding:4px 9px;font-size:11px;font-weight:800}.actions{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap}.actions button{padding:8px 10px;font-size:12px}.layout{display:grid;grid-template-columns:235px 1fr;gap:18px}.side,.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px}.side button{width:100%;text-align:left;margin:3px 0;background:transparent;color:#42516a}.side button.active,.side button:hover{background:#edf4ff;color:var(--blue)}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.stat{background:#f7faff;border:1px solid var(--line);padding:15px;border-radius:15px}.stat b{display:block;font-size:23px;color:var(--blue)}.locked{background:#fff8df;border:1px dashed #e3b62d;border-radius:16px;padding:20px;margin-top:15px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.spread{justify-content:space-between}.table{width:100%;border-collapse:collapse}.table th,.table td{text-align:left;border-bottom:1px solid var(--line);padding:11px 8px;font-size:13px}.table th{color:var(--muted)}.formgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.formgrid label{font-size:12px;color:var(--muted);display:block;margin-bottom:5px}.formgrid input,.formgrid select,.formgrid textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px}.formgrid textarea{min-height:75px}.full{grid-column:1/-1}.modal{position:fixed;inset:0;background:#091a33a8;display:grid;place-items:center;padding:18px;z-index:30}.modalbox{background:white;border-radius:20px;padding:22px;width:min(560px,100%);max-height:90vh;overflow:auto}.modalbox h2{margin:0 0 14px}.bottom{display:none}.notice{background:#eaf8f0;border:1px solid #c7ebd6;color:#17623c;padding:12px;border-radius:12px;margin:10px 0;font-size:13px}.pill{font-size:11px;background:#fff1c2;color:#795500;border-radius:20px;padding:4px 8px;font-weight:800}.mutedline{border:0;border-top:1px solid var(--line);margin:15px 0}
-@media(max-width:850px){.fields{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr}.heroArt{display:none}.layout{grid-template-columns:1fr}.side{display:flex;overflow:auto;gap:5px;padding:8px}.side button{white-space:nowrap;width:auto}.topnav .hideMobile{display:none}}
-@media(max-width:560px){.top{padding:10px 13px}.brand{font-size:18px}.wrap{padding:15px 13px}.hero{padding:22px}.fields{grid-template-columns:1fr 1fr}.fields .wide{grid-column:1/-1}.categories{grid-template-columns:1fr;gap:9px}.cat{padding:12px}.grid{gap:9px}.photo{height:105px}.cardbody{padding:10px}.cardbody h3{font-size:14px}.bottom{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);z-index:15;justify-content:space-around;padding:7px 2px calc(7px + env(safe-area-inset-bottom))}.bottom button{background:transparent;color:#65738a;padding:5px 4px;font-size:10px}.bottom button span{display:block;font-size:18px}.wrap{padding-bottom:90px}.topnav button{padding:9px}.formgrid{grid-template-columns:1fr}.full{grid-column:auto}.banner{align-items:flex-start;flex-direction:column}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:11px;padding:10px 14px;font-weight:700}.primary{background:var(--blue);color:#fff}.yellow{background:var(--yellow);color:#182238}.soft{background:#eaf1fc;color:var(--blue)}.outline{background:#fff;border:1px solid var(--line);color:var(--ink)}.danger{background:#fff0ef;color:#b83232}.muted{color:var(--muted)}.hidden{display:none!important}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}.top{max-width:1200px;margin:auto;padding:11px 18px;display:flex;align-items:center;gap:12px}.brand{display:flex;align-items:center;gap:9px;font-weight:900;font-size:20px;color:var(--blue);letter-spacing:-.6px;white-space:nowrap}.mark{width:34px;height:34px;border-radius:11px;background:var(--yellow);display:grid;place-items:center;color:var(--blue2);font-weight:1000;font-size:18px;transform:rotate(-5deg);box-shadow:3px 3px 0 var(--blue)}.topnav{margin-left:auto;display:flex;gap:7px;align-items:center;flex-wrap:wrap}.topnav button{padding:8px 12px;font-size:13px}
+.wrap{max-width:1200px;margin:auto;padding:18px 18px 96px}
+.hero{background:linear-gradient(115deg,#103f8b,#1765ce);color:#fff;border-radius:20px;padding:20px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.hero h1{font-size:clamp(22px,3.2vw,32px);line-height:1.12;margin:6px 0 6px}.hero p{color:#dbe8ff;margin:0 0 12px;font-size:14px;max-width:560px}.hero-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.btn-sm{padding:7px 12px;font-size:12px;border-radius:9px}
+.search-row{display:flex;gap:8px;align-items:center;margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:7px;box-shadow:0 6px 20px #153b700d}
+.search-row input{flex:1;min-width:0;border:0;outline:0;padding:8px 10px;background:transparent;color:var(--ink)}
+.filter-drawer{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:8px;display:grid;grid-template-columns:repeat(4,1fr) auto;gap:8px;align-items:center}
+.field{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:#fff;color:var(--ink);font-size:13px}
+.cats-h{display:flex;gap:8px;overflow-x:auto;padding:12px 0 4px;scrollbar-width:thin}
+.cat-chip{flex:0 0 auto;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 14px;display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ink);white-space:nowrap}
+.cat-chip.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+.ad-banner{background:linear-gradient(100deg,#ffcf36,#ffe9a0);border-radius:16px;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0;color:#29334a;border:1px solid #f0c430}
+.ad-banner small{display:block;font-size:11px;font-weight:800;text-transform:uppercase;opacity:.75}.ad-banner strong{font-size:17px}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:20px 0 11px}.sectionhead h2{margin:0;font-size:20px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.photo{height:122px;background:linear-gradient(135deg,#e8effa,#fff0bd);display:grid;place-items:center;font-size:40px;overflow:hidden}.photo img{width:100%;height:100%;object-fit:cover}
+.cardbody{padding:12px;display:flex;flex-direction:column;gap:5px;flex:1}.cardbody h3{margin:0;font-size:15px}.price{font-weight:900;color:var(--blue);font-size:16px}
+.tag{display:inline-block;border-radius:30px;background:#edf4ff;color:var(--blue);padding:3px 9px;font-size:11px;font-weight:800;width:fit-content}
+.actions{display:flex;gap:6px;margin-top:auto;padding-top:6px;flex-wrap:wrap}.actions button{padding:7px 10px;font-size:12px}
+.layout{display:grid;grid-template-columns:230px 1fr;gap:16px}.side,.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px}
+.side button{width:100%;text-align:left;margin:2px 0;background:transparent;color:#42516a;padding:9px 12px;font-size:13px}.side button.active,.side button:hover{background:#edf4ff;color:var(--blue)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.stat{background:#f7faff;border:1px solid var(--line);padding:13px;border-radius:13px}.stat b{display:block;font-size:21px;color:var(--blue)}
+.table{width:100%;border-collapse:collapse}.table th,.table td{text-align:left;border-bottom:1px solid var(--line);padding:9px 7px;font-size:13px}.table th{color:var(--muted)}
+.formgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.formgrid label{font-size:12px;color:var(--muted);display:block;margin-bottom:4px}.formgrid input,.formgrid select,.formgrid textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px}.formgrid textarea{min-height:70px}.full{grid-column:1/-1}
+.modal{position:fixed;inset:0;background:#091a33a8;display:grid;place-items:center;padding:16px;z-index:40}.modalbox{background:#fff;border-radius:18px;padding:20px;width:min(540px,100%);max-height:90vh;overflow:auto}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);z-index:25;display:flex;justify-content:space-around;padding:6px 2px calc(6px + env(safe-area-inset-bottom))}
+.bottom button{background:transparent;color:#65738a;padding:5px 6px;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px}.bottom button.active{color:var(--blue)}.bottom button span{font-size:17px}
+.notice{background:#eaf8f0;border:1px solid #c7ebd6;color:#17623c;padding:10px 12px;border-radius:11px;margin:10px 0;font-size:13px}
+.err{background:#fff0ef;border:1px solid #f7c6c2;color:#a62323;padding:10px 12px;border-radius:11px;margin:10px 0;font-size:13px}
+.pill{font-size:11px;background:#fff1c2;color:#795500;border-radius:20px;padding:3px 9px;font-weight:800}
+.toast{position:fixed;top:72px;right:18px;z-index:60;background:#17243a;color:#fff;padding:10px 14px;border-radius:12px;font-size:13px;font-weight:700;box-shadow:0 10px 24px #0003}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.side{display:flex;overflow:auto;gap:5px;padding:7px}.side button{white-space:nowrap;width:auto}.filter-drawer{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.hero{flex-direction:column;align-items:flex-start}.formgrid{grid-template-columns:1fr}.full{grid-column:auto}.ad-banner{flex-direction:column;align-items:flex-start}}
 </style>
 </head>
 <body>
-<header><div class="top"><div class="brand"><div class="mark">T</div><span>TATA MARKETPLACE</span></div><div class="topnav"><button class="outline hideMobile" onclick="showPage('home')">Explore</button><button class="outline" onclick="openAuth()">Sign in</button><button class="primary" onclick="openAuth(true)">Create account</button></div></div></header>
+<header>
+  <div class="top">
+    <div class="brand" onclick="showPage('home')" style="cursor:pointer"><div class="mark">T</div><span>TATA MARKETPLACE</span></div>
+    <div class="topnav">
+      <button class="outline btn-sm" onclick="showPage('home')">Explore</button>
+      <span id="authBadge" class="pill hidden"></span>
+      <button id="btnSignin" class="outline btn-sm" onclick="openAuth(false)">Sign in</button>
+      <button id="btnSignup" class="primary btn-sm" onclick="openAuth(true)">Create account</button>
+      <button id="btnDash" class="soft btn-sm hidden" onclick="enterDashboard()">Dashboard</button>
+      <button id="btnLogout" class="danger btn-sm hidden" onclick="logoutUser()">Logout</button>
+    </div>
+  </div>
+</header>
+
+<div id="toast" class="toast hidden"></div>
+
 <main id="app">
-<section id="homePage" class="wrap">
-<div class="hero"><div><span class="pill">YOUR LOCAL MARKETPLACE</span><h1>Discover great shops, food & offers near you.</h1><p>Explore nearby grocery stores, restaurants and cafés. Find products, compare offers and order for pickup or delivery.</p><button class="yellow" onclick="document.getElementById('searchArea').scrollIntoView({behavior:'smooth'})">Explore nearby</button></div><div class="heroArt">🛍️ 🏪 🍽️</div></div>
-<div class="searchbox" id="searchArea"><div class="sectionhead"><strong>Find what you need nearby</strong><span class="muted">Search by shop, product or category</span></div><div class="fields" style="margin-top:12px"><input id="q" class="field wide" placeholder="Search products or shop name"><select id="city" class="field"><option value="">Select city</option><option>Swabi</option><option>Mardan</option><option>Peshawar</option><option>Islamabad</option><option>Rawalpindi</option></select><input id="village" class="field" placeholder="Village / area (e.g. Dagai)"><select id="kind" class="field"><option value="">All categories</option><option>Grocery & Kiryana</option><option>Hotels & Food</option><option>Cafés</option></select><button class="primary" onclick="searchItems()">Search</button></div><div class="muted" style="font-size:12px;margin-top:8px">Distance filter: <select id="radius" class="field" style="width:auto;padding:5px"><option>1 km</option><option>3 km</option><option>5 km</option><option>10 km</option><option>Any distance</option></select> · Exact nearby results require location permission and real shop coordinates.</div></div>
-<div class="categories"><button class="cat" onclick="pick('Grocery & Kiryana')"><span class="ico">🛒</span><span><strong>Grocery & Kiryana</strong><small>Grocery stores · Kiryana · Supermarkets</small></span></button><button class="cat" onclick="pick('Hotels & Food')"><span class="ico">🍽️</span><span><strong>Hotels & Food</strong><small>Restaurants · Fast food · Takeaway</small></span></button><button class="cat" onclick="pick('Cafés')"><span class="ico">☕</span><span><strong>Cafés & Bakeries</strong><small>Cafés · Bakeries · Desserts</small></span></button></div>
-<div class="banner"><div><strong>Local Deals. Better Days.</strong><div>Special offers from businesses around your neighbourhood.</div></div><button class="primary" onclick="showPage('offers')">View offers</button></div>
-<div class="sectionhead"><h2>Nearby picks for you</h2><span class="muted" id="resultLabel">Sample listings</span></div>
-<div class="grid" id="products">
-<div class="card" data-kind="Grocery & Kiryana" data-search="sugar grocery dagai"><div class="photo">🧂</div><div class="cardbody"><span class="tag">Grocery</span><h3>White Sugar · 1 kg</h3><div class="price">Rs 165</div><p class="muted">Fresh stock · Sample Kiryana Store</p><div class="actions"><button class="soft" onclick="like(this)">♡ Like</button><button class="outline" onclick="order('White Sugar · 1 kg')">Order</button></div></div></div>
-<div class="card" data-kind="Hotels & Food" data-search="biryani hotel food dagai"><div class="photo">🍛</div><div class="cardbody"><span class="tag">Food</span><h3>Chicken Biryani</h3><div class="price">Rs 280</div><p class="muted">Ready in 15–20 min · Sample Hotel</p><div class="actions"><button class="soft" onclick="like(this)">♡ Like</button><button class="outline" onclick="order('Chicken Biryani')">Order</button></div></div></div>
-<div class="card" data-kind="Cafés" data-search="coffee cafe dagai"><div class="photo">☕</div><div class="cardbody"><span class="tag">Café</span><h3>Cold Coffee</h3><div class="price">Rs 220</div><p class="muted">Sample Café · Nearby area</p><div class="actions"><button class="soft" onclick="like(this)">♡ Like</button><button class="outline" onclick="order('Cold Coffee')">Order</button></div></div></div>
-<div class="card" data-kind="Hotels & Food" data-search="burger fast food dagai"><div class="photo">🍔</div><div class="cardbody"><span class="tag">Fast Food</span><h3>Special Burger Deal</h3><div class="price">Rs 350</div><p class="muted">Offer · Sample Food Point</p><div class="actions"><button class="soft" onclick="like(this)">♡ Like</button><button class="outline" onclick="order('Special Burger Deal')">Order</button></div></div></div>
-</div>
-<div class="sectionhead"><h2>Nearby shops</h2><button class="soft" onclick="showPage('nearby')">See all nearby</button></div>
-<div class="grid"><div class="card"><div class="photo">🏪</div><div class="cardbody"><h3>Sample Kiryana Store</h3><p class="muted">Grocery & Kiryana · Dagai</p><span class="tag">Sample shop</span></div></div><div class="card"><div class="photo">🍽️</div><div class="cardbody"><h3>Sample Family Hotel</h3><p class="muted">Hotels & Food · Swabi</p><span class="tag">Sample shop</span></div></div><div class="card"><div class="photo">🥐</div><div class="cardbody"><h3>Sample Bake House</h3><p class="muted">Café & Bakery · Dagai</p><span class="tag">Sample shop</span></div></div><div class="card"><div class="photo">🥬</div><div class="cardbody"><h3>Sample Fresh Mart</h3><p class="muted">Grocery · Nearby</p><span class="tag">Sample shop</span></div></div></div>
-</section>
-<section id="dashboardPage" class="wrap hidden"><div class="sectionhead"><div><span class="tag" id="dashRole">CUSTOMER</span><h1 id="dashTitle">Customer Dashboard</h1></div><button class="outline" onclick="showPage('home')">← Marketplace</button></div><div class="layout"><aside class="side" id="sideNav"></aside><div id="dashContent" class="panel"></div></div></section>
-<section id="authPage" class="wrap hidden"><div class="panel" style="max-width:560px;margin:25px auto"><h1 id="authTitle">Create your account</h1><p class="muted">Join Tata Marketplace and discover local businesses.</p><div class="formgrid"><div><label>First name</label><input placeholder="First name"></div><div><label>Last name</label><input placeholder="Last name"></div><div><label>Date of birth</label><input type="date"></div><div><label>Email or mobile number</label><input placeholder="Email address or phone"></div><div><label>Password</label><input type="password" placeholder="Create password"></div><div><label>Account type</label><select id="role"><option value="customer">Customer</option><option value="shop">Shop Owner</option><option value="hotel">Hotel Owner</option><option value="cafe">Café Owner</option></select></div><div class="full"><label>Shop / business name (owners)</label><input placeholder="Enter business name (optional for customers)"></div></div><div class="notice">Demo form only. Firebase authentication and verification are not connected yet.</div><div class="row"><button class="primary" onclick="enterDashboard()">Continue</button><button class="outline" onclick="showPage('home')">Cancel</button></div><p class="muted">Already registered? <a href="#" onclick="openAuth(false);return false">Sign in</a> · <a href="#" onclick="alert('Password reset will use Firebase email reset once connected.');return false">Forgot password?</a></p></div></section>
-<section id="genericPage" class="wrap hidden"><div class="panel"><div class="sectionhead"><h1 id="genericTitle">Page</h1><button class="outline" onclick="showPage('home')">Back to Home</button></div><div id="genericContent"></div></div></section>
+  <!-- HOME -->
+  <section id="homePage" class="wrap">
+    <div class="hero">
+      <div>
+        <span class="pill">LOCAL MARKETPLACE</span>
+        <h1>Shops, food &amp; offers near you.</h1>
+        <p>Grocery, hotels, cafés and live owner deals in one place.</p>
+        <div class="hero-actions">
+          <button class="yellow btn-sm" onclick="document.getElementById('searchBar').focus()">Explore</button>
+          <button class="soft btn-sm" onclick="showPage('nearby')">Nearby shops</button>
+        </div>
+      </div>
+      <div style="font-size:44px">🛍️ 🏪 ☕</div>
+    </div>
+
+    <!-- Compact Search + Filter Icon -->
+    <div class="search-row">
+      <input id="searchBar" oninput="applyFilters()" placeholder="Search product or shop...">
+      <button class="soft btn-sm" onclick="toggleFilters()" title="Filters">⚙ Filter</button>
+      <button class="primary btn-sm" onclick="applyFilters()">Search</button>
+    </div>
+
+    <div id="filterDrawer" class="filter-drawer hidden">
+      <select id="city" class="field" onchange="applyFilters()">
+        <option value="">All cities</option>
+        <option>Swabi</option><option>Mardan</option><option>Peshawar</option><option>Islamabad</option><option>Rawalpindi</option>
+      </select>
+      <input id="village" class="field" oninput="applyFilters()" placeholder="Village / area (e.g. Dagai)">
+      <input id="shopFilter" class="field" oninput="applyFilters()" placeholder="Shop name">
+      <select id="radius" class="field" onchange="applyFilters()">
+        <option value="any">Any distance</option>
+        <option value="1">1 km</option><option value="3">3 km</option><option value="5">5 km</option><option value="10">10 km</option>
+      </select>
+      <button class="outline btn-sm" onclick="clearFilters()">Cancel</button>
+    </div>
+
+    <!-- 3 Horizontal Categories -->
+    <div class="cats-h" id="catChips">
+      <button class="cat-chip active" data-kind="" onclick="pickCategory('',this)">All</button>
+      <button class="cat-chip" data-kind="Grocery & Kiryana" onclick="pickCategory('Grocery & Kiryana',this)">🛒 Grocery</button>
+      <button class="cat-chip" data-kind="Hotels & Food" onclick="pickCategory('Hotels & Food',this)">🍽️ Hotels &amp; Food</button>
+      <button class="cat-chip" data-kind="Cafés" onclick="pickCategory('Cafés',this)">☕ Cafés</button>
+    </div>
+
+    <!-- Owner Ad Banner -->
+    <div class="ad-banner" id="ownerAdBanner">
+      <div>
+        <small id="adBadge">OWNER AD</small>
+        <strong id="adTitle">Local Deals. Better Days.</strong>
+        <div id="adSub">Special offers from nearby businesses.</div>
+      </div>
+      <button class="primary btn-sm" onclick="openAdAction()">View Ad</button>
+    </div>
+
+    <!-- Products -->
+    <div class="sectionhead">
+      <h2>Products</h2>
+      <span class="muted" id="resultLabel">Loading...</span>
+    </div>
+    <div class="grid" id="productsGrid"></div>
+
+    <!-- Nearby Shops -->
+    <div class="sectionhead">
+      <h2>Nearby shops</h2>
+      <button class="soft btn-sm" onclick="showPage('nearby')">All shops</button>
+    </div>
+    <div class="grid" id="shopsGrid"></div>
+  </section>
+
+  <!-- AUTH PAGE -->
+  <section id="authPage" class="wrap hidden">
+    <div class="panel" style="max-width:560px;margin:18px auto">
+      <div class="sectionhead" style="margin-top:0">
+        <h1 id="authTitle" style="margin:0;font-size:24px">Create your account</h1>
+        <button class="outline btn-sm" onclick="showPage('home')">✕</button>
+      </div>
+      <div id="authMsg" class="hidden"></div>
+      <form id="authForm" onsubmit="submitAuth(event)" class="formgrid">
+        <div id="regOnly1"><label>First name</label><input id="fName" required placeholder="First name"></div>
+        <div id="regOnly2"><label>Last name</label><input id="lName" required placeholder="Last name"></div>
+        <div id="regOnly3"><label>Date of birth</label><input id="dob" type="date"></div>
+        <div><label>Email</label><input id="authEmail" type="email" required placeholder="you@example.com"></div>
+        <div><label>Password</label><input id="authPass" type="password" minlength="6" required placeholder="Min 6 chars"></div>
+        <div id="regOnly4"><label>Account type</label><select id="role"><option value="customer">Customer</option><option value="shop">Shop Owner</option><option value="hotel">Hotel Owner</option><option value="cafe">Café Owner</option></select></div>
+        <div id="regOnly5" class="full"><label>Business / shop name</label><input id="bizName" placeholder="Optional for customers"></div>
+        <div class="full" style="display:flex;gap:8px;flex-wrap:wrap">
+          <button id="authSubmitBtn" class="primary" type="submit">Create account</button>
+          <button class="outline" type="button" onclick="toggleAuthMode()">Switch to Sign in</button>
+          <button class="soft" type="button" onclick="resetPass()">Forgot password?</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- DASHBOARD -->
+  <section id="dashboardPage" class="wrap hidden">
+    <div class="sectionhead">
+      <div><span class="tag" id="dashRole">CUSTOMER</span><h1 id="dashTitle" style="margin:4px 0 0">Dashboard</h1></div>
+      <button class="outline btn-sm" onclick="showPage('home')">← Marketplace</button>
+    </div>
+    <div class="layout">
+      <aside class="side" id="sideNav"></aside>
+      <div id="dashContent" class="panel"></div>
+    </div>
+  </section>
+
+  <!-- NEARBY / GENERIC -->
+  <section id="genericPage" class="wrap hidden">
+    <div class="panel">
+      <div class="sectionhead" style="margin-top:0"><h1 id="genericTitle" style="margin:0;font-size:24px">Page</h1><button class="outline btn-sm" onclick="showPage('home')">Back</button></div>
+      <div id="genericContent"></div>
+    </div>
+  </section>
 </main>
-<nav class="bottom"><button onclick="showPage('home')"><span>⌂</span>Home</button><button onclick="generic('My Orders','Your order history will appear here after Firebase is connected.')"><span>▣</span>Orders</button><button onclick="showPage('nearby')"><span>⌖</span>Nearby</button><button onclick="generic('Rewards','Your verified rewards and wallet balance will appear here.')"><span>★</span>Rewards</button><button onclick="openAuth()"><span>☻</span>Profile</button></nav>
-<div id="modal" class="modal hidden"><div class="modalbox"><div class="sectionhead"><h2 id="modalTitle">Details</h2><button class="outline" onclick="closeModal()">✕</button></div><div id="modalBody"></div></div></div>
-<script>
-let currentRole='customer',ownerUnlocked=false;
-function showPage(p){['homePage','dashboardPage','authPage','genericPage'].forEach(x=>document.getElementById(x).classList.add('hidden'));if(p==='home')document.getElementById('homePage').classList.remove('hidden');if(p==='dashboard')document.getElementById('dashboardPage').classList.remove('hidden');if(p==='auth')document.getElementById('authPage').classList.remove('hidden');if(p==='generic')document.getElementById('genericPage').classList.remove('hidden');window.scrollTo(0,0)}
-function openAuth(register=true){document.getElementById('authTitle').textContent=register?'Create your account':'Sign in';showPage('auth')}
-function enterDashboard(){currentRole=document.getElementById('role').value;renderDashboard();showPage('dashboard')}
-function renderDashboard(){let owner=currentRole!=='customer';document.getElementById('dashRole').textContent=owner?'BUSINESS OWNER':'CUSTOMER';document.getElementById('dashTitle').textContent=owner?'Owner Dashboard':'Customer Dashboard';let nav=owner?['Overview','My Business','Products & Stock','Orders','Offers & Promotions','Ad Campaigns','Customer Reviews','Credit Ledger','Customer Insights','Expiry Alerts','Account & Billing','Switch to Customer']:['Overview','My Orders','Nearby Shops','Offers & Notifications','Rewards & Wallet','Saved Products','Profile','Switch to Owner'];document.getElementById('sideNav').innerHTML=nav.map((n,i)=>`<button class="${i===0?'active':''}" onclick="dashSection('${n}',this)">${n}</button>`).join('');dashSection('Overview',document.querySelector('#sideNav button'))}
-function dashSection(name,btn){document.querySelectorAll('#sideNav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');let owner=currentRole!=='customer',c=document.getElementById('dashContent');if(name==='Switch to Customer'){currentRole='customer';renderDashboard();return}if(name==='Switch to Owner'){currentRole='shop';renderDashboard();return}
-if(owner&&!ownerUnlocked&&!['Overview','Account & Billing'].includes(name)){c.innerHTML=`<div class="locked"><h2>🔒 Owner tools are locked</h2><p>Activate the Premium Owner Plan to unlock business management tools.</p><h2>Rs 999 / month</h2><p>Send payment through the approved Easypaisa account, upload payment proof and wait for admin approval.</p><button class="primary" onclick="generic('Premium activation','Payment details will be added after you confirm the correct Easypaisa account. Upload proof here after payment. Admin approval is required before activation.');showPage('generic')">Request Premium Activation</button></div>`;return}
-let content='';
-if(name==='Overview')content=`<div class="stats"><div class="stat">Orders today<b>12</b></div><div class="stat">Wallet / Sales<b>Rs 2,450</b></div><div class="stat">Rewards<b>Rs 180</b></div><div class="stat">Nearby businesses<b>24</b></div></div><div class="notice">Preview dashboard — sample figures only. Real-time values will come from Firebase after setup.</div><h2>${owner?'Business snapshot':'Your local marketplace'}</h2><p>${owner?'Manage your products, orders, offers, customers and shop performance from one place.':'Explore nearby grocery shops, hotels, cafés, offers and your reward activity.'}</p>`;
-else if(name==='Products & Stock')content=`<div class="row spread"><h2>Products & Stock</h2><button class="primary" onclick="generic('Add product','Product form: name, category, 1–3 photos, description, price, stock quantity, expiry date and availability.')">+ Add Product</button></div><table class="table"><tr><th>Product</th><th>Price</th><th>Stock</th><th>Expiry</th></tr><tr><td>Potato Chips</td><td>Rs 50</td><td>18</td><td>15 Jan 2027</td></tr><tr><td>Cooking Oil 1L</td><td>Rs 590</td><td>Low stock</td><td>10 Mar 2027</td></tr></table><p class="muted">Expiry reminders (30 days before) and low-stock alerts will be automated after backend setup.</p>`;
-else if(name==='Orders'||name==='My Orders')content=`<h2>${name}</h2><table class="table"><tr><th>Order</th><th>Items</th><th>Status</th><th>Action</th></tr><tr><td>#TM-1001</td><td>2 items</td><td><span class="tag">Preparing</span></td><td><button class="soft" onclick="alert('Demo: order marked ready')">Mark ready</button></td></tr><tr><td>#TM-1002</td><td>1 item</td><td>Ready for pickup</td><td><button class="outline" onclick="alert('Demo notification sent')">Notify customer</button></td></tr></table><p>Customers can choose pickup or delivery where the business offers it. Owners receive orders in this panel.</p>`;
-else if(name==='Offers & Promotions'||name==='Offers & Notifications'||name==='Ad Campaigns')content=`<h2>${name}</h2><p>Create a local offer with images, details, start/end time, location and target category. Nearby opted-in customers can receive relevant notifications.</p><button class="primary" onclick="generic('Create offer / ad','Upload up to 3 images, enter offer details, price, validity period, business location and submit for review.')">+ Create ${name.includes('Ad')?'Ad Campaign':'Offer'}</button><hr class="mutedline"><p><b>Ad packages:</b> Weekly Rs 500 · 2 weeks Rs 700 · Monthly Rs 2,000. Ads require payment verification and admin approval.</p>`;
-else if(name==='Credit Ledger')content=`<h2>Customer Credit Ledger</h2><button class="primary" onclick="generic('Add credit record','Enter customer name, WhatsApp number, amount due, due date and notes.')">+ Add customer credit</button><p>Track outstanding balances, edit payments and prepare Urdu WhatsApp reminder messages. Automatic WhatsApp sending requires an approved WhatsApp integration; otherwise use a click-to-chat link.</p>`;
-else if(name==='Expiry Alerts')content=`<h2>Stock & Expiry Alerts</h2><div class="notice">Reminder rules: notify owner 30 days before expiry and when stock falls below the owner's threshold.</div><p>These alerts depend on saved product expiry dates and stock updates.</p>`;
-else if(name==='Nearby Shops'||name==='Customer Insights')content=`<h2>${name}</h2><p>Nearby businesses, repeat customers, inactive customers and frequent buyers will appear here after location and order data are connected.</p>`;
-else if(name==='Rewards & Wallet')content=`<h2>Rewards & Wallet</h2><div class="stat">Available rewards<b>Rs 180</b></div><p>Rewards are credited only after the owner verifies an eligible purchase or promotion redemption. Withdrawals are subject to admin review and minimum balance rules.</p>`;
-else content=`<h2>${name}</h2><p>This section is included in the product plan. Its live data and actions will be connected in the Firebase phase.</p>`;
-c.innerHTML=content}
-function pick(k){document.getElementById('kind').value=k;searchItems()}
-function searchItems(){let q=document.getElementById('q').value.toLowerCase(),k=document.getElementById('kind').value;let cards=[...document.querySelectorAll('#products .card')],n=0;cards.forEach(x=>{let ok=(!k||x.dataset.kind===k)&&(!q||x.dataset.search.includes(q)||x.innerText.toLowerCase().includes(q));x.style.display=ok?'':'none';if(ok)n++});document.getElementById('resultLabel').textContent=n+' sample results'}
-function like(b){b.textContent=b.textContent.includes('Liked')?'♡ Like':'♥ Liked'}
-function order(item){document.getElementById('modalTitle').textContent='Place an order';document.getElementById('modalBody').innerHTML=`<p><b>${item}</b></p><label><input type="radio" name="fulfil" checked> Pickup from shop</label><br><label><input type="radio" name="fulfil"> Delivery (if available)</label><p><input class="field" placeholder="Your phone number"><input class="field" style="margin-top:8px" placeholder="Notes (optional)"></p><button class="primary" onclick="alert('Demo order placed. Firebase connection is not active yet.');closeModal()">Confirm order</button>`;document.getElementById('modal').classList.remove('hidden')}
-function generic(t,d){document.getElementById('genericTitle').textContent=t;document.getElementById('genericContent').innerHTML=`<p>${d}</p><div class="notice">This is a UI preview. Live saving, payment verification, notifications and user accounts will be enabled during Firebase integration.</div>`;showPage('generic')}
-function closeModal(){document.getElementById('modal').classList.add('hidden')}
+
+<nav class="bottom">
+  <button id="navHome" class="active" onclick="showPage('home')"><span>⌂</span>Home</button>
+  <button id="navNearby" onclick="showPage('nearby')"><span>⌖</span>Shops</button>
+  <button id="navOrders" onclick="openOrdersView()"><span>▣</span>Orders</button>
+  <button id="navRewards" onclick="openRewardsView()"><span>★</span>Rewards</button>
+  <button id="navProfile" onclick="openProfileView()"><span>☻</span>Profile</button>
+</nav>
+
+<div id="modal" class="modal hidden"><div class="modalbox"><div class="sectionhead" style="margin-top:0"><h2 id="modalTitle" style="margin:0">Details</h2><button class="outline btn-sm" onclick="closeModal()">✕</button></div><div id="modalBody"></div></div></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+import { getDatabase, ref, set, push, update, onValue, get } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyC0ufsDkglGIXuU8Tj3wg4-yexoI6oxBm4",
+  authDomain: "sabi-3ea84.firebaseapp.com",
+  projectId: "sabi-3ea84",
+  storageBucket: "sabi-3ea84.firebasestorage.app",
+  messagingSenderId: "124632688151",
+  appId: "1:124632688151:web:b4804b0cc7f301d30d9e52",
+  measurementId: "G-837LHT24Y3"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getDatabase(app);
+
+const SEED_PRODUCTS = [
+  { id:"p1", title:"White Sugar · 1 kg", price:165, kind:"Grocery & Kiryana", shop:"Dagai Kiryana", city:"Swabi", village:"Dagi", km:0.6, emoji:"🧂", desc:"Fresh stock" },
+  { id:"p2", title:"Chicken Biryani", price:280, kind:"Hotels & Food", shop:"Family Hotel", city:"Swabi", village:"Dagi", km:0.9, emoji:"🍛", desc:"Ready in 15 min" },
+  { id:"p3", title:"Cold Coffee", price:220, kind:"Cafés", shop:"Bake House", city:"Swabi", village:"Dagi", km:1.4, emoji:"☕", desc:"Chilled cafe special" },
+  { id:"p4", title:"Special Burger Deal", price:350, kind:"Hotels & Food", shop:"Food Point", city:"Mardan", village:"Katlang", km:4.2, emoji:"🍔", desc:"Combo offer" }
+];
+
+const SEED_SHOPS = [
+  { name:"Dagai Kiryana Store", kind:"Grocery & Kiryana", city:"Swabi", village:"Dagi", emoji:"🏪" },
+  { name:"Family Hotel", kind:"Hotels & Food", city:"Swabi", village:"Dagi", emoji:"🍽️" },
+  { name:"Bake House Café", kind:"Cafés", city:"Swabi", village:"Dagi", emoji:"🥐" },
+  { name:"Fresh Mart", kind:"Grocery & Kiryana", city:"Peshawar", village:"Hayatabad", emoji:"🥬" }
+];
+
+let currentUser = null, currentProfile = null, isRegisterMode = true, selectedKind = "";
+let livePosts = {}, liveAds = {}, liveOrders = {}, userLikes = {};
+let activeAd = { title:"Local Deals. Better Days.", sub:"Special offers from nearby businesses.", shop:"Tata Marketplace" };
+
+function toast(msg){
+  const el = document.getElementById("toast");
+  el.textContent = msg; el.classList.remove("hidden");
+  clearTimeout(toast._t); toast._t = setTimeout(()=>el.classList.add("hidden"), 2800);
+}
+
+window.showPage = (p) => {
+  ["homePage","authPage","dashboardPage","genericPage"].forEach(id=>document.getElementById(id).classList.add("hidden"));
+  if(p==="home") document.getElementById("homePage").classList.remove("hidden");
+  if(p==="auth") document.getElementById("authPage").classList.remove("hidden");
+  if(p==="dashboard"){ renderDashboard(); document.getElementById("dashboardPage").classList.remove("hidden"); }
+  if(p==="nearby"){ renderNearbyPage(); document.getElementById("genericPage").classList.remove("hidden"); }
+  if(p==="generic") document.getElementById("genericPage").classList.remove("hidden");
+  document.querySelectorAll(".bottom button").forEach(b=>b.classList.remove("active"));
+  if(p==="home") document.getElementById("navHome").classList.add("active");
+  if(p==="nearby") document.getElementById("navNearby").classList.add("active");
+  window.scrollTo(0,0);
+};
+
+window.openAuth = (reg=true) => {
+  isRegisterMode = reg;
+  document.getElementById("authTitle").textContent = reg ? "Create your account" : "Sign in";
+  document.getElementById("authSubmitBtn").textContent = reg ? "Create account" : "Sign in";
+  ["regOnly1","regOnly2","regOnly3","regOnly4","regOnly5"].forEach(id=>document.getElementById(id).classList.toggle("hidden", !reg));
+  ["fName","lName"].forEach(id=>document.getElementById(id).required = reg);
+  document.getElementById("authMsg").classList.add("hidden");
+  showPage("auth");
+};
+window.toggleAuthMode = () => openAuth(!isRegisterMode);
+
+function showAuthError(msg, ok=false){
+  const el = document.getElementById("authMsg");
+  el.className = ok ? "notice" : "err";
+  el.textContent = msg;
+  el.classList.remove("hidden");
+}
+
+window.submitAuth = async (e) => {
+  e.preventDefault();
+  const email = document.getElementById("authEmail").value.trim();
+  const pass = document.getElementById("authPass").value;
+  try {
+    if(isRegisterMode){
+      const cred = await createUserWithEmailAndPassword(auth, email, pass);
+      const role = document.getElementById("role").value;
+      const profile = {
+        uid: cred.user.uid,
+        firstName: document.getElementById("fName").value.trim(),
+        lastName: document.getElementById("lName").value.trim(),
+        dob: document.getElementById("dob").value || "",
+        email,
+        role,
+        businessName: document.getElementById("bizName").value.trim(),
+        wallet: 0,
+        createdAt: Date.now()
+      };
+      await set(ref(db, `users/${cred.user.uid}`), profile);
+      currentProfile = profile;
+      toast("Account created & saved!");
+      enterDashboard();
+    } else {
+      await signInWithEmailAndPassword(auth, email, pass);
+      toast("Signed in!");
+      showPage("home");
+    }
+  } catch(err){
+    showAuthError(err.message || "Authentication failed.");
+  }
+};
+
+window.resetPass = async () => {
+  const email = document.getElementById("authEmail").value.trim();
+  if(!email) return showAuthError("Enter your email first.");
+  try {
+    await sendPasswordResetEmail(auth, email);
+    showAuthError("Password reset email sent.", true);
+  } catch(err){ showAuthError(err.message); }
+};
+
+window.logoutUser = async () => { await signOut(auth); toast("Logged out."); showPage("home"); };
+
+window.toggleFilters = () => document.getElementById("filterDrawer").classList.toggle("hidden");
+window.clearFilters = () => {
+  ["searchBar","city","village","shopFilter"].forEach(id=>document.getElementById(id).value="");
+  document.getElementById("radius").value="any";
+  document.getElementById("filterDrawer").classList.add("hidden");
+  applyFilters();
+};
+window.pickCategory = (kind, btn) => {
+  selectedKind = kind;
+  document.querySelectorAll("#catChips .cat-chip").forEach(b=>b.classList.remove("active"));
+  if(btn) btn.classList.add("active");
+  applyFilters();
+};
+
+function allProducts(){
+  const dbList = Object.entries(livePosts||{}).map(([id,p])=>({ id, ...p, isLive:true }));
+  return [...dbList, ...SEED_PRODUCTS];
+}
+
+window.applyFilters = () => {
+  const q = document.getElementById("searchBar").value.trim().toLowerCase();
+  const city = document.getElementById("city").value.trim().toLowerCase();
+  const village = document.getElementById("village").value.trim().toLowerCase();
+  const shop = document.getElementById("shopFilter").value.trim().toLowerCase();
+  const rad = document.getElementById("radius").value;
+
+  const list = allProducts().filter(p=>{
+    if(selectedKind && p.kind !== selectedKind) return false;
+    if(city && (p.city||"").toLowerCase() !== city) return false;
+    if(village && !(p.village||"").toLowerCase().includes(village)) return false;
+    if(shop && !(p.shop||"").toLowerCase().includes(shop)) return false;
+    if(rad !== "any" && typeof p.km === "number" && p.km > Number(rad)) return false;
+    if(q){
+      const hay = `${p.title} ${p.shop} ${p.kind} ${p.village||""} ${p.desc||""}`.toLowerCase();
+      if(!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  document.getElementById("resultLabel").textContent = `${list.length} items`;
+  document.getElementById("productsGrid").innerHTML = list.map(p=>{
+    const liked = !!userLikes[p.id];
+    const media = p.image ? `<img src="${p.image}" alt="${p.title}">` : (p.emoji || "🛍️");
+    return `<div class="card"><div class="photo">${media}</div><div class="cardbody"><span class="tag">${p.kind}</span><h3>${p.title}</h3><div class="price">Rs ${p.price}</div><div class="muted" style="font-size:12px">${p.shop} · ${p.village||p.city||""}</div><div class="actions"><button class="soft" onclick="toggleLike('${p.id}')">${liked?"♥ Liked":"♡ Like"}</button><button class="outline" onclick="openOrderModal('${p.id}')">Order</button></div></div></div>`;
+  }).join("") || `<p class="muted">No matching items.</p>`;
+};
+
+function renderShops(){
+  const dbShops = Object.values(livePosts||{}).filter(p=>p.shop).map(p=>({ name:p.shop, kind:p.kind, city:p.city||"", village:p.village||"", emoji:"🏪" }));
+  const shops = [...dbShops, ...SEED_SHOPS].slice(0,8);
+  document.getElementById("shopsGrid").innerHTML = shops.slice(0,4).map(s=>`<div class="card"><div class="photo">${s.emoji}</div><div class="cardbody"><h3>${s.name}</h3><div class="muted" style="font-size:12px">${s.kind} · ${s.village||s.city}</div><span class="tag">Nearby</span></div></div>`).join("");
+}
+
+window.toggleLike = async (pid) => {
+  if(!currentUser) return openAuth(false);
+  const next = !userLikes[pid];
+  await set(ref(db, `userLikes/${currentUser.uid}/${pid}`), next ? true : null);
+};
+
+window.openOrderModal = (pid) => {
+  const p = allProducts().find(x=>x.id===pid);
+  if(!p) return;
+  document.getElementById("modalTitle").textContent = "Place order";
+  document.getElementById("modalBody").innerHTML = `
+    <p><b>${p.title}</b> — Rs ${p.price} (${p.shop})</p>
+    <label><input type="radio" name="fulfil" value="Pickup" checked> Pickup</label>
+    <label style="margin-left:12px"><input type="radio" name="fulfil" value="Delivery"> Delivery</label>
+    <input id="ordPhone" class="field" style="margin-top:10px" placeholder="Phone number" value="${currentProfile?.phone||""}">
+    <input id="ordNote" class="field" style="margin-top:8px" placeholder="Notes (optional)">
+    <button class="primary" style="margin-top:12px" onclick="confirmOrder('${p.id}')">Confirm order</button>
+  `;
+  document.getElementById("modal").classList.remove("hidden");
+};
+window.closeModal = () => document.getElementById("modal").classList.add("hidden");
+
+window.confirmOrder = async (pid) => {
+  if(!currentUser){ closeModal(); return openAuth(false); }
+  const p = allProducts().find(x=>x.id===pid);
+  const fulfil = document.querySelector('input[name="fulfil"]:checked')?.value || "Pickup";
+  await push(ref(db, "marketplace/orders"), {
+    uid: currentUser.uid,
+    customerEmail: currentUser.email,
+    itemId: p.id, title: p.title, price: p.price, shop: p.shop,
+    fulfil, phone: document.getElementById("ordPhone").value.trim(),
+    note: document.getElementById("ordNote").value.trim(),
+    status: "Preparing", createdAt: Date.now()
+  });
+  closeModal(); toast("Order saved in Firebase!");
+};
+
+window.openAdAction = () => {
+  document.getElementById("modalTitle").textContent = activeAd.title;
+  document.getElementById("modalBody").innerHTML = `<p>${activeAd.sub}</p><p class="muted">Advertiser: ${activeAd.shop}</p><button class="primary" onclick="closeModal()">OK</button>`;
+  document.getElementById("modal").classList.remove("hidden");
+};
+
+function renderNearbyPage(){
+  document.getElementById("genericTitle").textContent = "Nearby shops";
+  const shops = [...Object.values(livePosts||{}).map(p=>({name:p.shop,kind:p.kind,city:p.city||"",village:p.village||""})), ...SEED_SHOPS];
+  document.getElementById("genericContent").innerHTML = `<div class="grid">${shops.map(s=>`<div class="card"><div class="photo">🏪</div><div class="cardbody"><h3>${s.name}</h3><div class="muted">${s.kind} · ${s.village||s.city}</div></div></div>`).join("")}</div>`;
+}
+
+window.openOrdersView = () => {
+  if(!currentUser) return openAuth(false);
+  const mine = Object.values(liveOrders||{}).filter(o=>o.uid===currentUser.uid);
+  document.getElementById("genericTitle").textContent = "My Orders";
+  document.getElementById("genericContent").innerHTML = mine.length
+    ? `<table class="table"><tr><th>Item</th><th>Shop</th><th>Type</th><th>Status</th></tr>${mine.map(o=>`<tr><td>${o.title}</td><td>${o.shop}</td><td>${o.fulfil}</td><td><span class="tag">${o.status}</span></td></tr>`).join("")}</table>`
+    : `<p class="muted">No orders yet.</p>`;
+  showPage("generic");
+};
+
+window.openRewardsView = () => {
+  if(!currentUser) return openAuth(false);
+  document.getElementById("genericTitle").textContent = "Rewards & Wallet";
+  document.getElementById("genericContent").innerHTML = `<div class="stat">Wallet balance<b>Rs ${currentProfile?.wallet||0}</b></div><p class="muted" style="margin-top:10px">Liked items: ${Object.keys(userLikes).length}</p>`;
+  showPage("generic");
+};
+
+window.openProfileView = () => {
+  if(!currentUser) return openAuth(false);
+  document.getElementById("genericTitle").textContent = "Profile";
+  document.getElementById("genericContent").innerHTML = `
+    <div class="formgrid">
+      <div><label>First name</label><input id="pfName" value="${currentProfile?.firstName||""}"></div>
+      <div><label>Last name</label><input id="plName" value="${currentProfile?.lastName||""}"></div>
+      <div><label>Role</label><select id="pfRole"><option value="customer">Customer</option><option value="shop">Shop Owner</option><option value="hotel">Hotel Owner</option><option value="cafe">Café Owner</option></select></div>
+      <div><label>Business name</label><input id="pfBiz" value="${currentProfile?.businessName||""}"></div>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:12px">
+      <button class="primary" onclick="saveProfile()">Save profile</button>
+      <button class="soft" onclick="enterDashboard()">Open Dashboard</button>
+    </div>`;
+  document.getElementById("pfRole").value = currentProfile?.role || "customer";
+  showPage("generic");
+};
+
+window.saveProfile = async () => {
+  if(!currentUser) return;
+  await update(ref(db, `users/${currentUser.uid}`), {
+    firstName: document.getElementById("pfName").value.trim(),
+    lastName: document.getElementById("plName").value.trim(),
+    role: document.getElementById("pfRole").value,
+    businessName: document.getElementById("pfBiz").value.trim()
+  });
+  toast("Profile updated!");
+};
+
+window.enterDashboard = () => {
+  if(!currentUser) return openAuth(false);
+  showPage("dashboard");
+};
+
+function renderDashboard(){
+  const role = currentProfile?.role || "customer";
+  const owner = role !== "customer";
+  document.getElementById("dashRole").textContent = owner ? "OWNER" : "CUSTOMER";
+  document.getElementById("dashTitle").textContent = owner ? "Owner Dashboard" : "Customer Dashboard";
+  const tabs = owner ? ["Overview","Add Product","Post Ad","Orders","Profile"] : ["Overview","My Orders","Profile"];
+  document.getElementById("sideNav").innerHTML = tabs.map((t,i)=>`<button class="${i===0?'active':''}" onclick="dashTab('${t}',this)">${t}</button>`).join("");
+  dashTab("Overview");
+}
+
+window.dashTab = (t, btn) => {
+  document.querySelectorAll("#sideNav button").forEach(b=>b.classList.remove("active"));
+  if(btn) btn.classList.add("active");
+  const c = document.getElementById("dashContent");
+  const mine = Object.values(liveOrders||{}).filter(o=>o.uid===currentUser?.uid);
+  if(t==="Overview"){
+    c.innerHTML = `<div class="stats"><div class="stat">Orders<b>${mine.length}</b></div><div class="stat">Likes<b>${Object.keys(userLikes).length}</b></div><div class="stat">Wallet<b>Rs ${currentProfile?.wallet||0}</b></div><div class="stat">Live Ads<b>${Object.keys(liveAds).length}</b></div></div>`;
+  } else if(t==="Add Product"){
+    c.innerHTML = `<form onsubmit="publishProduct(event)" class="formgrid">
+      <div><label>Title</label><input id="npTitle" required></div>
+      <div><label>Price (Rs)</label><input id="npPrice" type="number" required></div>
+      <div><label>Category</label><select id="npKind"><option>Grocery & Kiryana</option><option>Hotels & Food</option><option>Cafés</option></select></div>
+      <div><label>Shop name</label><input id="npShop" value="${currentProfile?.businessName||""}" required></div>
+      <div><label>City</label><input id="npCity" value="Swabi"></div>
+      <div><label>Village</label><input id="npVillage" value="Dagi"></div>
+      <div class="full"><label>Image URL (optional)</label><input id="npImg" placeholder="https://..."></div>
+      <div class="full"><button class="primary" type="submit">Publish product</button></div>
+    </form>`;
+  } else if(t==="Post Ad"){
+    c.innerHTML = `<form onsubmit="publishAd(event)" class="formgrid">
+      <div><label>Ad title</label><input id="adTitleIn" required></div>
+      <div><label>Package</label><select id="adPlan"><option>Weekly · Rs 500</option><option>2 Weeks · Rs 700</option><option>Monthly · Rs 2,000</option></select></div>
+      <div class="full"><label>Offer text</label><textarea id="adSubIn" required></textarea></div>
+      <div class="full"><button class="yellow" type="submit">Publish Ad Banner</button></div>
+    </form>`;
+  } else if(t==="Orders"){
+    const rows = Object.entries(liveOrders||{}).map(([id,o])=>`<tr><td>${o.title}</td><td>${o.shop}</td><td>${o.status}</td><td><button class="soft btn-sm" onclick="markReady('${id}')">Ready</button></td></tr>`).join("");
+    c.innerHTML = `<table class="table"><tr><th>Item</th><th>Shop</th><th>Status</th><th>Action</th></tr>${rows||""}</table>`;
+  } else {
+    openProfileView();
+  }
+};
+
+window.publishProduct = async (e) => {
+  e.preventDefault();
+  await push(ref(db, "marketplace/posts"), {
+    ownerUid: currentUser.uid,
+    title: document.getElementById("npTitle").value.trim(),
+    price: Number(document.getElementById("npPrice").value),
+    kind: document.getElementById("npKind").value,
+    shop: document.getElementById("npShop").value.trim(),
+    city: document.getElementById("npCity").value.trim(),
+    village: document.getElementById("npVillage").value.trim(),
+    image: document.getElementById("npImg").value.trim(),
+    km: 0.5, createdAt: Date.now()
+  });
+  toast("Product published!"); e.target.reset();
+};
+
+window.publishAd = async (e) => {
+  e.preventDefault();
+  await push(ref(db, "marketplace/ads"), {
+    ownerUid: currentUser.uid,
+    shop: currentProfile?.businessName || currentUser.email,
+    title: document.getElementById("adTitleIn").value.trim(),
+    plan: document.getElementById("adPlan").value,
+    sub: document.getElementById("adSubIn").value.trim(),
+    createdAt: Date.now()
+  });
+  toast("Ad banner updated!"); e.target.reset();
+};
+
+window.markReady = (id) => update(ref(db, `marketplace/orders/${id}`), { status:"Ready" });
+
+onValue(ref(db, "marketplace/posts"), s=>{ livePosts = s.val() || {}; applyFilters(); renderShops(); });
+onValue(ref(db, "marketplace/ads"), s=>{
+  liveAds = s.val() || {};
+  const arr = Object.values(liveAds);
+  if(arr.length){
+    activeAd = arr[arr.length - 1];
+    document.getElementById("adBadge").textContent = activeAd.plan || "OWNER AD";
+    document.getElementById("adTitle").textContent = activeAd.title;
+    document.getElementById("adSub").textContent = `${activeAd.sub} · ${activeAd.shop||""}`;
+  }
+});
+onValue(ref(db, "marketplace/orders"), s=>{ liveOrders = s.val() || {}; });
+
+onAuthStateChanged(auth, async user=>{
+  currentUser = user;
+  document.getElementById("btnSignin").classList.toggle("hidden", !!user);
+  document.getElementById("btnSignup").classList.toggle("hidden", !!user);
+  document.getElementById("btnDash").classList.toggle("hidden", !user);
+  document.getElementById("btnLogout").classList.toggle("hidden", !user);
+  document.getElementById("authBadge").classList.toggle("hidden", !user);
+  if(user){
+    const snap = await get(ref(db, `users/${user.uid}`));
+    currentProfile = snap.val() || { email:user.email, role:"customer", wallet:0 };
+    document.getElementById("authBadge").textContent = currentProfile.firstName || user.email.split("@")[0];
+    onValue(ref(db, `userLikes/${user.uid}`), ls=>{ userLikes = ls.val() || {}; applyFilters(); });
+  } else {
+    currentProfile = null; userLikes = {}; applyFilters();
+  }
+});
+
+applyFilters();
+renderShops();
 </script>
 </body></html>
